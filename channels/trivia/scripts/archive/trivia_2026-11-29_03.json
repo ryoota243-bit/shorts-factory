@@ -1,0 +1,178 @@
+{
+  "topic": "動物の求愛: キリンは尿を味見して発情を確認／アオアズマヤドリは青いボトルのふたで求愛の場を飾る／一部のカタツムリは恋の矢を刺し合う／アオアシカツオドリの足の青さは健康の証／深海アンコウの一部はオスがメスと一体化",
+  "category": "動物の求愛と繁殖",
+  "writer": "gemini+claude",
+  "title": "[動物]の不思議な求愛5連発",
+  "youtube_title": "驚きの動物の求愛5連発 #大人の雑学 #雑学 #shorts",
+  "description": "動物たちの驚きの求愛と繁殖に関する雑学をテンポよく紹介します！\n知っていた雑学があったらぜひコメントで教えてください。\n#大人の雑学 #雑学 #shorts",
+  "tags": [
+    "雑学",
+    "動物",
+    "生き物",
+    "求愛",
+    "大人の雑学",
+    "shorts"
+  ],
+  "theme": {
+    "bg": [
+      "#122317",
+      "#08120b"
+    ],
+    "accent": "#4ade80"
+  },
+  "mood": "nature",
+  "pronunciations": {
+    "アオアズマヤドリ": "あおあずまやどり",
+    "アオアシカツオドリ": "あおあしかつおどり",
+    "恋の矢": "こいのや"
+  },
+  "scenes": [
+    {
+      "narration": "オスのキリンが恋の前に確かめるモノとは？",
+      "visual": {
+        "type": "text",
+        "text": "オスの[キリン]が恋の前に確かめるモノとは？"
+      },
+      "card": "intro",
+      "min_duration": 1.0,
+      "hold": 0.15
+    },
+    {
+      "narration": "オスのキリンは、メスの[おしっこを味見]して発情しているか確かめる。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A realistic wildlife photograph of a male giraffe standing in the African savanna curling its upper lip in a flehmen response next to a female giraffe, cinematic natural lighting, documentary photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🦒",
+          "text": "発情をチェック"
+        }
+      },
+      "tease": "オスのキリンは、メスの",
+      "badge": "大人の雑学 1/5"
+    },
+    {
+      "narration": "アオアズマヤドリのオスは、求愛の場所を青い[ボトルのふた]などで飾りつける。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A glossy blue-black male satin bowerbird standing beside its bower, an avenue of upright twigs on the forest floor, with many blue objects such as blue plastic bottle caps, blue straws and blue feathers neatly arranged in front of it, realistic wildlife photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🐦",
+          "text": "青い物で飾る"
+        }
+      },
+      "tease": "アオアズマヤドリのオスは、求愛の場所を",
+      "badge": "大人の雑学 2/5"
+    },
+    {
+      "narration": "一部のカタツムリは繁殖のとき、[恋の矢]という石灰質の針を刺し合う。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "🐌🏹",
+        "text": "求愛の武器"
+      },
+      "tease": "一部のカタツムリは繁殖のとき、",
+      "badge": "大人の雑学 3/5"
+    },
+    {
+      "narration": "アオアシカツオドリの足の青さは、オスの[健康状態]を表すサインになる。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A realistic wildlife photograph of a blue-footed booby standing on a rocky seashore, lifting one bright turquoise-blue foot high in the air, crisp oceanic daylight, highly detailed, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🦶💙",
+          "text": "青さ＝元気の目印"
+        }
+      },
+      "tease": "アオアシカツオドリの足の青さは、",
+      "badge": "大人の雑学 4/5"
+    },
+    {
+      "narration": "深海アンコウの一部では、オスがメスに噛みついて[体が一体化]する。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A deep-sea anglerfish female with a glowing lure on her head in the dark deep ocean, with a much smaller male anglerfish permanently fused to the side of her belly, realistic scientific illustration style, dark blue background, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🐟",
+          "text": "一生くっついたまま"
+        }
+      },
+      "tease": "深海アンコウの一部では、オスがメスに噛みついて",
+      "badge": "大人の雑学 5/5"
+    },
+    {
+      "narration": "いくつ知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "いくつ知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日大人の雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "いくつ知ってた？コメントで教えて！",
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9913868/",
+    "https://www.sciencenews.org/article/why-male-giraffes-drink-female-mate-pee",
+    "https://terpconnect.umd.edu/~borgia/bowerbirds/birddetail.htm",
+    "https://blog.nature.org/2021/01/04/bowerbirds-meet-the-bird-worlds-kleptomaniac-love-architects/",
+    "https://www.birdwatchingdaily.com/news/science/male-satin-bowerbirds-skills/",
+    "https://www.lifesci.tohoku.ac.jp/date/detail---id-33241.html",
+    "https://nhm.org/stories/snail-love",
+    "https://www.britannica.com/animal/blue-footed-booby",
+    "https://fishesofaustralia.net.au/home/family/181",
+    "https://kotobank.jp/word/%E3%81%BF%E3%81%A4%E3%81%8F%E3%82%8A%E3%81%88%E3%81%AA%E3%81%8C%E3%81%A1%E3%82%88%E3%81%86%E3%81%A1%E3%82%93%E3%81%82%E3%82%93%E3%81%93%E3%81%86-3172214"
+  ],
+  "thumb_text": "オスの[キリン]が恋の前に確かめるモノとは？",
+  "thumb_prompt": "A close-up cinematic photo of a male giraffe standing beside a female giraffe in the sunny African savanna, high contrast, warm natural light, no text",
+  "format": "rapid",
+  "gen_cost": {
+    "usd": 0.4985,
+    "jpy": 77,
+    "by_task": {
+      "factcheck": 0.4351,
+      "convert": 0.0634
+    },
+    "tokens": {
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 28143,
+        "out": 11402,
+        "searches": 7
+      },
+      "convert": {
+        "model": "claude-opus-5-5",
+        "in": 6960,
+        "out": 1780,
+        "searches": 0
+      }
+    }
+  },
+  "factcheck": [
+    "キリン：「おしっこを飲んで」を「味見して」に直しました（実際は舌で調べてフレーメン反応をする行動のため）。",
+    "アオアズマヤドリ：「青い物だけで」は誤り（黄色い物も飾る）なので、確認できる「青いボトルのふた」の話にしました。「愛の部屋」も「求愛の場」に直しました。",
+    "アオアズマヤドリ：名前で答えの「青」がばれる問題を、答えを「ボトルのふた」にして解消しました。",
+    "カタツムリ：「一部の」を足し、「槍」を「石灰質の針」に、「交尾」を「繁殖」に直しました。",
+    "アオアシカツオドリ：名前で答えがばれるため、「足の青さは健康状態のサイン」に差し替えました。",
+    "アオアシカツオドリ：画像の指定からガラパゴス（特定の場所）を外し、一般的な岩場の海岸にしました。",
+    "チョウチンアンコウ：「チョウチンアンコウ」（チョウチンアンコウ科）のオスはメスに寄生しないため、「深海アンコウの一部では」に直しました。",
+    "映像：ai が2回続いていた箇所を、シーン2は photo、シーン5は illustration に変えました。",
+    "絵文字：🪶を🦶💙に、🐟を🐟🔗に変えました。",
+    "画面の文字：ナレーションの丸写しだった3シーン目の文字を「求愛の武器」に直し、ほかのシーンの文字も重ならないように直しました。",
+    "サムネ：内容とずれていた「相手を選ぶ」をやめ、答えを言わない問いかけ「恋の前に確かめるモノとは？」にしました。",
+    "文字数：各雑学は31〜34字、合計162字です。",
+    "sources：トップページだけだった出典を、実際に確認に使った論文・大学・百科事典のURLに差し替えました。",
+    "topic：差し替えた内容に合わせて更新しました。"
+  ]
+}
