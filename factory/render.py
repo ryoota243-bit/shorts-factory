@@ -463,7 +463,10 @@ def render(script_path, cfg, root, out_dir):
                 b = band.copy()
                 b.putalpha(b.getchannel("A").point(lambda v, f=V.clamp((tt - HOOK) / 0.3): int(v * f)))
             img.paste(b, ((V.W - b.width) // 2, 150), b)
-        show_subs = not script["scenes"][si].get("no_subtitle")
+        v_ = script["scenes"][si].get("visual") or {}
+        # quiz question: the question and choices are already on screen, so no duplicate subtitle
+        show_subs = not script["scenes"][si].get("no_subtitle") and not (
+            v_.get("type") == "quiz" and not v_.get("reveal"))
         for a, b, s in (subs if show_subs else ()):
             if a - 0.05 <= tt < b:
                 mk = V.ease_out((tt - a - 0.12) / 0.4) if "[" in s else None  # highlighter sweep
