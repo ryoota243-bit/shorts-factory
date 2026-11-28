@@ -1,10 +1,10 @@
 {
-  "topic": "恋と魅力の科学: 心拍の同調／キスは右に傾く／肖像画は左頬／免疫遺伝子と体臭／魅力的な相手への声／ベラドンナで瞳孔",
+  "topic": "恋と魅力の科学: 心拍の同調／恋人を批判的に見る脳の働きが弱まる／肖像画は左頬／免疫遺伝子と体臭／魅力的な相手への声／ベラドンナで瞳孔",
   "category": "モテ・魅力の科学",
   "writer": "gemini+claude",
   "format": "rapid",
   "title": "[恋と魅力]の科学雑学6連発",
-  "youtube_title": "キスで頭はどっちに傾く？恋と魅力の雑学6連発 #大人の雑学 #雑学 #shorts",
+  "youtube_title": "惹かれ合う2人の心拍数はどうなる？恋と魅力の雑学6連発 #大人の雑学 #雑学 #shorts",
   "description": "人が惹かれ合うとき、体や声にはどんな変化が起きるのか？\n心理学や生物学の研究で報告されている「恋と魅力の雑学」を6連発でテンポよくお届けします！\n#大人の雑学 #雑学 #shorts #恋愛心理",
   "tags": [
     "大人の雑学",
@@ -23,22 +23,22 @@
   "mood": "science",
   "pronunciations": {},
   "comment_prompt": "いくつ知ってた？コメントで教えて！",
-  "thumb_text": "[キス]のとき頭は右に傾きがち",
+  "thumb_text": "惹かれ合う2人の[心拍数]はどうなる？",
   "sources": [
     "https://www.universiteitleiden.nl/en/news/2021/11/heart-rate-and-skin-conductance-predict-romantic-attraction",
     "https://www.staff.universiteitleiden.nl/news/2022/09/leiden-researchers-receive-ig-nobel-prize-for-research-into-romantic-click",
-    "https://www.abc.net.au/science/articles/2003/02/14/783848.htm",
     "https://www.researchgate.net/publication/12831760_Laterality_of_expression_in_portraiture_putting_your_best_cheek_forward",
     "https://www.semanticscholar.org/paper/MHC-dependent-mate-preferences-in-humans-Wedekind-Seebeck/f09c12abec1dba95d92989aa8645d20ee06652f0",
     "https://www.stir.ac.uk/news/2014/07/in-the-language-of-love-its-not-what-you-say-its-how-you-say-it/",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2583162/"
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2583162/",
+    "https://www.ucl.ac.uk/news/2004/feb/ucl-study-establishes-common-biological-ground-maternal-and-romantic-love-humans"
   ],
   "scenes": [
     {
-      "narration": "キスのとき頭は右に傾きがち！",
+      "narration": "惹かれ合う2人の心拍数はどうなる？",
       "visual": {
         "type": "text",
-        "text": "[キス]のとき頭は右に傾きがち"
+        "text": "惹かれ合う2人の[心拍数]はどうなる？"
       },
       "card": "intro",
       "min_duration": 1.0,
@@ -63,12 +63,16 @@
       "badge": "大人の雑学 1/6"
     },
     {
-      "narration": "キスをするカップルの約65%は、頭を[右]に傾けていた。",
+      "narration": "恋人の写真を見ると、相手を[批判的に見る]脳の働きが弱まるという研究がある。",
       "visual": {
-        "type": "number",
-        "value": 65,
-        "unit": "%",
-        "label": "頭を右に傾けたカップル"
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A young adult woman smiling softly while looking at a framed photo of her partner, warm cozy living room, soft window light, fully clothed, everyday scene, realistic photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🧠",
+          "text": "恋は盲目"
+        }
       },
       "badge": "大人の雑学 2/6"
     },
