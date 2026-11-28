@@ -1,0 +1,181 @@
+{
+  "topic": "球技最速",
+  "category": "スポーツ",
+  "writer": "gemini+claude",
+  "title": "球技で[世界最速]は？",
+  "youtube_title": "新幹線より速い球技は？初速最速クイズ #雑学 #shorts",
+  "description": "打った直後の速さが一番速いスポーツはどれ？実は身近なあの競技に、時速565キロのギネス世界記録があります！\n\n#バドミントン #雑学 #クイズ #スポーツ",
+  "tags": [
+    "バドミントン",
+    "雑学",
+    "クイズ",
+    "スポーツ"
+  ],
+  "theme": {
+    "bg": [
+      "#0b1329",
+      "#1c2541"
+    ],
+    "accent": "#38bdf8"
+  },
+  "mood": "fun",
+  "pronunciations": {
+    "初速": "しょそく",
+    "球技": "きゅうぎ",
+    "羽根": "はね"
+  },
+  "scenes": [
+    {
+      "narration": "新幹線より速く飛ぶ球技があるんです。",
+      "visual": {
+        "type": "photo",
+        "query": "assorted sports balls on court",
+        "ai_prompt": "Dramatic photo of assorted sports equipment on a dark indoor court floor: a tennis ball, a golf ball and a white shuttlecock side by side, speed light trails, photorealistic, no text, no logos",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🚄",
+          "text": "時速320キロ超え？"
+        }
+      }
+    },
+    {
+      "narration": "初速が一番速いのはどれ？1番テニス、2番ゴルフ、3番バドミントン。",
+      "visual": {
+        "type": "quiz",
+        "question": "初速記録が一番速いのは？",
+        "choices": [
+          "テニス",
+          "ゴルフ",
+          "バドミントン"
+        ],
+        "answer": 3,
+        "reveal": false,
+        "countdown": true
+      },
+      "hold": 3.3
+    },
+    {
+      "narration": "正解は、3番の[バドミントン]！",
+      "visual": {
+        "type": "quiz",
+        "question": "初速記録が一番速いのは？",
+        "choices": [
+          "テニス",
+          "ゴルフ",
+          "バドミントン"
+        ],
+        "answer": 3,
+        "reveal": true,
+        "countdown": false
+      }
+    },
+    {
+      "narration": "スマッシュ初速は時速[565キロ]。2023年のギネス世界記録です。",
+      "visual": {
+        "type": "number",
+        "value": 565,
+        "unit": "km/h",
+        "label": "スマッシュ初速の世界記録"
+      }
+    },
+    {
+      "narration": "羽根の空気抵抗で、相手の手元では時速60キロほどまで落ちます。",
+      "visual": {
+        "type": "compare",
+        "relation": "arrow",
+        "items": [
+          {
+            "label": "打った直後",
+            "value": "400キロ超",
+            "color": "#f87171",
+            "note": "トップ選手",
+            "emoji": "💥"
+          },
+          {
+            "label": "相手の手元",
+            "value": "約60キロ",
+            "color": "#60a5fa",
+            "note": "空気抵抗で急減速",
+            "emoji": "💨"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "初速なら、身近なバドミントンが[世界最速の球技]なんです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Cinematic photo of a badminton player leaping high for a powerful smash in a modern indoor arena, dramatic spotlight, dynamic angle, no text, no logos, no recognizable faces",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🏸",
+          "text": "初速No.1"
+        }
+      }
+    },
+    {
+      "narration": "バドミントン、得意？",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "バドミントン、得意？",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "バドミントン、得意？",
+  "sources": [
+    "https://www.guinnessworldrecords.com/world-records/92507-fastest-badminton-hit-male",
+    "https://www.yonex.co.jp/company/pr/pdf/230718.pdf",
+    "https://news.mynavi.jp/article/20230720-2731321/",
+    "https://www.joc.or.jp/games/asia/2014/stats/07description.html",
+    "https://www.guinnessworldrecords.com/news/2026/3/golfer-who-can-hit-ball-faster-than-speeding-porsche-911-claims-fastest-golf-drive-record",
+    "https://www.guinnessworldrecords.jp/news/2014/3/最速のテニスボール（機械）-56216",
+    "https://www.jreast.co.jp/en/train/shinkan/e5.html"
+  ],
+  "thumb_text": "球技で、[世界最速]は？",
+  "thumb_prompt": "High-contrast dynamic photo of a tennis ball, a golf ball and a shuttlecock flying side by side with glowing motion blur against a dark indoor court background, dramatic sports lighting, no text, no logos, no human face",
+  "format": "quiz",
+  "gen_cost": {
+    "usd": 0.5279,
+    "jpy": 82,
+    "by_task": {
+      "factcheck": 0.465,
+      "convert": 0.0629
+    },
+    "tokens": {
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 33681,
+        "out": 10352,
+        "searches": 10
+      },
+      "convert": {
+        "model": "claude-opus-5-5",
+        "in": 6725,
+        "out": 1800,
+        "searches": 0
+      }
+    }
+  },
+  "factcheck": [
+    "1シーン目：映像・絵文字・文字がクイズの答え（バドミントン）を見せていたので、テニス・ゴルフ・バドミントンの用具を並べた一般的な画像と🚄に変えた。",
+    "1シーン目：ナレーションを「新幹線より速く飛ぶ球技があるんです」に変えた（営業最高速度320km/hと比べて正しい）。",
+    "youtube_title：答えが出ていて、「最高速度」という言葉も不正確だったので、答えを出さない形に変えた。",
+    "thumb_prompt：答えが見えるシャトルだけの写真をやめ、3競技の用具を並べた画像に変えた。",
+    "クイズの問題文：「球速」を、記録の中身に合わせて「初速記録」に変えた。",
+    "シーン4：ナレーションに「2023年のギネス世界記録」を入れ、label を見出しとして通じる「スマッシュ初速の世界記録」に変えた。",
+    "シーン5：出典のない「80キロ」をやめ、JOCの説明（400km/h超が手元では60km/h程度に）に合わせて「400キロ超→約60キロ」にした。",
+    "シーン5：ナレーションは原因の説明にして、画面の数字の丸写しにならないようにした。",
+    "シーン6：ギネスではハイアライが「最も速い球技」の記録を持つため、「初速なら」と条件を付け、冒頭の問いに戻る締めの文にした。",
+    "シーン6：画面の文字をナレーションの繰り返しにならない「初速No.1」に変えた。",
+    "description：「ギネス世界記録を持つ競技」は誤解を招くので、「時速565キロの記録がある」という表現に直した。",
+    "sources：裏付けを確認できなかったbadspi.jpを外し、ギネス・ヨネックス・JOC・JR東日本など、確認に使った出典に入れ替えた。",
+    "pronunciations：「羽根（はね）」を追加した。ナレーション合計は155文字で、どのシーンも35文字以内。"
+  ]
+}

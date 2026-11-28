@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27T21:11",
+  "generated": "2026-11-28T20:56",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -68,10 +68,10 @@
       "category": "身近なモノ",
       "format": "standard",
       "writer": "claude",
-      "views": 581,
-      "averageViewPercentage": 45.95,
-      "averageViewDuration": 18,
-      "likes": 3,
+      "views": 1058,
+      "averageViewPercentage": 43.3,
+      "averageViewDuration": 17,
+      "likes": 4,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -84,7 +84,7 @@
       "format": "standard",
       "writer": "gemini+claude",
       "views": 3,
-      "averageViewPercentage": 94.83,
+      "averageViewPercentage": 94.8,
       "averageViewDuration": 37,
       "likes": 0,
       "comments": 0,
@@ -98,9 +98,9 @@
       "category": "人体",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1,
-      "averageViewPercentage": 91.82,
-      "averageViewDuration": 35,
+      "views": 3,
+      "averageViewPercentage": 96,
+      "averageViewDuration": 37,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -113,9 +113,9 @@
       "category": "昆虫",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 0,
-      "averageViewPercentage": 0,
-      "averageViewDuration": 0,
+      "views": 2,
+      "averageViewPercentage": 121.5,
+      "averageViewDuration": 42,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -127,6 +127,21 @@
       "topic": "バイキングの兜",
       "category": "歴史",
       "format": "myth",
+      "writer": "gemini+claude",
+      "views": 2,
+      "averageViewPercentage": 130.1,
+      "averageViewDuration": 44,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
+    },
+    {
+      "name": "2026-11-28_01",
+      "video_id": "1lCPCR5FrRU",
+      "topic": "土星が水に浮く理由",
+      "category": "宇宙",
+      "format": "standard",
       "writer": "gemini+claude",
       "views": null,
       "averageViewPercentage": null,
@@ -143,10 +158,10 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1170,
-      "averageViewPercentage": 62.529999999999994,
-      "averageViewDuration": 23,
-      "likes": 7,
+      "views": 1324,
+      "averageViewPercentage": 61.5,
+      "averageViewDuration": 22,
+      "likes": 8,
       "comments": 0,
       "shares": 1,
       "subscribersGained": 1
@@ -158,10 +173,10 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1100,
-      "averageViewPercentage": 75.82,
-      "averageViewDuration": 31,
-      "likes": 7,
+      "views": 1251,
+      "averageViewPercentage": 73.9,
+      "averageViewDuration": 30,
+      "likes": 8,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 1
@@ -174,7 +189,7 @@
       "format": "手動投稿",
       "writer": "",
       "views": 1073,
-      "averageViewPercentage": 101.05999999999999,
+      "averageViewPercentage": 101.1,
       "averageViewDuration": 49,
       "likes": 7,
       "comments": 0,
@@ -184,43 +199,31 @@
   ],
   "by_format": {
     "standard": {
-      "videos": 3,
-      "views": 585,
-      "avg_views": 195.0,
-      "avg_view_percentage": 77.5
+      "videos": 1,
+      "views": 1058,
+      "avg_views": 1058.0,
+      "avg_view_percentage": 43.3
     },
     "手動投稿": {
       "videos": 3,
-      "views": 3343,
-      "avg_views": 1114.3,
-      "avg_view_percentage": 79.8
+      "views": 3648,
+      "avg_views": 1216.0,
+      "avg_view_percentage": 78.8
     }
   },
   "by_category": {
     "身近なモノ": {
       "videos": 1,
-      "views": 581,
-      "avg_views": 581.0,
-      "avg_view_percentage": 46.0
-    },
-    "歴史": {
-      "videos": 1,
-      "views": 3,
-      "avg_views": 3.0,
-      "avg_view_percentage": 94.8
-    },
-    "人体": {
-      "videos": 1,
-      "views": 1,
-      "avg_views": 1.0,
-      "avg_view_percentage": 91.8
+      "views": 1058,
+      "avg_views": 1058.0,
+      "avg_view_percentage": 43.3
     },
     "-": {
       "videos": 3,
-      "views": 3343,
-      "avg_views": 1114.3,
-      "avg_view_percentage": 79.8
+      "views": 3648,
+      "avg_views": 1216.0,
+      "avg_view_percentage": 78.8
     }
   },
-  "measured": 6
+  "measured": 4
 }
