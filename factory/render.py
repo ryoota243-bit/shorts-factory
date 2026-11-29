@@ -357,6 +357,7 @@ def render(script_path, cfg, root, out_dir):
         return sub_cache[key]
 
     SUB_TOP = 1240  # top of a 3-line subtitle (centred at y=1330)
+    SUB_FIXED_TOP = 1215  # subtitles never start above this line
     # camera cuts: long scenes change framing at sentence boundaries so the screen keeps developing
     FRAMINGS = [(1.0, 0, 0), (1.07, 0, 18), (1.06, 28, 10), (1.08, -26, 24)]  # dy >= 0: never push content down
     CUT_MIN_SCENE, CUT_GAP = 4.5, 1.8
@@ -471,14 +472,16 @@ def render(script_path, cfg, root, out_dir):
             if a - 0.05 <= tt < b:
                 mk = V.ease_out((tt - a - 0.12) / 0.4) if "[" in s else None  # highlighter sweep
                 si_img = sub_img(s, mk)
+                # 1-2 lines stay centred at 1330; taller subtitles grow downward from a fixed top
+                sub_cy = max(1330, SUB_FIXED_TOP + si_img.height / 2)
                 if isinstance(layers[si], (V.PhotoLayer, V.VideoLayer)):  # dark backing on busy photos
                     box = V.rounded((min(V.W - 20, si_img.width + 40), si_img.height + 10), 28, (0, 0, 0, 110))
-                    img.paste(box, ((V.W - box.width) // 2, int(1330 - box.height / 2)), box)
+                    img.paste(box, ((V.W - box.width) // 2, int(sub_cy - box.height / 2)), box)
                 k = 0.88 + 0.12 * V.ease_back((tt - a + 0.05) / 0.15)
                 if abs(k - 1) > 0.002:
-                    V.place(img, si_img, V.W / 2, 1330, k)
+                    V.place(img, si_img, V.W / 2, sub_cy, k)
                 else:
-                    V.paste_center(img, si_img, V.W / 2, 1330)
+                    V.paste_center(img, si_img, V.W / 2, sub_cy)
                 break
         proc.stdin.write(img.tobytes())
     proc.stdin.close()
