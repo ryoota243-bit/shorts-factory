@@ -1,0 +1,178 @@
+{
+  "topic": "ヒマワリが太陽を追わない理由",
+  "category": "科学",
+  "writer": "gemini+claude",
+  "title": "ヒマワリの[意外な真実]",
+  "youtube_title": "咲いたヒマワリは太陽を追わない？知られざる花の秘密 #雑学 #shorts",
+  "description": "ヒマワリは太陽を追って回ると思っていませんか？実は太陽を追うのは若い時期だけ。咲いたヒマワリが東を向き続ける科学的な理由を解説！\n#ヒマワリ #植物 #科学 #雑学 #豆知識",
+  "tags": [
+    "ヒマワリ",
+    "植物",
+    "科学",
+    "雑学",
+    "豆知識"
+  ],
+  "theme": {
+    "bg": [
+      "#1e1b0a",
+      "#0d140e"
+    ],
+    "accent": "#fbc02d"
+  },
+  "mood": "nature",
+  "pronunciations": {},
+  "scenes": [
+    {
+      "narration": "咲いたヒマワリは、[東]を向いたまま動きません。",
+      "visual": {
+        "type": "photo",
+        "query": "sunflower field landscape",
+        "ai_prompt": "Wide shot of a vibrant yellow sunflower field under a clear blue sky, all blooming flowers facing the same direction, bright cinematic sunlight",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🌻",
+          "text": "咲いたら向きは固定"
+        }
+      }
+    },
+    {
+      "narration": "太陽を追って回るのは、成長中の[若い]時期だけなんです。",
+      "visual": {
+        "type": "compare",
+        "relation": "not_equal",
+        "items": [
+          {
+            "label": "誤解",
+            "value": "咲いても追う",
+            "color": "#888888",
+            "note": "花も東から西へ",
+            "emoji": "🔄"
+          },
+          {
+            "label": "真実",
+            "value": "若い時だけ",
+            "color": "#fbc02d",
+            "note": "咲くと東で止まる",
+            "emoji": "🌱"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "成長がゆるやかになると、[東]向きのまま止まります。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Close-up photo of a fully bloomed sunflower bathed in gentle golden morning sunlight, tiny dew drops on the petals, realistic photography",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🧭",
+          "text": "昼の首振りがストップ"
+        }
+      }
+    },
+    {
+      "narration": "理由は、[朝日]で花がすばやく温まるからです。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "☀️🌡️",
+        "text": "朝から花がぽかぽか"
+      }
+    },
+    {
+      "narration": "実験では、西向きの花より虫が約[5倍]多く来ました。",
+      "visual": {
+        "type": "number",
+        "value": 5,
+        "unit": "倍",
+        "label": "西向きと比べた虫の数"
+      }
+    },
+    {
+      "narration": "東向きは受粉に有利で、[子孫]も多く残せるのです。",
+      "visual": {
+        "type": "photo",
+        "query": "bee on sunflower",
+        "ai_prompt": "Macro photo of a honeybee landing on the center disc of a bright sunflower, dusted with pollen, detailed and realistic",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🐝",
+          "text": "ハチが花粉を運ぶ"
+        }
+      }
+    },
+    {
+      "narration": "咲いたヒマワリは、太陽を追わずに[朝日を待つ]花だったんです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A scenic view of a sunflower field at sunset, flowers facing away from the setting sun, warm dusk atmosphere, cinematic lighting",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🌅",
+          "text": "西日に背を向けて"
+        }
+      }
+    },
+    {
+      "narration": "知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "知ってた？コメントで教えて！",
+  "sources": [
+    "https://www.ucdavis.edu/news/sunflowers-move-clock",
+    "https://www.eurekalert.org/news-releases/796786",
+    "https://www.sciencedaily.com/releases/2021/08/210811113133.htm",
+    "https://doi.org/10.1126/science.aaf9793",
+    "https://doi.org/10.1111/nph.17627"
+  ],
+  "thumb_text": "咲いたヒマワリは[追わない]！？",
+  "thumb_prompt": "Eye-level shot of a blooming sunflower, golden morning rim light, dramatic lighting, high contrast, vivid yellow petals, professional photography",
+  "format": "myth",
+  "gen_cost": {
+    "usd": 0.4136,
+    "jpy": 64,
+    "by_task": {
+      "factcheck": 0.3543,
+      "convert": 0.0593
+    },
+    "tokens": {
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 23522,
+        "out": 9233,
+        "searches": 6
+      },
+      "convert": {
+        "model": "claude-opus-5-5",
+        "in": 6685,
+        "out": 1630,
+        "searches": 0
+      }
+    }
+  },
+  "factcheck": [
+    "thumb_text を「咲いたヒマワリは追わない」にしました。若いヒマワリは太陽を追うので、「ヒマワリは追わない」は言い過ぎです。youtube_title・description もそろえました。",
+    "1シーン目が thumb_text の読み上げとほぼ同じ文だったので、「東を向いたまま動かない」に変えました。",
+    "S2「つぼみの時だけ」を「成長中の若い時期だけ」にしました。芽生えの頃から追うためです。",
+    "compare の誤解「一日中追う」を「咲いても追う」にしました（若いヒマワリは実際に一日中追うため）。真実側の emoji は 🌱 に、note も直しました。",
+    "S3は1シーン目と同じ内容だったので、止まる仕組み（成長がゆるやかになると東で止まる）に変えました。",
+    "S4の「〜ため。」で終わる半端な文を完結した文にしました。emoji 🐝🌡️ は ☀️🌡️ にしました。",
+    "S5「花が温まるとハチが5倍」は因果関係がずれていました。5倍は西向きに回した花との比較なので、「西向きの花より約5倍」に直し、label を「西向きと比べた虫の数」にしました。",
+    "S6「受粉のため動かない」は目的の言い切りなので、研究結果どおり「受粉に有利で子孫も多く残せる」にしました。",
+    "締めを「朝日を待つ花」にして、S4の理由とつなげました。",
+    "illustration・ai の画面文字がナレーションの丸写しにならないように変えました。",
+    "AI画像の指定から「facing east」を外しました。方角は画像で表せないためです。",
+    "sources の why-sunflowers-face-east は、確認に使ったScienceDaily（UC Davisの配信記事）のURLに替え、EurekAlertの2016年の発表も足しました。"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T20:56",
+  "generated": "2026-11-29T20:58",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -23,13 +23,13 @@
       "category": "人体",
       "format": "standard",
       "writer": "claude",
-      "views": null,
-      "averageViewPercentage": null,
-      "averageViewDuration": null,
-      "likes": null,
-      "comments": null,
-      "shares": null,
-      "subscribersGained": null
+      "views": 0,
+      "averageViewPercentage": 0,
+      "averageViewDuration": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
     },
     {
       "name": "2026-11-24_09",
@@ -53,13 +53,13 @@
       "category": "日本の文化",
       "format": "standard",
       "writer": "claude",
-      "views": null,
-      "averageViewPercentage": null,
-      "averageViewDuration": null,
-      "likes": null,
-      "comments": null,
-      "shares": null,
-      "subscribersGained": null
+      "views": 1,
+      "averageViewPercentage": 18.9,
+      "averageViewDuration": 8,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
     },
     {
       "name": "2026-11-24_10",
@@ -68,10 +68,10 @@
       "category": "身近なモノ",
       "format": "standard",
       "writer": "claude",
-      "views": 1058,
-      "averageViewPercentage": 43.3,
-      "averageViewDuration": 17,
-      "likes": 4,
+      "views": 1216,
+      "averageViewPercentage": 48.1,
+      "averageViewDuration": 19,
+      "likes": 5,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -83,10 +83,10 @@
       "category": "歴史",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 3,
-      "averageViewPercentage": 94.8,
-      "averageViewDuration": 37,
-      "likes": 0,
+      "views": 823,
+      "averageViewPercentage": 61.3,
+      "averageViewDuration": 24,
+      "likes": 1,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -98,10 +98,10 @@
       "category": "人体",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 3,
-      "averageViewPercentage": 96,
-      "averageViewDuration": 37,
-      "likes": 0,
+      "views": 643,
+      "averageViewPercentage": 67.6,
+      "averageViewDuration": 26,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -143,6 +143,21 @@
       "category": "宇宙",
       "format": "standard",
       "writer": "gemini+claude",
+      "views": 1,
+      "averageViewPercentage": 99.1,
+      "averageViewDuration": 35,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
+    },
+    {
+      "name": "2026-11-29_01",
+      "video_id": "sl8rcbepU2Y",
+      "topic": "球技最速",
+      "category": "スポーツ",
+      "format": "quiz",
+      "writer": "gemini+claude",
       "views": null,
       "averageViewPercentage": null,
       "averageViewDuration": null,
@@ -158,8 +173,8 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1324,
-      "averageViewPercentage": 61.5,
+      "views": 1326,
+      "averageViewPercentage": 61.8,
       "averageViewDuration": 22,
       "likes": 8,
       "comments": 0,
@@ -173,7 +188,7 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1251,
+      "views": 1245,
       "averageViewPercentage": 73.9,
       "averageViewDuration": 30,
       "likes": 8,
@@ -188,9 +203,9 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1073,
-      "averageViewPercentage": 101.1,
-      "averageViewDuration": 49,
+      "views": 1153,
+      "averageViewPercentage": 97.3,
+      "averageViewDuration": 47,
       "likes": 7,
       "comments": 0,
       "shares": 0,
@@ -199,31 +214,43 @@
   ],
   "by_format": {
     "standard": {
-      "videos": 1,
-      "views": 1058,
-      "avg_views": 1058.0,
-      "avg_view_percentage": 43.3
+      "videos": 3,
+      "views": 2682,
+      "avg_views": 894.0,
+      "avg_view_percentage": 59.0
     },
     "手動投稿": {
       "videos": 3,
-      "views": 3648,
-      "avg_views": 1216.0,
-      "avg_view_percentage": 78.8
+      "views": 3724,
+      "avg_views": 1241.3,
+      "avg_view_percentage": 77.7
     }
   },
   "by_category": {
     "身近なモノ": {
       "videos": 1,
-      "views": 1058,
-      "avg_views": 1058.0,
-      "avg_view_percentage": 43.3
+      "views": 1216,
+      "avg_views": 1216.0,
+      "avg_view_percentage": 48.1
+    },
+    "歴史": {
+      "videos": 1,
+      "views": 823,
+      "avg_views": 823.0,
+      "avg_view_percentage": 61.3
+    },
+    "人体": {
+      "videos": 1,
+      "views": 643,
+      "avg_views": 643.0,
+      "avg_view_percentage": 67.6
     },
     "-": {
       "videos": 3,
-      "views": 3648,
-      "avg_views": 1216.0,
-      "avg_view_percentage": 78.8
+      "views": 3724,
+      "avg_views": 1241.3,
+      "avg_view_percentage": 77.7
     }
   },
-  "measured": 4
+  "measured": 6
 }
