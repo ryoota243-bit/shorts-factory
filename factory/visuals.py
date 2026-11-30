@@ -456,8 +456,9 @@ class NumberLayer(Layer):
         super().__init__(spec, theme, seed)
         self.value = spec["value"]
         unit = spec.get("unit", "")
-        self.count = spec.get("count", not (unit.startswith("年") and isinstance(self.value, (int, float))
-                                            and self.value > 1000))
+        self.range_unit = unit[:1] in ("〜", "~", "～", "-")  # "200" + "〜300個" is a range, not a count
+        self.count = spec.get("count", not ((unit.startswith("年") and isinstance(self.value, (int, float))
+                                             and self.value > 1000) or self.range_unit))
         self.unit = rich_text(spec.get("unit", ""), 130, stroke=10, fill=self.accent) if spec.get("unit") else None
         # a heading, not the start of a sentence ("土星の体積は地球の約" -> "土星の体積は地球の")
         label = re.sub(r"(約|およそ|は|が|を|の)+$", "", spec.get("label", "")).strip() or spec.get("label", "")
