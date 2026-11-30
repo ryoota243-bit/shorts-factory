@@ -72,7 +72,7 @@ def check(path, narration, want, topic=""):
         return True, ""
     import hashlib
     from pathlib import Path
-    key = hashlib.sha1(Path(path).read_bytes() + f"|{narration}|{want}|{topic}".encode()).hexdigest()
+    key = hashlib.sha1(Path(path).read_bytes() + f"|{narration}|{want}|{topic}|{PROMPT}".encode()).hexdigest()
     cache = _load()
     if key in cache:
         return tuple(cache[key])
