@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T20:58",
+  "generated": "2026-11-30T20:57",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -68,7 +68,7 @@
       "category": "身近なモノ",
       "format": "standard",
       "writer": "claude",
-      "views": 1216,
+      "views": 1209,
       "averageViewPercentage": 48.1,
       "averageViewDuration": 19,
       "likes": 5,
@@ -83,10 +83,10 @@
       "category": "歴史",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 823,
-      "averageViewPercentage": 61.3,
-      "averageViewDuration": 24,
-      "likes": 1,
+      "views": 1203,
+      "averageViewPercentage": 58.5,
+      "averageViewDuration": 23,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -98,9 +98,9 @@
       "category": "人体",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 643,
-      "averageViewPercentage": 67.6,
-      "averageViewDuration": 26,
+      "views": 757,
+      "averageViewPercentage": 101.6,
+      "averageViewDuration": 39,
       "likes": 2,
       "comments": 0,
       "shares": 0,
@@ -113,9 +113,9 @@
       "category": "昆虫",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 2,
-      "averageViewPercentage": 121.5,
-      "averageViewDuration": 42,
+      "views": 1034,
+      "averageViewPercentage": 91.3,
+      "averageViewDuration": 31,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -128,10 +128,10 @@
       "category": "歴史",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 2,
-      "averageViewPercentage": 130.1,
-      "averageViewDuration": 44,
-      "likes": 0,
+      "views": 1086,
+      "averageViewPercentage": 54.3,
+      "averageViewDuration": 18,
+      "likes": 3,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -143,9 +143,9 @@
       "category": "宇宙",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1,
-      "averageViewPercentage": 99.1,
-      "averageViewDuration": 35,
+      "views": 2,
+      "averageViewPercentage": 56.9,
+      "averageViewDuration": 20,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -157,6 +157,21 @@
       "topic": "球技最速",
       "category": "スポーツ",
       "format": "quiz",
+      "writer": "gemini+claude",
+      "views": 1,
+      "averageViewPercentage": 59.4,
+      "averageViewDuration": 21,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
+    },
+    {
+      "name": "2026-11-30_01",
+      "video_id": "O0KXSMSmq2A",
+      "topic": "ヒマワリが太陽を追わない理由",
+      "category": "科学",
+      "format": "myth",
       "writer": "gemini+claude",
       "views": null,
       "averageViewPercentage": null,
@@ -203,7 +218,7 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1153,
+      "views": 1154,
       "averageViewPercentage": 97.3,
       "averageViewDuration": 47,
       "likes": 7,
@@ -214,43 +229,55 @@
   ],
   "by_format": {
     "standard": {
-      "videos": 3,
-      "views": 2682,
-      "avg_views": 894.0,
-      "avg_view_percentage": 59.0
+      "videos": 4,
+      "views": 4203,
+      "avg_views": 1050.8,
+      "avg_view_percentage": 74.9
+    },
+    "myth": {
+      "videos": 1,
+      "views": 1086,
+      "avg_views": 1086.0,
+      "avg_view_percentage": 54.3
     },
     "手動投稿": {
       "videos": 3,
-      "views": 3724,
-      "avg_views": 1241.3,
+      "views": 3725,
+      "avg_views": 1241.7,
       "avg_view_percentage": 77.7
     }
   },
   "by_category": {
     "身近なモノ": {
       "videos": 1,
-      "views": 1216,
-      "avg_views": 1216.0,
+      "views": 1209,
+      "avg_views": 1209.0,
       "avg_view_percentage": 48.1
     },
     "歴史": {
-      "videos": 1,
-      "views": 823,
-      "avg_views": 823.0,
-      "avg_view_percentage": 61.3
+      "videos": 2,
+      "views": 2289,
+      "avg_views": 1144.5,
+      "avg_view_percentage": 56.4
     },
     "人体": {
       "videos": 1,
-      "views": 643,
-      "avg_views": 643.0,
-      "avg_view_percentage": 67.6
+      "views": 757,
+      "avg_views": 757.0,
+      "avg_view_percentage": 101.6
+    },
+    "昆虫": {
+      "videos": 1,
+      "views": 1034,
+      "avg_views": 1034.0,
+      "avg_view_percentage": 91.3
     },
     "-": {
       "videos": 3,
-      "views": 3724,
-      "avg_views": 1241.3,
+      "views": 3725,
+      "avg_views": 1241.7,
       "avg_view_percentage": 77.7
     }
   },
-  "measured": 6
+  "measured": 8
 }
