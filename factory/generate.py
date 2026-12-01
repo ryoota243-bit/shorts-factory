@@ -72,6 +72,8 @@ class Script(BaseModel):
     thumb_text: str
     thumb_prompt: str
     comment_prompt: str
+    trend_keyword: str
+    trend_note: str
 
 
 FORMATS = {
@@ -186,7 +188,7 @@ FORMAT_PROMPT = """次の台本案を、指定のJSONスキーマに変換して
 - color は #RRGGBB。bg_colors は背景グラデーション用の暗めの2色。accent は明るい強調色。
 - mood は動画の雰囲気: danger（危険・注意・毒など）/ nature（動物・植物）/ water_space（海・空・宇宙）/
   food（食べ物）/ history（歴史・文化）/ science（科学・人体・技術）/ fun（その他の楽しい話）。
-- sources は出典URLの配列。topic はテーマを短く。thumb_text / thumb_prompt はサムネイル用。
+- sources は出典URLの配列。topic はテーマを短く。trend_keyword / trend_note は時事ネタ連動の回だけ（それ以外は空文字）。thumb_text / thumb_prompt はサムネイル用。
 
 # 台本案
 {draft}"""
@@ -254,7 +256,28 @@ def _visual(v: Visual):
     return {"type": "text", "text": v.text, "emoji": v.emoji}
 
 
-def theme_line(category=None, history=(), topic=None):
+TREND_LINE = """# 今回は「時事ネタ連動」の回
+1. まず web 検索で、ここ数日の日本で話題になっているニュース・行事・人物・作品・スポーツ大会・季節の話題を
+   調べ、検索されやすいキーワードを1つ選ぶ（今日の日付: {today}）。
+2. そのキーワードにちなんだ「話題そのものではない、昔から変わらない雑学」を1つ選ぶ。つなげ方の例:
+   - 関連づけ: アメリカ大統領選が話題 → 歴代大統領・ホワイトハウスの雑学
+   - 同じ言葉: 「トランプ」が話題 → カードゲームのトランプの雑学（マークの意味など）
+   - 季節・行事: 大会や祝日 → その競技・行事の由来の雑学
+3. 選んではいけない話題: 事件・事故・災害・病気の被害、訴訟や疑惑、選挙の勝敗予想や政治的な主張、
+   実在の人物の私生活や評価。話題の人物そのものを茶化したり、本人が関わっているように見せない
+   （画像に実在の人物を描かない）。速報の内容や今後の予想は扱わず、確かめられる事実だけを使う。
+4. trend_keyword に選んだキーワード（例「トランプ」）、trend_note に何が話題か1行で書く。
+   キーワードは title / youtube_title / tags / description に自然に入れて検索に引っかかるようにする。
+   ただし動画の中身が本当にそのキーワードの雑学であること（中身と関係ない言葉で釣るのは禁止）。
+   同じ言葉つながりの場合は、別の意味の話だと分かる書き方にする（例「トランプ（カード）の…」）。
+"""
+
+
+def theme_line(category=None, history=(), topic=None, trend=False):
+    if trend:
+        hist = "\n".join(f"- {h}" for h in list(history)[-200:]) or "（なし）"
+        return (TREND_LINE.format(today=dt.date.today().isoformat()) +
+                f"\n35〜50秒の台本を作ってください。\n\n# 重複禁止（過去に扱ったテーマ）\n{hist}")
     if topic:
         return (f"テーマ「{topic}」（カテゴリ: {category}）の雑学で、視聴者が「へぇ！」と驚く"
                 f"35〜50秒の台本を作ってください。")
@@ -309,6 +332,8 @@ def assemble(s: Script, category, outro, writer):
         "scenes": [x for x in (_scene(sc, s.comment_prompt) for sc in s.scenes) if x["narration"]]
                   + [outro_scene(outro, s.comment_prompt)],
         "comment_prompt": s.comment_prompt,
+        "trend_keyword": s.trend_keyword,
+        "trend_note": s.trend_note,
         "sources": s.sources,
         "thumb_text": s.thumb_text,
         "thumb_prompt": s.thumb_prompt,
@@ -323,7 +348,7 @@ def pick_category(seed=None, recent_categories=(), weights=None):
 
 
 def generate(history, outro, seed=None, recent_categories=(), writer="claude", category=None, topic=None,
-             fmt=None, format_weights=None, category_weights=None):
+             fmt=None, format_weights=None, category_weights=None, trend=False):
     """Write a script. With topic set, write about that topic instead of choosing one."""
     llm.reset()
     category = category or pick_category(seed, recent_categories, category_weights)
@@ -332,7 +357,10 @@ def generate(history, outro, seed=None, recent_categories=(), writer="claude", c
     fw = format_weights or FORMAT_WEIGHTS
     fmt = fmt if fmt in FORMATS else rng.choices(list(fw), weights=list(fw.values()))[0]
     print(f"[generate] format: {fmt}")
-    prompt = RESEARCH_PROMPT.format(theme_line=theme_line(category, history, topic),
+    if trend:
+        category = "時事"
+        print("[generate] trend mode")
+    prompt = RESEARCH_PROMPT.format(theme_line=theme_line(category, history, topic, trend and not topic),
                                     format_name=FORMATS[fmt][0], format_guide=FORMATS[fmt][1])
     notes = None
     if writer in ("gemini", "gemini+claude"):

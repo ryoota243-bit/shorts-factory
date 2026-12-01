@@ -29,6 +29,7 @@ def main():
                     help="scripts/archive の既存台本で動画だけ作り直す（例: 2026-11-24_12）")
     ap.add_argument("--upload", action="store_true", help="作った動画を YouTube にアップロードする")
     ap.add_argument("--analytics-only", action="store_true", help="YouTube の分析レポートだけ更新する")
+    ap.add_argument("--trend", action="store_true", help="時事ネタ連動の雑学を作る")
     ap.add_argument("--format", choices=["standard", "quiz", "myth"], help="台本の形式を指定（省略時は日替わり）")
     ap.add_argument("--upload-only", nargs="*", default=[],
                     help="output/ にある完成済みの動画（例: 2026-11-24_08_gemini）をアップロードだけする")
@@ -124,7 +125,7 @@ def main():
                 try:
                     if first is None:
                         s = generate(topics, cfg["outro"], seed=seed, recent_categories=recent, writer=w,
-                                     fmt=a.format, **tuned)
+                                     fmt=a.format, trend=want_trend(a, cfg, seed), **tuned)
                         first = s
                     else:  # same topic & category as the first writer
                         s = generate(topics, cfg["outro"], writer=w, fmt=first.get("format"),
@@ -150,6 +151,14 @@ def main():
         upload_all(made, out, cfg, history, hist_path)
     write_notes(made, out, cfg)
     print(f"[daily] made: {made}")
+
+
+def want_trend(a, cfg, seed):
+    """Trend-linked trivia: forced by --trend, otherwise on a share of days (config daily.trend_ratio)."""
+    import random
+    if a.trend:
+        return True
+    return random.Random(seed * 13 + 5).random() < float(cfg.get("daily", {}).get("trend_ratio", 0))
 
 
 def upload_all(names, out, cfg, history, hist_path):
@@ -193,6 +202,11 @@ def notes_for(names, out, cfg):
             c = m["cost"]
             lines += [f"Claude API の費用（推定）: 約{c['jpy']}円（$" + f"{c['usd']:.3f}）　" +
                       " / ".join(f"{k} ${v:.3f}" for k, v in sorted(c["by_task"].items(), key=lambda x: -x[1])), ""]
+        sp = ROOT / "scripts/archive" / f"{n}.json"
+        if sp.exists():
+            sj = json.loads(sp.read_text(encoding="utf-8"))
+            if sj.get("trend_keyword"):
+                lines += [f"**時事ネタ連動**: 「{sj['trend_keyword']}」（{sj.get('trend_note', '')}）", ""]
         if m.get("factcheck"):
             lines += ["**Claude 校閲メモ**", ""] + [f"- {x}" for x in m["factcheck"]] + [""]
         if m.get("qa"):
