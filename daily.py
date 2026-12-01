@@ -29,6 +29,7 @@ def main():
                     help="scripts/archive の既存台本で動画だけ作り直す（例: 2026-11-24_12）")
     ap.add_argument("--upload", action="store_true", help="作った動画を YouTube にアップロードする")
     ap.add_argument("--analytics-only", action="store_true", help="YouTube の分析レポートだけ更新する")
+    ap.add_argument("--scheduled", action="store_true", help="毎朝の自動実行（時事1本＋通常1本）")
     ap.add_argument("--trend", action="store_true", help="時事ネタ連動の雑学を作る")
     ap.add_argument("--format", choices=["standard", "quiz", "myth"], help="台本の形式を指定（省略時は日替わり）")
     ap.add_argument("--upload-only", nargs="*", default=[],
@@ -125,7 +126,7 @@ def main():
                 try:
                     if first is None:
                         s = generate(topics, cfg["outro"], seed=seed, recent_categories=recent, writer=w,
-                                     fmt=a.format, trend=want_trend(a, cfg, seed), **tuned)
+                                     fmt=a.format, trend=want_trend(a, cfg, i), **tuned)
                         first = s
                     else:  # same topic & category as the first writer
                         s = generate(topics, cfg["outro"], writer=w, fmt=first.get("format"),
@@ -153,12 +154,12 @@ def main():
     print(f"[daily] made: {made}")
 
 
-def want_trend(a, cfg, seed):
-    """Trend-linked trivia: forced by --trend, otherwise on a share of days (config daily.trend_ratio)."""
-    import random
+def want_trend(a, cfg, i):
+    """Which of today's videos is trend-linked: forced by --trend, otherwise the slots in
+    config daily.trend_slots (default: the first video of the day)."""
     if a.trend:
         return True
-    return random.Random(seed * 13 + 5).random() < float(cfg.get("daily", {}).get("trend_ratio", 0))
+    return a.scheduled and i in cfg.get("daily", {}).get("trend_slots", [0])
 
 
 def upload_all(names, out, cfg, history, hist_path):

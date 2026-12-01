@@ -103,7 +103,11 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
-          args="--count ${{ github.event.inputs.count || 1 }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            args="--scheduled"   # daily: config daily.count videos (trend-linked + regular)
+          else
+            args="--count ${{ github.event.inputs.count || 1 }}"
+          fi
           [ "${{ github.event.inputs.compare }}" = "true" ] && args="$args --compare"
           [ -n "${{ github.event.inputs.format }}" ] && args="$args --format ${{ github.event.inputs.format }}"
           [ "${{ github.event.inputs.trend }}" = "true" ] && args="$args --trend"

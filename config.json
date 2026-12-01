@@ -41,8 +41,10 @@
     "intro_character_credit": ""
   },
   "daily": {
-    "count": 1,
-    "trend_ratio": 0.4
+    "count": 2,
+    "trend_slots": [
+      0
+    ]
   },
   "outro": {
     "narration": "知ってた？コメントで教えてね",
