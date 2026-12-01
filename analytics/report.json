@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T20:57",
+  "generated": "2026-12-01T16:14",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -68,7 +68,7 @@
       "category": "身近なモノ",
       "format": "standard",
       "writer": "claude",
-      "views": 1209,
+      "views": 1205,
       "averageViewPercentage": 48.1,
       "averageViewDuration": 19,
       "likes": 5,
@@ -158,13 +158,28 @@
       "category": "スポーツ",
       "format": "quiz",
       "writer": "gemini+claude",
-      "views": 1,
-      "averageViewPercentage": 59.4,
-      "averageViewDuration": 21,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "subscribersGained": 0
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
+      "name": "2026-11-29_01",
+      "video_id": "KbrtjVmDLxA",
+      "topic": "球技最速",
+      "category": "スポーツ",
+      "format": "quiz",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
     },
     {
       "name": "2026-11-30_01",
@@ -172,6 +187,21 @@
       "topic": "ヒマワリが太陽を追わない理由",
       "category": "科学",
       "format": "myth",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
+      "name": "2026-12-01_01",
+      "video_id": "yoSQkJcBQIo",
+      "topic": "イチゴの本当の果実",
+      "category": "食べ物",
+      "format": "standard",
       "writer": "gemini+claude",
       "views": null,
       "averageViewPercentage": null,
@@ -230,8 +260,8 @@
   "by_format": {
     "standard": {
       "videos": 4,
-      "views": 4203,
-      "avg_views": 1050.8,
+      "views": 4199,
+      "avg_views": 1049.8,
       "avg_view_percentage": 74.9
     },
     "myth": {
@@ -250,8 +280,8 @@
   "by_category": {
     "身近なモノ": {
       "videos": 1,
-      "views": 1209,
-      "avg_views": 1209.0,
+      "views": 1205,
+      "avg_views": 1205.0,
       "avg_view_percentage": 48.1
     },
     "歴史": {

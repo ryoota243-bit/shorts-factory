@@ -1,0 +1,188 @@
+{
+  "topic": "映画館の椅子が赤い理由",
+  "category": "時事",
+  "writer": "gemini+claude",
+  "title": "映画館の椅子が[赤色]な理由",
+  "youtube_title": "映画館の椅子に「赤色」が多いのはなぜ？ #雑学 #shorts",
+  "description": "映画館の座席に赤色が多いのには、劇場の伝統や人間の目の仕組みが関係しているといわれます。\n12月1日の映画の日にちなんだ雑学です！\n#雑学 #映画館 #shorts #クイズ",
+  "tags": [
+    "雑学",
+    "映画館",
+    "映画の日",
+    "プルキニエ現象",
+    "クイズ",
+    "shorts"
+  ],
+  "theme": {
+    "bg": [
+      "#1a0505",
+      "#2d0a0a"
+    ],
+    "accent": "#ff4d4d"
+  },
+  "mood": "science",
+  "pronunciations": {},
+  "scenes": [
+    {
+      "narration": "赤い座席は、目の仕組みと関係。青や緑より[赤]が多いのには理由があります。",
+      "visual": {
+        "type": "photo",
+        "query": "red cinema seats",
+        "ai_prompt": "A perspective shot looking down an aisle of classic red velvet seats in an empty movie theater, soft warm lighting, ultra-realistic photo",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "💺",
+          "text": "赤い座席"
+        }
+      }
+    },
+    {
+      "narration": "理由はどれ？1番、虫よけ。2番、暗闇で目立たない。3番、涼しく見える。",
+      "visual": {
+        "type": "quiz",
+        "question": "映画館の椅子が赤い理由は？",
+        "choices": [
+          "虫よけ",
+          "暗闇で目立たない",
+          "涼しく見える"
+        ],
+        "answer": 2,
+        "reveal": false,
+        "countdown": true
+      },
+      "hold": 3.3
+    },
+    {
+      "narration": "正解は2番、[暗闇で目立たない]からと言われています！",
+      "visual": {
+        "type": "quiz",
+        "question": "映画館の椅子が赤い理由は？",
+        "choices": [
+          "虫よけ",
+          "暗闇で目立たない",
+          "涼しく見える"
+        ],
+        "answer": 2,
+        "reveal": true,
+        "countdown": false
+      }
+    },
+    {
+      "narration": "暗くなると人の目は、[赤]を青より先に暗く感じるようになります。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "青い座席",
+            "value": "明るく残る",
+            "color": "#3388ff",
+            "note": "まだ見える",
+            "emoji": "🔵"
+          },
+          {
+            "label": "赤い座席",
+            "value": "黒く沈む",
+            "color": "#ff4444",
+            "note": "目立たない",
+            "emoji": "🔴"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "これがプルキニエ現象。座席が[闇に溶け]、画面に集中しやすいんです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Low angle shot from an audience perspective in a dark cinema, empty theater seats blending into black shadows, giant glowing cinema screen lighting up theater atmosphere, ultra-realistic photo",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🎬",
+          "text": "暗闇に沈む座席"
+        }
+      }
+    },
+    {
+      "narration": "伝統や汚れ隠しに加え、暗闇で沈む[赤]は映画館向きの色なんです。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "🎭",
+            "text": "オペラ劇場の伝統"
+          },
+          {
+            "emoji": "🧽",
+            "text": "汚れが目立ちにくい"
+          },
+          {
+            "emoji": "🌑",
+            "text": "暗闇で目立たない"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "知ってた？コメントで教えて！",
+  "trend_keyword": "映画館",
+  "trend_note": "12月1日は、1896年に神戸で日本初の映画一般公開が行われたことにちなむ「映画の日」",
+  "sources": [
+    "https://www.britannica.com/science/Purkinje-effect",
+    "https://www.recordchina.co.jp/b774255-s0-c30-d0148.html",
+    "https://ja.wikipedia.org/wiki/%E6%98%A0%E7%94%BB%E3%81%AE%E6%97%A5"
+  ],
+  "thumb_text": "映画館の椅子、[なぜ赤]？",
+  "thumb_prompt": "A dramatic cinema hall viewed from behind empty rows of luxurious red velvet theater seats facing a glowing blank white cinema screen, cinematic lighting, ultra-realistic photography",
+  "format": "quiz",
+  "gen_cost": {
+    "usd": 0.4427,
+    "jpy": 69,
+    "by_task": {
+      "factcheck": 0.3781,
+      "convert": 0.0646
+    },
+    "tokens": {
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 26769,
+        "out": 10204,
+        "searches": 5
+      },
+      "convert": {
+        "model": "claude-opus-5-5",
+        "in": 6796,
+        "out": 1869,
+        "searches": 0
+      }
+    }
+  },
+  "factcheck": [
+    "1シーン目：前置きの「〜でもよさそうなのに」をやめ、「赤い座席は、目の仕組みと関係。」と言い切る形にした。",
+    "1シーン目：暗闇で目立たない「黒」を比べる色にすると話が崩れるため、「青や緑」に変えた。",
+    "クイズの不正解「汚れ防止」は実際に挙げられている説の一つなので、「虫よけ」に替えた。",
+    "クイズの不正解「眠気防止」は「赤は気分を高める」という話と混ざりやすいため、「涼しく見える」に替えた。",
+    "選択肢と正解の「暗闇で消える」は言い過ぎなので、「暗闇で目立たない」にした。正解の発表も「〜と言われています」に弱めた。",
+    "4シーン目：「真っ先に認識できなくなる」を、Britannicaの説明どおり「青より先に暗く感じる」に直した。compare の value・note も合わせた。",
+    "5シーン目：「画面だけに集中できる仕組み」を「画面に集中しやすい」に弱め、プルキニエ現象の名前を入れた（tagsと一致）。",
+    "6シーン目：4シーン目とくり返しになっていたlistを「赤が選ばれる主な説」（伝統・汚れ・暗闇）に替え、諸説あることを示した。",
+    "締めの文：言い過ぎの因果（見えなくなるから赤）を、単独で意味が通る「暗闇で沈む赤は映画館向きの色」に直した。",
+    "youtube_title と description の「ばかり」を「多い」に、「科学的な理由があります」を「関係しているといわれます」に直した。",
+    "クイズの選択肢に絵文字を足し、文字だけの場面が続く感じを減らした（答えを示す絵文字は使っていない）。",
+    "trend_note：資料によって書き方が違う公開期間は省き、1896年・神戸の初公開にちなむことを明記した。",
+    "sources を、確認に使った Britannica・レコードチャイナ・Wikipedia（映画の日）に替えた。"
+  ]
+}
