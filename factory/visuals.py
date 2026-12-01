@@ -185,6 +185,9 @@ def wrap(chars, fnt, max_w, hi=None):
     return _wrap_with(chars, fnt, max_w, break_points(plain))
 
 
+LOOSE_WRAP = False  # set when the last wrap had to break inside a word (fit_text then shrinks instead)
+
+
 def _wrap_with(chars, fnt, max_w, pts):
     total = sum(glen(fnt, c) for c, _ in chars)
     n0 = max(1, math.ceil(total / max_w))
@@ -200,6 +203,8 @@ def _wrap_with(chars, fnt, max_w, pts):
             target += fnt.size
     # no word boundary lets it fit (e.g. 目立たないからと言われています): break at characters, but
     # still prefer word boundaries where they exist
+    global LOOSE_WRAP
+    LOOSE_WRAP = True
     plain = "".join(c for c, _ in chars)
     loose = set(pts or ()) | {i for i in range(1, len(plain)) if plain[i - 1] in "はがをにでともへ、"
                               and plain[i] not in NO_HEAD}
@@ -532,10 +537,12 @@ class NumberLayer(Layer):
 
 def fit_text(text, size, max_w, max_h, min_size=24, **kw):
     """rich_text shrunk (font size first, then scale) until it fits max_w x max_h."""
+    global LOOSE_WRAP
     sz = size
     while True:
+        LOOSE_WRAP = False
         im = rich_text(text, sz, max_w - 20, **kw)
-        if (im.width <= max_w and im.height <= max_h) or sz <= min_size:
+        if (im.width <= max_w and im.height <= max_h and not LOOSE_WRAP) or sz <= min_size:
             break
         sz = int(sz * 0.9)
     k = min(1.0, max_w / im.width, max_h / im.height)
@@ -586,8 +593,8 @@ class CompareLayer(Layer):
                 d.ellipse((CW / 2 - 75, 135, CW / 2 + 75, 285), fill=col)
             put(card, fit_text(it.get("value", ""), 120, 410, 190, fill=readable_on_white(col)), 300, 190)
             if it.get("note"):
-                note = fit_text(it["note"], 44, 400, 135, min_size=40, fill=(70, 70, 70), weight="Bold")
-                if note.height >= 40 * 0.9:   # still readable on a phone; otherwise leave it out
+                note = fit_text(it["note"], 56, 410, 135, min_size=46, fill=(70, 70, 70), weight="Bold")
+                if note.height >= 46 * 0.9:   # still readable on a phone; otherwise leave it out
                     put(card, note, 495, 135)
                 else:
                     print(f"  [visuals] compare note too long, omitted: {it['note']}")
