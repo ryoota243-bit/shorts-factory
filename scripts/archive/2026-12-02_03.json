@@ -1,0 +1,163 @@
+{
+  "topic": "電子レンジの加熱の仕組み",
+  "category": "身近なモノ",
+  "writer": "gemini+claude",
+  "title": "電子レンジは内側から温めない！？",
+  "youtube_title": "電子レンジは中から温める？よくある大誤解 #雑学 #shorts",
+  "description": "電子レンジは食品を「内側から温める」と思っていませんか？実はそれ、米農務省（USDA）も否定するよくある誤解です。電波が届く深さの目安と、肉まんの具が熱くなりやすい理由を解説します！\n#雑学 #電子レンジ #科学 #豆知識",
+  "tags": [
+    "雑学",
+    "電子レンジ",
+    "科学",
+    "豆知識",
+    "料理"
+  ],
+  "theme": {
+    "bg": [
+      "#1A1A2E",
+      "#16213E"
+    ],
+    "accent": "#FF9F43"
+  },
+  "mood": "science",
+  "pronunciations": {
+    "熱伝導": "ねつでんどう",
+    "水分量": "すいぶんりょう"
+  },
+  "scenes": [
+    {
+      "narration": "実は[外側の層]から温めています。電波は表面近くで熱に変わるのです。",
+      "visual": {
+        "type": "photo",
+        "query": "microwave oven food",
+        "ai_prompt": "A bowl of hot food being heated inside a microwave oven, warm glowing interior light, no text, realistic photograph",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🍲",
+          "text": "外側の層から温まる"
+        }
+      }
+    },
+    {
+      "narration": "肉まんの具が熱いのは、電波が届く深さにあり、皮と[水分量]も違うからです。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "🥟",
+        "text": "皮と具で水分量が違う"
+      }
+    },
+    {
+      "narration": "厚い食品では、先に温まるのは中心ではなく[外側]の層です。",
+      "visual": {
+        "type": "compare",
+        "relation": "not_equal",
+        "items": [
+          {
+            "label": "誤解",
+            "value": "内側から",
+            "color": "#888888",
+            "note": "中心が先に温まる",
+            "emoji": "❌"
+          },
+          {
+            "label": "真実",
+            "value": "外側から",
+            "color": "#FF9F43",
+            "note": "外側の層が先に温まる",
+            "emoji": "⭕"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "電波が直接届く深さは、表面から[約4センチ]までが目安です。",
+      "visual": {
+        "type": "number",
+        "value": 4,
+        "unit": "cm",
+        "label": "電波が届く深さの目安"
+      }
+    },
+    {
+      "narration": "分厚い食品の中心は、外側からの[熱伝導]で温まっているのです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A thick piece of roast meat cut in half on a plate, cross-section showing a hot steaming outer layer and a cooler center, kitchen setting, no text, realistic photograph",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "♨️",
+          "text": "熱伝導で中心へ"
+        }
+      }
+    },
+    {
+      "narration": "電子レンジが直接温めるのは、中心ではなく[外側の層]なんですね。",
+      "visual": {
+        "type": "text",
+        "text": "中心は後から温まる",
+        "emoji": "💡"
+      }
+    },
+    {
+      "narration": "中が冷たかった経験ある？コメントで教えて",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "中が冷たかった経験ある？コメントで教えて",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "中が冷たかった経験ある？コメントで教えて",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/cooking-microwave-ovens",
+    "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens",
+    "https://news.yahoo.co.jp/expert/articles/264d9a8ffb1ed2c3bdf6ea50ae7b4d9c20625ee7"
+  ],
+  "thumb_text": "レンジは[内側]から温めない！？",
+  "thumb_prompt": "A cinematic close-up of a modern microwave oven with food inside, warm golden glow from the interior light, clean kitchen background, no text, sharp focus, hyper-realistic photography",
+  "format": "myth",
+  "gen_cost": {
+    "usd": 0.4377,
+    "jpy": 68,
+    "by_task": {
+      "factcheck": 0.3804,
+      "convert": 0.0573
+    },
+    "tokens": {
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 23369,
+        "out": 10577,
+        "searches": 6
+      },
+      "convert": {
+        "model": "claude-opus-5-5",
+        "in": 6673,
+        "out": 1529,
+        "searches": 0
+      }
+    }
+  },
+  "factcheck": [
+    "シーン1：「他の調理器具と同じで」を削除（電子レンジは外側の層の中で直接熱を生むので仕組みが違う）。「外側の層」「表面近くで熱に変わる」に変更。",
+    "シーン1：画面の文字を「外側の層から温まる」に変更。ai_prompt に「no text」を追加。",
+    "シーン2：「表面の熱だけが空気中へ逃げる」は根拠がなく言い過ぎなので、「電波が届く深さにあり、皮と水分量も違う」に差し替え。",
+    "シーン2：illustration の文字がナレーションの丸写しだったため、「皮と具で水分量が違う」に変更。",
+    "シーン3：「電波は表面から届いています」があいまいなので、「厚い食品では先に温まるのは外側の層」に変更。真実の note も「外側の層が先に温まる」に変更。",
+    "シーン4：ナレーション「約3センチ」と画面「2.5〜3.8cm」の食い違いを直し、どちらも「約4cm（目安）」にそろえた（USDAの1〜1½インチの上限）。",
+    "シーン4：label を「電波が届く深さの目安」に変更。",
+    "シーン5：ai_prompt を図解から料理の断面の写真風に変更（文字が崩れて出るのを防ぐ）。",
+    "シーン6：「温めているのは中ではなく外側」を「直接温めるのは中心ではなく外側の層」に変更（中心も熱伝導で温まるため）。画面の文字も丸写しにならないよう変更。",
+    "説明文：「本当の理由」を「熱くなりやすい理由」に、「電波が届く深さ」を「電波が届く深さの目安」に変更。",
+    "pronunciations に「水分量」を追加。thumb_prompt に「no text」を追加。",
+    "sources に、肉まんの皮と具の水分量の違いを説明した記事（Yahoo!ニュース エキスパート）を追加。"
+  ]
+}

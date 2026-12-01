@@ -30,5 +30,9 @@
   "花托": {
     "reading": "カタク",
     "accent_type": 0
+  },
+  "通気孔": {
+    "reading": "ツウキコウ",
+    "accent_type": 3
   }
 }

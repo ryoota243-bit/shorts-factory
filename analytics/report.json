@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T16:14",
+  "generated": "2026-12-01T22:04",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -53,8 +53,8 @@
       "category": "日本の文化",
       "format": "standard",
       "writer": "claude",
-      "views": 1,
-      "averageViewPercentage": 18.9,
+      "views": 5,
+      "averageViewPercentage": 18.7,
       "averageViewDuration": 8,
       "likes": 0,
       "comments": 0,
@@ -83,7 +83,7 @@
       "category": "歴史",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1203,
+      "views": 1208,
       "averageViewPercentage": 58.5,
       "averageViewDuration": 23,
       "likes": 2,
@@ -98,8 +98,8 @@
       "category": "人体",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 757,
-      "averageViewPercentage": 101.6,
+      "views": 770,
+      "averageViewPercentage": 100.7,
       "averageViewDuration": 39,
       "likes": 2,
       "comments": 0,
@@ -113,10 +113,10 @@
       "category": "昆虫",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1034,
-      "averageViewPercentage": 91.3,
+      "views": 1223,
+      "averageViewPercentage": 90.7,
       "averageViewDuration": 31,
-      "likes": 0,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -128,13 +128,13 @@
       "category": "歴史",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 1086,
-      "averageViewPercentage": 54.3,
-      "averageViewDuration": 18,
-      "likes": 3,
+      "views": 1278,
+      "averageViewPercentage": 52.9,
+      "averageViewDuration": 17,
+      "likes": 5,
       "comments": 0,
       "shares": 0,
-      "subscribersGained": 0
+      "subscribersGained": 1
     },
     {
       "name": "2026-11-28_01",
@@ -143,10 +143,10 @@
       "category": "宇宙",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 2,
-      "averageViewPercentage": 56.9,
-      "averageViewDuration": 20,
-      "likes": 0,
+      "views": 1148,
+      "averageViewPercentage": 112.3,
+      "averageViewDuration": 40,
+      "likes": 3,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -188,13 +188,13 @@
       "category": "科学",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": null,
-      "averageViewPercentage": null,
-      "averageViewDuration": null,
-      "likes": null,
-      "comments": null,
-      "shares": null,
-      "subscribersGained": null
+      "views": 1,
+      "averageViewPercentage": 28.4,
+      "averageViewDuration": 9,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
     },
     {
       "name": "2026-12-01_01",
@@ -259,16 +259,16 @@
   ],
   "by_format": {
     "standard": {
-      "videos": 4,
-      "views": 4199,
-      "avg_views": 1049.8,
-      "avg_view_percentage": 74.9
+      "videos": 5,
+      "views": 5554,
+      "avg_views": 1110.8,
+      "avg_view_percentage": 82.1
     },
     "myth": {
       "videos": 1,
-      "views": 1086,
-      "avg_views": 1086.0,
-      "avg_view_percentage": 54.3
+      "views": 1278,
+      "avg_views": 1278.0,
+      "avg_view_percentage": 52.9
     },
     "手動投稿": {
       "videos": 3,
@@ -286,21 +286,27 @@
     },
     "歴史": {
       "videos": 2,
-      "views": 2289,
-      "avg_views": 1144.5,
-      "avg_view_percentage": 56.4
+      "views": 2486,
+      "avg_views": 1243.0,
+      "avg_view_percentage": 55.7
     },
     "人体": {
       "videos": 1,
-      "views": 757,
-      "avg_views": 757.0,
-      "avg_view_percentage": 101.6
+      "views": 770,
+      "avg_views": 770.0,
+      "avg_view_percentage": 100.7
     },
     "昆虫": {
       "videos": 1,
-      "views": 1034,
-      "avg_views": 1034.0,
-      "avg_view_percentage": 91.3
+      "views": 1223,
+      "avg_views": 1223.0,
+      "avg_view_percentage": 90.7
+    },
+    "宇宙": {
+      "videos": 1,
+      "views": 1148,
+      "avg_views": 1148.0,
+      "avg_view_percentage": 112.3
     },
     "-": {
       "videos": 3,
@@ -309,5 +315,5 @@
       "avg_view_percentage": 77.7
     }
   },
-  "measured": 8
+  "measured": 9
 }

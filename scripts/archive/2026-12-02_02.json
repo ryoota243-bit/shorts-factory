@@ -1,0 +1,179 @@
+{
+  "topic": "カイロの正しい使い方",
+  "category": "時事",
+  "writer": "gemini+claude",
+  "title": "カイロは[揉むと逆効果]！？",
+  "youtube_title": "カイロは揉むと逆効果？温まりにくくなる理由 #雑学 #shorts",
+  "description": "12月1日はカイロの日！使い捨てカイロを早く温めようと揉んでいませんか？揉んでも早くは温まらず、かえって発熱しにくくなることがある理由と、メーカーがすすめる使い方を解説します。\n#カイロ #雑学 #豆知識 #shorts",
+  "tags": [
+    "カイロ",
+    "使い捨てカイロ",
+    "カイロの日",
+    "冬",
+    "雑学",
+    "豆知識",
+    "誤解"
+  ],
+  "theme": {
+    "bg": [
+      "#1a0f0a",
+      "#2b1408"
+    ],
+    "accent": "#ff6b35"
+  },
+  "mood": "science",
+  "pronunciations": {
+    "鉄粉": "てっぷん",
+    "通気孔": "つうきこう"
+  },
+  "scenes": [
+    {
+      "narration": "揉んでも早くは温まらず、かえって[発熱しなくなる]ことがあります。",
+      "visual": {
+        "type": "photo",
+        "query": "rubbing hand warmer",
+        "ai_prompt": "Close-up shot of hands in knit gloves rubbing a plain white unbranded disposable hand warmer packet with no text or logos, outdoors on a cold winter day, realistic documentary style.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🧤",
+          "text": "つい揉んでない？"
+        }
+      }
+    },
+    {
+      "narration": "カイロは鉄が空気中の酸素と結びつき、[サビる熱]で温まります。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "♨️",
+        "text": "鉄の酸化熱"
+      }
+    },
+    {
+      "narration": "袋の通気孔から酸素を取り込むため、揉むと[目詰まり]を起こすのです。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "強く揉む",
+            "value": "目詰まり",
+            "color": "#e63946",
+            "note": "酸素が入りにくい",
+            "emoji": "❌"
+          },
+          {
+            "label": "数回振る",
+            "value": "通気良好",
+            "color": "#2a9d8f",
+            "note": "酸素を取り込める",
+            "emoji": "⭕"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "実は[1978年]の全国発売当初は、中身を混ぜるため揉んでいました。",
+      "visual": {
+        "type": "number",
+        "value": 1978,
+        "unit": "年",
+        "label": "使い捨てカイロ全国発売"
+      }
+    },
+    {
+      "narration": "今のカイロは中身がよく混ざった状態で売られ、[揉まない]のが正解です。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "📜",
+            "text": "1978年 揉んで使う"
+          },
+          {
+            "emoji": "🏷️",
+            "text": "1988年 貼るカイロ"
+          },
+          {
+            "emoji": "✨",
+            "text": "現代 振るだけでOK"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "カイロは揉まずに、外袋から出して[数回振るだけ]で十分なのです。",
+      "visual": {
+        "type": "photo",
+        "query": "shaking hand warmer",
+        "ai_prompt": "Close-up photo of gloved hands gently shaking a plain white unbranded disposable hand warmer packet with no text or logos, outdoors in winter, cozy warm atmosphere.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "👋",
+          "text": "揉まずにシャカシャカ"
+        }
+      }
+    },
+    {
+      "narration": "知らずに揉んでた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "知らずに揉んでた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "知らずに揉んでた？コメントで教えて！",
+  "trend_keyword": "カイロ",
+  "trend_note": "12月1日は日本カイロ工業会（当時は日本使いすてカイロ同業会）が1991年に制定した「カイロの日」。",
+  "sources": [
+    "https://www.kobayashi.co.jp/brand/kiribai/trivia/detail03.html",
+    "https://www.athome.co.jp/vox/jtown/town/96040/",
+    "https://prtimes.jp/main/html/rd/p/000002346.000002360.html",
+    "https://www.excite.co.jp/news/article/NichinichiMagazine_ID004124/",
+    "https://ja.wikipedia.org/wiki/%E4%BD%BF%E3%81%84%E6%8D%A8%E3%81%A6%E3%82%AB%E3%82%A4%E3%83%AD",
+    "https://precious.jp/articles/-/57949"
+  ],
+  "thumb_text": "カイロは[揉んじゃダメ]！？",
+  "thumb_prompt": "A close-up shot of a plain white unbranded disposable hand warmer with no text or logos, held between two hands wearing thick knit gloves, frosty winter air, soft warm glow, highly detailed, dramatic winter lighting, no text.",
+  "format": "myth",
+  "gen_cost": {
+    "usd": 0.458,
+    "jpy": 71,
+    "by_task": {
+      "factcheck": 0.3938,
+      "convert": 0.0642
+    },
+    "tokens": {
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 31976,
+        "out": 9512,
+        "searches": 6
+      },
+      "convert": {
+        "model": "claude-opus-5-5",
+        "in": 6773,
+        "out": 1855,
+        "searches": 0
+      }
+    }
+  },
+  "factcheck": [
+    "シーン1「温かくならなくなります」→「発熱しなくなることがあります」（メーカーの表現に合わせて断定を弱めた）。1シーン目の文字を、ナレーションの丸写しにならないよう変更",
+    "シーン3：前後のつながりが不自然な「〜からです」を、単独で意味の通る文に変更",
+    "シーン3：compare の relation を not_equal から vs に変更。注記を「酸素が入らない」→「入りにくい」、ラベルを「揉まない」→「数回振る」に変更",
+    "シーン4「粉をほぐすため」→「中身を混ぜるため」（出典に合わせた）。「全国発売」と明記し、38文字→31文字に短縮",
+    "シーン4 number のラベル「揉むカイロ誕生」→「使い捨てカイロ全国発売」",
+    "シーン5：ナレーションを「中身がよく混ざった状態で売られ」と、出典で確かめられる理由に変更。リストの文言も変更",
+    "シーン6：裏付けのない「早く温めたいなら〜ポケットに」を削り、冒頭の事実を言い直す締めの文に変更。映像も「振る」場面に変更",
+    "youtube_title・description の「温まらなくなる」を「温まりにくくなる」「発熱しにくくなることがある」に弱めた",
+    "ai_prompt と thumb_prompt に「無地・文字なし・ロゴなし」を追加（外国語や商品ロゴの写り込み防止）",
+    "trend_note に「カイロの日」を制定した団体と制定年を追記",
+    "sources：確認できなかった2件を外し、実際に確かめた出典に入れ替え"
+  ]
+}

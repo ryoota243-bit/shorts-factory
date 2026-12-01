@@ -214,5 +214,23 @@
     "name": "2026-12-02_01",
     "category": "時事",
     "topic": "映画館の椅子が赤い理由"
+  },
+  {
+    "date": "2026-12-02",
+    "name": "2026-12-02_02",
+    "category": "時事",
+    "topic": "カイロの正しい使い方",
+    "youtube": [
+      "https://youtube.com/shorts/MxySZpP_SIg"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "name": "2026-12-02_03",
+    "category": "身近なモノ",
+    "topic": "電子レンジの加熱の仕組み",
+    "youtube": [
+      "https://youtube.com/shorts/3pzJjC7HCAw"
+    ]
   }
 ]
