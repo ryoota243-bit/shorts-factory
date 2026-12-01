@@ -192,11 +192,21 @@ def _wrap_with(chars, fnt, max_w, pts):
         target = total / n + fnt.size * 0.6
         while True:
             lines = _wrap_target(chars, fnt, min(max_w, target), pts)
-            if len(lines) <= n:
+            fits = all(sum(glen(fnt, c) for c, _ in l) <= max_w for l in lines)
+            if len(lines) <= n and fits:
                 return lines
             if target >= max_w:
                 break
             target += fnt.size
+    # no word boundary lets it fit (e.g. 目立たないからと言われています): break at characters, but
+    # still prefer word boundaries where they exist
+    plain = "".join(c for c, _ in chars)
+    loose = set(pts or ()) | {i for i in range(1, len(plain)) if plain[i - 1] in "はがをにでともへ、"
+                              and plain[i] not in NO_HEAD}
+    for cand in (pts, loose):
+        lines = _wrap_target(chars, fnt, max_w, cand)
+        if all(sum(glen(fnt, c) for c, _ in l) <= max_w for l in lines):
+            return lines
     return _wrap_target(chars, fnt, max_w, None)
 
 
