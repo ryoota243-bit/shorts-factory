@@ -745,11 +745,9 @@ class QuizLayer(Layer):
                 t0 = self.choice_times[i] if self.choice_times else 0.2 + i * 0.25
                 p = ease_out((t - t0) / 0.3)
                 if p > 0:
-                    # the choice being read right now pulses slightly bigger
-                    nxt = (self.choice_times[i + 1] if self.choice_times and i + 1 < len(self.choice_times)
-                           else t0 + 1.2)
-                    reading = self.choice_times and t0 <= t < nxt and not (self.countdown and dur - t <= 3.0)
-                    k = 1.0 + (0.045 * (1 - ease_out((t - t0) / 0.6)) + 0.015 if reading else 0.0)
+                    # every choice looks exactly the same until the answer is revealed (no emphasis that
+                    # could give the answer away); each one only slides in when it is read
+                    k = 1.0
                     place(im, card, W / 2 + (1 - p) * 260, cy, k, alpha=p)
         if self.countdown and not self.reveal:
             left = dur - t
