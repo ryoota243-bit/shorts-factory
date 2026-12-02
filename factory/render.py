@@ -283,6 +283,17 @@ def render(script_path, cfg, root, out_dir):
     credits = []
     topic = re.sub(r"[\[\]]", "", f"{script.get('title', '')} / {script.get('topic', '')}")
     layers = [make_layer(sc, theme, seed + i, cfg, root, credits, fps, topic) for i, sc in enumerate(script["scenes"])]
+    v0 = (script["scenes"][0].get("visual") or {}) if script["scenes"] else {}
+    if layers and v0.get("type") in ("photo", "ai") and not isinstance(layers[0], (V.PhotoLayer, V.VideoLayer)):
+        # no usable image for the opening scene: an emoji on a flat colour is a weak first screen, so open
+        # on the (checked) thumbnail image instead
+        found = thumbnail.bg_image(script, cfg, root)
+        if found:
+            print("  [render] scene 1 image missing: using the thumbnail image")
+            layers[0] = V.PhotoLayer(v0, theme, seed, found["path"])
+            layers[0].src_path = found["path"]
+            if found["credit"] not in credits:
+                credits.append(found["credit"])
     for i, layer in enumerate(layers):  # quiz: show each choice when the narration reads it
         if isinstance(layer, V.QuizLayer) and not layer.reveal:
             s0, s1 = scenes_t[i]
@@ -339,7 +350,7 @@ def render(script_path, cfg, root, out_dir):
     thumb_img = None
     try:
         thumb_img, tcredit = thumbnail.build(script, theme, cfg, root, layers, out_dir / f"{name}.thumb.png")
-        if tcredit:
+        if tcredit and tcredit not in credits:
             credits.append(tcredit)
     except Exception as e:
         print(f"  [thumb] skipped: {e}")

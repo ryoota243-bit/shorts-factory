@@ -22,22 +22,32 @@ def _vignette():
     return layer
 
 
+def bg_image(script, cfg, root):
+    """The checked AI image for script["thumb_prompt"] ({"path", "credit", ...}) or None. Cached, so
+    calling it twice (opening scene + thumbnail) costs one generation and one check."""
+    prompt = script.get("thumb_prompt")
+    if not prompt:
+        return None
+    plain = re.sub(r"[\[\]]", "", script.get("thumb_text") or script.get("title", ""))
+    v = {"type": "ai", "ai_prompt": prompt + ". Dramatic, high contrast, bold close-up subject, "
+                                             "uncluttered middle area, vertical poster composition"}
+    try:
+        found = assets.resolve(v, cfg, root / "cache", root, narration=f"サムネイル: {plain}",
+                               topic=re.sub(r"[\[\]]", "", f"{script.get('title', '')} / {script.get('topic', '')}"))
+        return found if found and found["kind"] == "image" else None
+    except Exception as e:
+        print(f"  [thumb] AI image failed: {e}")
+        return None
+
+
 def build(script, theme, cfg, root, layers, out_png):
     """Write the thumbnail and return (PIL RGB image, credit or None)."""
     text = script.get("thumb_text") or script.get("title", "")
     plain = re.sub(r"[\[\]]", "", text)
     bg, credit = None, None
-    prompt = script.get("thumb_prompt")
-    if prompt:
-        v = {"type": "ai", "ai_prompt": prompt + ". Dramatic, high contrast, bold close-up subject, "
-                                                 "uncluttered middle area, vertical poster composition"}
-        try:
-            found = assets.resolve(v, cfg, root / "cache", root, narration=f"サムネイル: {plain}",
-                                   topic=re.sub(r"[\[\]]", "", f"{script.get('title', '')} / {script.get('topic', '')}"))
-            if found and found["kind"] == "image":
-                bg, credit = Image.open(found["path"]).convert("RGB"), found["credit"]
-        except Exception as e:
-            print(f"  [thumb] AI image failed: {e}")
+    found = bg_image(script, cfg, root)
+    if found:
+        bg, credit = Image.open(found["path"]).convert("RGB"), found["credit"]
     if bg is None:
         src = next((getattr(l, "src_path", None) for l in layers if getattr(l, "src_path", None)), None)
         if src:

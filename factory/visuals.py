@@ -716,7 +716,7 @@ def backdrop(path, tint):
 class QuizLayer(Layer):
     """3-choice quiz. reveal=False: question + choices (+ 3-2-1 countdown at the end).
     reveal=True: the correct choice lights up, the others fade."""
-    LETTERS = "ABC"
+    LETTERS = "123"  # the narration reads "1番、…  2番、…", so the badges match it
     COLORS = [(37, 99, 235), (217, 119, 6), (22, 163, 74)]
 
     def __init__(self, spec, theme, seed=0):
@@ -738,7 +738,8 @@ class QuizLayer(Layer):
             card.paste(txt, (140, (132 - txt.height) // 2), txt)
             self.cards.append(card)
         self.ok_badge = emoji("⭕", 120)
-        self.nums = {n: rich_text(str(n), 150, stroke=12, fill=self.accent, shadow=True) for n in (1, 2, 3)}
+        # white, not a choice colour: the countdown digit must not look like a hint at choice 1-3
+        self.nums = {n: rich_text(str(n), 150, stroke=12, fill=(255, 255, 255), shadow=True) for n in (1, 2, 3)}
         ring = Image.new("RGBA", (240, 240), (0, 0, 0, 0))
         ImageDraw.Draw(ring).ellipse((6, 6, 234, 234), fill=(0, 0, 0, 150), outline=self.accent + (255,), width=10)
         self.ring = ring
