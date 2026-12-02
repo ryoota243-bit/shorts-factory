@@ -41,24 +41,22 @@ Claude の費用をかけたくないときは、校閲・読み間違いチェ�
 - 無料枠は回数制限が厳しいので、Google AI Pro などに付いている毎月の Google Cloud クレジットを有効にして、有料枠の API キーにしておくのがおすすめです。
 - Releases のノートには「Gemini 校閲メモ」と表示されます。費用は Google AI Studio の使用状況で確認してください。
 
-## 3D アニメ風の映像にする
+## 3D アニメ風の動画（別ワークフロー `3d-shorts`）
 
-写真の代わりに、すべての場面を Gemini が描く「3D アニメ風」の画像にできます。毎回同じオリジナルのマスコット
-（小さなドラゴン）が登場して、ナレーションの内容を演じます。画像はゆっくりズーム・移動して動きを付けます。
-標準（写真中心）の作り方はそのまま残っています。
+今まで通りの雑学動画（写真中心・毎朝の `daily-shorts`）とは別に、3D アニメ風の動画を作れます。
+すべての場面を Gemini が描く「3D アニメ風」の画像にして、毎回同じオリジナルのマスコット（小さなドラゴン）が
+ナレーションの内容を演じます。台本・校閲・チェックもすべて Gemini で行います（Claude は使いません）。
 
-| 切り替え方 | 範囲 |
-|---|---|
-| Actions → `daily-shorts` → `Run workflow` の「映像スタイル」で `3d_anime` を選ぶ | その回だけ |
-| Settings → Secrets and variables → Actions → **Variables** に `VISUAL_STYLE` = `3d_anime` を追加 | 毎朝の自動実行も含めてずっと |
-| `config.json` の `visual_style.mode` を `3d_anime` に変更 | ずっと（`standard` に戻せば元どおり） |
-
-- 必要なキーは `GEMINI_API_KEY` です（AI 画像を作るため）。
+- **作り方**：Actions → `3d-shorts` → `Run workflow`（手動のときだけ。毎朝の自動実行はありません）
+- **置き場所**：Releases の「〜の3Dアニメ風ショート」（タグは `3d-v…`）。動画名の末尾は `_3d`。YouTube へは自動でアップロードしません
+- **テーマの重複**：今まで通りの動画と同じ `history.json` を使うので、両方でテーマが重なりません
+- `scripts/queue/` の手書き台本は、今まで通りの動画でだけ使います
+- 必要なキーは `GEMINI_API_KEY` です
 - 最初の回にマスコットの見本画像を作り、`assets/characters/mascot_3d.png` として保存します（自動でリポジトリに保存）。
-  以降はこの画像を毎回 Gemini に見せるので、同じキャラクターが出ます。
+  以降はこの画像を毎回 Gemini に見せるので、同じキャラクターが出ます
 - キャラクターを変えたいときは、`config.json` の `visual_style.character`（英語の説明）を書き換えて
-  `mascot_3d.png` を消すか、好きな画像で `mascot_3d.png` を置き換えてください。
-- AI 画像の枚数が増えるので（1本あたり場面数＋サムネイル分）、標準より Gemini の利用料が増えます。
+  `mascot_3d.png` を消すか、好きな画像で `mascot_3d.png` を置き換えてください
+- AI 画像の枚数が増えるので（1本あたり場面数＋サムネイル分）、Gemini の利用料は今まで通りの動画より多くなります
 
 ## 初期設定：APIキー（Settings → Secrets and variables → Actions → New repository secret）
 

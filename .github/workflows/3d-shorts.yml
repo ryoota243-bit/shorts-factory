@@ -1,0 +1,108 @@
+name: 3d-shorts
+
+# 3D アニメ風の雑学ショート（Gemini だけで作る）。手動実行のみ・YouTube へはアップロードしない
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "作る本数"
+        default: "1"
+      trend:
+        description: "時事ネタ連動の雑学にする"
+        type: boolean
+        default: false
+      format:
+        description: "台本の形式（空欄=日替わり / standard / quiz / myth）"
+        default: ""
+      rerender:
+        description: "作り直す台本名（空白区切り、例: 2026-12-02_04_3d）。指定時は新規作成しない"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: daily-shorts   # shares history.json with daily-shorts: run one at a time
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-noto-color-emoji fonts-dejavu-core
+
+      - run: pip install -r requirements.txt
+
+      # AI images, downloaded stock photos and image-check verdicts are kept between runs
+      - name: Restore image cache
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: images-${{ github.run_id }}
+          restore-keys: images-
+
+      - name: Wait for VOICEVOX
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:50021/version && exit 0
+            sleep 3
+          done
+          echo "VOICEVOX did not start"; exit 1
+
+      - name: Generate videos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          AI_BACKEND: gemini
+          VISUAL_STYLE: 3d_anime
+        run: |
+          args="--count ${{ github.event.inputs.count || 1 }} --name-suffix _3d"
+          [ -n "${{ github.event.inputs.format }}" ] && args="$args --format ${{ github.event.inputs.format }}"
+          [ "${{ github.event.inputs.trend }}" = "true" ] && args="$args --trend"
+          [ -n "${{ github.event.inputs.rerender }}" ] && args="$args --rerender ${{ github.event.inputs.rerender }}"
+          python daily.py $args
+
+      - name: Save scripts and history
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add scripts history.json
+          [ -d analytics ] && git add analytics
+          [ -f dictionary.json ] && git add dictionary.json
+          [ -d assets/characters ] && git add assets/characters   # the mascot made on the first 3D run
+          git diff --cached --quiet && exit 0
+          git commit -m "3d: $(date -u +%F) scripts"
+          # main may have moved while the video was rendering: rebase and retry
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          echo "::warning::could not push scripts/history"
+
+      - name: Publish release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(output/*.mp4)
+          [ ${#files[@]} -eq 0 ] && { echo "no videos"; exit 0; }
+          tag="3d-v$(TZ=Asia/Tokyo date +%Y%m%d-%H%M)"
+          gh release create "$tag" output/*.mp4 output/*.json output/*.thumb.png \
+            --title "$(TZ=Asia/Tokyo date +%Y-%m-%d) の3Dアニメ風ショート" \
+            --notes-file output/RELEASE_NOTES.md
