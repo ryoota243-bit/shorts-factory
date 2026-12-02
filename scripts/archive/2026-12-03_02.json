@@ -1,0 +1,180 @@
+{
+  "topic": "ネーザルサイクル",
+  "category": "人体",
+  "writer": "gemini+claude",
+  "title": "鼻の通りは[左右で交代]している",
+  "youtube_title": "鼻が片方だけ詰まる理由｜左右で交代する「ネーザルサイクル」 #雑学 #shorts",
+  "description": "多くの人は、左右の鼻で均等に息をしているわけではありません。鼻の通りが数時間ごとに左右で入れ替わる「ネーザルサイクル」と、考えられている役割を解説します！\n#雑学 #shorts #人体 #豆知識",
+  "tags": [
+    "人体",
+    "雑学",
+    "豆知識",
+    "ネーザルサイクル",
+    "鼻づまり",
+    "呼吸",
+    "健康",
+    "科学",
+    "体の不思議"
+  ],
+  "theme": {
+    "bg": [
+      "#0B1B2B",
+      "#162D42"
+    ],
+    "accent": "#38BDF8"
+  },
+  "mood": "science",
+  "pronunciations": {
+    "ネーザルサイクル": "ねーざるさいくる"
+  },
+  "scenes": [
+    {
+      "narration": "鼻の片方は今、[休憩中]かも。多くの人は左右均等に息をしていません。",
+      "visual": {
+        "type": "photo",
+        "query": "woman breathing fresh air",
+        "ai_prompt": "Side profile of a calm woman breathing fresh air through her nose outdoors, gentle morning sunlight on her face, photorealistic, natural look, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "👃",
+          "text": "通りやすさに左右差"
+        }
+      }
+    },
+    {
+      "narration": "これはネーザルサイクル。片側の粘膜がふくらみ、[空気の通り道]を狭めます。",
+      "visual": {
+        "type": "compare",
+        "relation": "none",
+        "items": [
+          {
+            "label": "通る側",
+            "value": "主に呼吸",
+            "color": "#38BDF8",
+            "note": "粘膜が縮む",
+            "emoji": "💨"
+          },
+          {
+            "label": "休む側",
+            "value": "通りにくい",
+            "color": "#F472B6",
+            "note": "粘膜がふくらむ",
+            "emoji": "🛌"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "左右の交代は、日中なら[2〜3時間]ごとが目安。周期には個人差があります。",
+      "visual": {
+        "type": "number",
+        "value": 2,
+        "unit": "〜3時間",
+        "label": "日中の交代の目安"
+      }
+    },
+    {
+      "narration": "休む側の粘膜は乾きから回復し、[免疫]の働きも助けると考えられています。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Scientific micro scale illustration of human nasal mucosal surface with delicate cilia and a protective mucus barrier stopping floating airborne particles, hyper-detailed, clean medical visualization, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🛡️",
+          "text": "休む間に回復"
+        }
+      }
+    },
+    {
+      "narration": "空気の流れの差で、[感じやすい匂い]が左右で違うという研究もあります。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "👃🌸",
+        "text": "右と左で違う匂いの感度"
+      }
+    },
+    {
+      "narration": "左右交互に詰まるだけなら、多くは体の[正常なリズム]なんです。",
+      "visual": {
+        "type": "photo",
+        "query": "person deep breathing nature",
+        "ai_prompt": "A relaxed person gently closing eyes and taking a deep breath in a serene natural setting, warm atmospheric backlight, high quality realistic photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🧘",
+          "text": "交互の鼻づまりは正常"
+        }
+      }
+    },
+    {
+      "narration": "今どっちが通ってる？コメントで教えて",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "今どっちが通ってる？コメントで教えて",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "今どっちが通ってる？コメントで教えて",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://toyokeizai.net/articles/-/612156?page=3",
+    "https://www.tsunashimacl.com/otorhinolaryngology/stuffy-nose/",
+    "https://ic-clinic-shibuya.com/column-nasal-congestion-alternating/",
+    "https://gpnotebook.com/pages/ear-nose-and-throat/nasal-cycle",
+    "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2024.1380632/full",
+    "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0162918",
+    "https://www.researchgate.net/publication/12728657_Olfaction_-_The_world_smells_different_to_each_nostril"
+  ],
+  "thumb_text": "鼻の通りは、[左右で交代]している！？",
+  "thumb_prompt": "Extreme macro close-up of a human nose from below against a clean dramatic studio background, soft lighting showing gentle air flow streams in blue and pink, hyper-realistic, no text",
+  "format": "standard",
+  "gen_cost": {
+    "usd": 0.347,
+    "jpy": 54,
+    "by_task": {
+      "factcheck": 0.347
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 3587,
+        "out": 4489,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 10366,
+        "out": 4636,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 25769,
+        "out": 9113,
+        "searches": 5
+      }
+    }
+  },
+  "factcheck": [
+    "シーン1：「片方だけがお休み中」と言い切っていたので「休憩中かも」に変え、「多くの人は（約80%）」を加えた。タイトル（thumb_text）とも重ならないようにした。",
+    "thumb_text と title：「息をしている」は誇張なので「鼻の通りは左右で交代している」に直した。",
+    "youtube_title：前半に「鼻が片方だけ詰まる」というテーマの言葉を置き、「ネーザルサイクル」を入れた。「本当の理由」「驚きの仕組み」はやめた。",
+    "description：「人間は」を「多くの人は」に、「驚きの役割」を「考えられている役割」に直した。",
+    "シーン2とシーン3を入れ替えた。number のシーンを数字の話だけにするため、「ネーザルサイクル」という名前は compare のシーンへ移した。",
+    "周期：「約2〜3時間」に「日中なら」「目安」「個人差」を加えた。label は「日中の交代の目安」にした。",
+    "compare：対立ではないので relation を vs から none に直した。value は出典で裏付けのある「主に呼吸 / 通りにくい」にした。",
+    "シーン4：出典にない「ウイルスを防げなくなる」という因果を消した。代わりに「乾燥からの回復・免疫の働きを助けると考えられている」という説にした。",
+    "シーン5：「嗅覚の感度を高めている」という断定を、「感じやすい匂いが左右で違うという研究もある」に直した。",
+    "シーン6：堂々めぐりの締めを、「左右交互の鼻づまりは多くが正常なリズム」という意味の通る文に変えた。",
+    "画面の文字がナレーションの丸写しにならないよう、text を少し変えた（「通りやすさに左右差」「休む間に回復」など）。",
+    "sources：トップページやフォルダのURLを、確認に使った記事・論文のURLに差し替えた。"
+  ]
+}

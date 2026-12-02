@@ -1,0 +1,200 @@
+{
+  "topic": "みかんの房の数",
+  "category": "時事",
+  "writer": "gemini+claude",
+  "title": "みかんの房は[むく前にわかる]",
+  "youtube_title": "みかんの房の数はむく前にわかる！ヘタの白い点の正体とは #雑学 #shorts",
+  "description": "みかんのヘタを取った跡にある白い点。実はこの数を数えると、中の房の数がほぼわかります。\n白い点の正体と、房の数と甘さの関係もご紹介します。\n#みかん #雑学 #クイズ #ライフハック #shorts",
+  "tags": [
+    "みかん",
+    "温州みかん",
+    "雑学",
+    "豆知識",
+    "クイズ",
+    "3択クイズ",
+    "ライフハック",
+    "フルーツ",
+    "果物",
+    "冬の味覚"
+  ],
+  "theme": {
+    "bg": [
+      "#2b1404",
+      "#170901"
+    ],
+    "accent": "#ff9f1c"
+  },
+  "mood": "food",
+  "pronunciations": {
+    "房": "ふさ",
+    "跡": "あと",
+    "維管束": "いかんそく"
+  },
+  "scenes": [
+    {
+      "narration": "房の数は、ヘタの跡の[白い点]を数えれば分かります。",
+      "visual": {
+        "type": "photo",
+        "query": "fresh mikan mandarin",
+        "ai_prompt": "A close-up shot of fresh ripe Japanese mandarin oranges piled neatly in a wooden basket, bright natural lighting, commercial food photography, sharp focus",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🍊",
+          "text": "みかん"
+        }
+      }
+    },
+    {
+      "narration": "ヘタを取ると、白い点が[放射状]に並んでいます。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Macro close-up photo of the top of a mandarin orange with the green calyx removed, showing small white dots arranged radially in a circle around the center, sharp focus, clean bright background",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🍊",
+          "text": "ヘタの下に隠れた点"
+        }
+      }
+    },
+    {
+      "narration": "白い点の正体は？1番、種のなごり。2番、栄養の管。3番、香りの油の袋。",
+      "visual": {
+        "type": "quiz",
+        "question": "白い点の正体は？",
+        "choices": [
+          "種のなごり",
+          "栄養の管",
+          "香りの油の袋"
+        ],
+        "answer": 2,
+        "reveal": false,
+        "countdown": true
+      },
+      "hold": 3.3
+    },
+    {
+      "narration": "正解は、[2番の栄養の管]！維管束と呼ばれます。",
+      "visual": {
+        "type": "quiz",
+        "question": "白い点の正体は？",
+        "choices": [
+          "種のなごり",
+          "栄養の管",
+          "香りの油の袋"
+        ],
+        "answer": 2,
+        "reveal": true,
+        "countdown": false
+      }
+    },
+    {
+      "narration": "この管は[房1つに1本]ずつ通るので、数がほぼ一致します。",
+      "visual": {
+        "type": "compare",
+        "relation": "equal",
+        "items": [
+          {
+            "label": "ヘタの白い管",
+            "value": "1つ",
+            "color": "#f1faee",
+            "emoji": "⚪"
+          },
+          {
+            "label": "つながる房",
+            "value": "1つ",
+            "color": "#ff9f1c",
+            "emoji": "🍊"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "房が多いほど、よく育って[甘い]とも言われます。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "😋",
+        "text": "房が多い＝よく育った実"
+      }
+    },
+    {
+      "narration": "ヘタの白い点を数えれば、[むく前に房の数]が分かります。",
+      "visual": {
+        "type": "photo",
+        "query": "mandarin orange kotatsu",
+        "ai_prompt": "A warm and cozy Japanese living room in winter, a kotatsu table with a bowl of ripe mandarins, soft warm winter sunlight, peaceful atmosphere",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🍊",
+          "text": "こたつとみかん"
+        }
+      }
+    },
+    {
+      "narration": "家のみかんで試してみて！何房あった？",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "家のみかんで試してみて！何房あった？",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "家のみかんで試してみて！何房あった？",
+  "trend_keyword": "みかん",
+  "trend_note": "12月に入り本格的な出荷・消費の最盛期を迎える冬の定番フルーツ",
+  "sources": [
+    "https://weathernews.jp/s/topics/202211/210135/",
+    "https://marumamikan.com/choose/",
+    "https://www.kurashiru.com/articles/275a0d6f-62e3-467c-9fd2-e56b7c7749fa"
+  ],
+  "thumb_text": "みかんの房は、[むく前にわかる]！？",
+  "thumb_prompt": "A single fresh vibrant mandarin orange placed centrally on a dark textured background, spotlight illuminating its green stem calyx, ultra high resolution food photography, high contrast, no text",
+  "format": "quiz",
+  "gen_cost": {
+    "usd": 0.3915,
+    "jpy": 61,
+    "by_task": {
+      "factcheck": 0.3915
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 4423,
+        "out": 7077,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 10526,
+        "out": 5402,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 26562,
+        "out": 11700,
+        "searches": 4
+      }
+    }
+  },
+  "factcheck": [
+    "1シーン目：前置き（「中に何個入っているか、実は…」）をやめ、「房の数はヘタの跡の白い点で分かる」と言い切る文にした",
+    "クイズ：「房の数が分かる場所」は有名すぎて消去法でも解けるため、「白い点の正体」（維管束）に問題を変えた",
+    "クイズの選択肢：もっともらしい不正解「種のなごり」「香りの油の袋」を用意した",
+    "「円状に並ぶ」を、出典どおり「放射状に並ぶ」に直した（AI画像の指示も同じく修正）",
+    "「必ずつながる」「完全一致」は言い過ぎのため、出典どおり「ほぼ一致」に直した（JA真穴共選は「ほぼ間違えることなく」「通常」と表現）",
+    "compare：出典のない「10個＝10房」をやめ、「管1つ＝房1つ」にして単位を「1つ」にそろえた",
+    "number「10房以上 甘いみかんの目安」は出典がなく、ナレーションも数字の話ではないため、illustration に変えた",
+    "「多いほど甘い」は「〜とも言われます」とぼかし、出典が述べる理由（よく育ったから）を入れた",
+    "最後のシーン：「丸わかりですね」をやめ、冒頭の事実を言い直す締めの文にしてループするようにした",
+    "youtube_title：曖昧な「秘密」と、裏付けの弱い「見分け方」をやめ、「ヘタの白い点の正体」にした",
+    "description：「一発でわかる」を「ほぼわかる」に直し、甘さについての書き方を事実の範囲内にした",
+    "pronunciations：「維管束（いかんそく）」を追加した",
+    "sources：確認に使ったウェザーニュース、JA真穴共選、クラシルの記事に差し替えた"
+  ]
+}
