@@ -12,7 +12,7 @@ import os
 import shutil
 from pathlib import Path
 
-from factory import gemini, llm
+from factory import gemini, llm, style
 from factory.render import render
 
 ROOT = Path(__file__).resolve().parent
@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--scheduled", action="store_true", help="毎朝の自動実行（時事1本＋通常1本）")
     ap.add_argument("--trend", action="store_true", help="時事ネタ連動の雑学を作る")
     ap.add_argument("--format", choices=["standard", "quiz", "myth"], help="台本の形式を指定（省略時は日替わり）")
+    ap.add_argument("--name-suffix", default="",
+                    help="動画名の末尾に付ける文字（例: _3d → 2026-12-02_04_3d）")
     ap.add_argument("--upload-only", nargs="*", default=[],
                     help="output/ にある完成済みの動画（例: 2026-11-24_08_gemini）をアップロードだけする")
     a = ap.parse_args()
@@ -57,7 +59,7 @@ def main():
     used = {h["name"] for h in history} | {p.stem for p in archive.glob("*.json")}
     def next_name():
         n = 1
-        while f"{today}_{n:02d}" in used:
+        while any(u == f"{today}_{n:02d}" or u.startswith(f"{today}_{n:02d}_") for u in used):  # 04_3d uses 04 too
             n += 1
         return f"{today}_{n:02d}"
 
@@ -120,7 +122,7 @@ def main():
         seed = dt.date.today().toordinal() * 10 + i + len(history)
         recent = [h.get("category") for h in history[-6:] if h.get("category")]
         queue = sorted(queue_dir.glob("*.json"))
-        if queue and not a.compare:
+        if queue and not a.compare and not style.is_3d(cfg):  # hand-written scripts are for the regular videos
             script = json.loads(queue[0].read_text(encoding="utf-8"))
             queue[0].unlink()
             print(f"[daily] queue: {queue[0].name}")
@@ -150,11 +152,13 @@ def main():
             break
         base = next_name()
         for script, suffix in scripts:
-            make(script, base + suffix)
+            make(script, base + a.name_suffix + suffix)
         used.add(base)
         s0 = scripts[0][0]
-        history.append({"date": today, "name": base, "category": s0.get("category", ""),
+        history.append({"date": today, "name": base + a.name_suffix, "category": s0.get("category", ""),
                         "topic": s0.get("topic") or s0.get("title", "").replace("[", "").replace("]", "")})
+        if style.is_3d(cfg):
+            history[-1]["style"] = "3d_anime"
         hist_path.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if a.upload and made:
