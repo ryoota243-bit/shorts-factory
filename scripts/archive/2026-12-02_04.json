@@ -1,0 +1,179 @@
+{
+  "topic": "ノーベル経済学賞の正体",
+  "category": "お金・経済",
+  "writer": "gemini+gemini",
+  "title": "ノーベル経済学賞の[真実]",
+  "youtube_title": "ノーベル経済学賞はノーベル賞じゃない？驚きの正体 #雑学 #shorts",
+  "description": "毎年秋に発表される「ノーベル経済学賞」。実は、アルフレッド・ノーベルの遺言で作られた賞ではないことをご存じですか？その知られざる正体を解説します！\n\n#雑学 #shorts #経済 #ノーベル賞",
+  "tags": [
+    "ノーベル賞",
+    "ノーベル経済学賞",
+    "雑学",
+    "豆知識",
+    "経済",
+    "歴史",
+    "shorts"
+  ],
+  "theme": {
+    "bg": [
+      "#131722",
+      "#0b0d14"
+    ],
+    "accent": "#f59e0b"
+  },
+  "mood": "history",
+  "pronunciations": {
+    "経済学賞": "けいざいがくしょう",
+    "遺言": "ゆいごん"
+  },
+  "scenes": [
+    {
+      "narration": "実はノーベル賞じゃないんです。あの賞は、本来の[仲間]ではありません。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A tiny dragon standing on a grand classical podium, tilting its head in deep confusion while holding an ornate rolled parchment. Close-up shot with dramatic lighting.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "📜",
+          "text": "ノーベル経済学賞の謎"
+        }
+      }
+    },
+    {
+      "narration": "財団も[別物]と扱っていますが、名前が似ているので誤解されがちです。",
+      "visual": {
+        "type": "compare",
+        "relation": "not_equal",
+        "items": [
+          {
+            "label": "誤解",
+            "value": "ノーベル賞",
+            "color": "#64748b",
+            "note": "遺言で設立された",
+            "emoji": "❌"
+          },
+          {
+            "label": "真実",
+            "value": "銀行の賞",
+            "color": "#f59e0b",
+            "note": "財団も別物と認定",
+            "emoji": "⭕"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "授賞式が[他の部門]と合同で行われるため、同じ賞にしか見えないんです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A tiny dragon wearing a miniature formal tuxedo, proudly walking across a grand classical award ceremony stage surrounded by rich red velvet curtains. Wide-angle shot.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🏛️",
+          "text": "合同の授賞式"
+        }
+      }
+    },
+    {
+      "narration": "ノーベルの遺言にあったのは[5部門]だけで、経済学は含まれていません。",
+      "visual": {
+        "type": "number",
+        "value": 5,
+        "unit": "部門",
+        "label": "遺言にあった部門"
+      }
+    },
+    {
+      "narration": "スウェーデンの[中央銀行]が、創立300周年の記念に後から作りました。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "📅",
+            "text": "1968年に設立"
+          },
+          {
+            "emoji": "🏛️",
+            "text": "中央銀行が創設"
+          },
+          {
+            "emoji": "💰",
+            "text": "賞金も銀行が出資"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "賞金の出所も違う、世界最高峰の[銀行の記念賞]だったんです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A tiny dragon wearing oversized round glasses, sitting atop a huge stack of vintage antique books and nodding with a confident grin. Medium shot.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "📚",
+          "text": "銀行の記念賞"
+        }
+      }
+    },
+    {
+      "narration": "この事実、知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "この事実、知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "この事実、知ってた？コメントで教えて！",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://www.nobelprize.org/prizes/economic-sciences/",
+    "https://www.swedenabroad.se/",
+    "https://www.dlri.co.jp/report/macro/368551.html",
+    "https://ja.wikipedia.org/wiki/%E3%83%8E%E3%83%BC%E3%83%99%E3%83%AB%E7%B5%8C%E6%B8%88%E5%AD%A6%E8%B3%9E"
+  ],
+  "thumb_text": "ノーベル経済学賞は、[別物]！？",
+  "thumb_prompt": "A tiny dragon standing under a dramatic golden spotlight, looking shocked and clutching a large blank antique certificate with both hands. Eye-level shot, high contrast.",
+  "format": "myth",
+  "gen_cost": {
+    "usd": 0,
+    "jpy": 0,
+    "by_task": {},
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 3228,
+        "out": 5716,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 7566,
+        "out": 4875,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "gemini-3.1-pro-preview",
+        "in": 3869,
+        "out": 7721,
+        "searches": 0
+      }
+    }
+  },
+  "factcheck": [
+    "ナレーションが各シーンで35文字を超えていたため、すべて35文字以内に収まるよう簡潔に調整しました。",
+    "1シーン目の冒頭を、14文字の短い言い切り（「実はノーベル賞じゃないんです。」）にして前置きをなくしました。",
+    "compare（シーン2）の文字数が上限を超えていたため、value（6文字以内）とnote（12文字以内）に収め、誤解と真実の対比（ノーベル賞 vs 銀行の賞）をより明確にしました。",
+    "number（シーン4）の label が「遺言の本来の部門」となっておりやや不自然だったため、単独で意味が通る「遺言にあった部門」に変更しました。",
+    "参考情報として、Wikipediaのノーベル経済学賞のURLを出典（sources）に追加しました。"
+  ]
+}
