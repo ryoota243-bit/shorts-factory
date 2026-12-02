@@ -495,7 +495,7 @@ def render(script_path, cfg, root, out_dir):
     if chara is not None and cfg["video"].get("intro_character_credit"):
         desc += "\n" + cfg["video"]["intro_character_credit"]  # credit required by the art's terms
     qa_issues = []
-    if os.environ.get("ANTHROPIC_API_KEY") and cfg.get("qa", True):
+    if llm.available() and cfg.get("qa", True):
         try:
             from . import qa
             qa_issues = qa.review(mp4, script, scenes_t, subs, offset=0.0)

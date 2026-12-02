@@ -33,6 +33,16 @@ on:
         description: "比較モード（同じお題を Claude と Gemini の両方で台本化）"
         type: boolean
         default: false
+      style:
+        description: "映像スタイル（config=config.json/変数 VISUAL_STYLE のまま / standard=写真中心 / 3d_anime=3D アニメ風）"
+        type: choice
+        options: ["config", "standard", "3d_anime"]
+        default: "config"
+      backend:
+        description: "使う AI（config=config.json/変数 AI_BACKEND のまま / claude=Claude で校閲・チェック / gemini=Gemini だけ）"
+        type: choice
+        options: ["config", "claude", "gemini"]
+        default: "config"
 
 permissions:
   contents: write
@@ -102,6 +112,10 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          # Settings → Variables の AI_BACKEND（gemini にすると毎朝の自動実行も Gemini だけで動く）
+          AI_BACKEND: ${{ github.event.inputs.backend != 'config' && github.event.inputs.backend || vars.AI_BACKEND }}
+          # Settings → Variables の VISUAL_STYLE（3d_anime にすると毎朝の自動実行も 3D アニメ風）
+          VISUAL_STYLE: ${{ github.event.inputs.style != 'config' && github.event.inputs.style || vars.VISUAL_STYLE }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             args="--scheduled"   # daily: config daily.count videos (trend-linked + regular)
@@ -126,6 +140,7 @@ jobs:
           git add scripts history.json
           [ -d analytics ] && git add analytics
           [ -f dictionary.json ] && git add dictionary.json
+          [ -d assets/characters ] && git add assets/characters   # the mascot made on the first 3D run
           git diff --cached --quiet && exit 0
           git commit -m "daily: $(date -u +%F) scripts"
           # main may have moved while the video was rendering: rebase and retry

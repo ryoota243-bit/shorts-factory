@@ -1,11 +1,11 @@
-"""Automatic quality check of a rendered video (Claude looks at sampled frames + the script)."""
+"""Automatic quality check of a rendered video (Claude, or Gemini with ai_backend "gemini",
+looks at sampled frames + the script)."""
 import base64
 import json
 import subprocess
 from pathlib import Path
 from typing import List, Literal
 
-import anthropic
 from pydantic import BaseModel
 
 from . import llm
@@ -100,17 +100,23 @@ def review(mp4, script, scenes_t, subs, offset=0.0):
     img = base64.standard_b64encode(png.read_bytes()).decode()
     png.unlink()
     body = json.dumps({k: script[k] for k in ("title", "scenes") if k in script}, ensure_ascii=False)
-    client = anthropic.Anthropic()
-    res = client.messages.parse(
-        model=llm.model("qa"), max_tokens=8000, output_format=QA, output_config={"effort": "medium"},
-        messages=[{"role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": img}},
-            {"type": "text", "text": PROMPT.format(n=len(times), cols=COLS, rows=ROWS,
-                                                   frames="\n".join(lines), script=body)},
-        ]}],
-    )
-    llm.record("qa", res)
-    if res.stop_reason == "refusal" or res.parsed_output is None:
-        return []
+    text = PROMPT.format(n=len(times), cols=COLS, rows=ROWS, frames="\n".join(lines), script=body)
+    if llm.backend() == "gemini":
+        from . import gemini
+        issues = gemini.ask_json([{"inline_data": {"mime_type": "image/png", "data": img}}, {"text": text}],
+                                 QA, task="qa").issues
+    else:
+        import anthropic
+        res = anthropic.Anthropic().messages.parse(
+            model=llm.model("qa"), max_tokens=8000, output_format=QA, output_config={"effort": "medium"},
+            messages=[{"role": "user", "content": [
+                {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": img}},
+                {"type": "text", "text": text},
+            ]}],
+        )
+        llm.record("qa", res)
+        if res.stop_reason == "refusal" or res.parsed_output is None:
+            return []
+        issues = res.parsed_output.issues
     order = {"高": 0, "中": 1, "低": 2}
-    return [i.model_dump() for i in sorted(res.parsed_output.issues, key=lambda i: order[i.severity])]
+    return [i.model_dump() for i in sorted(issues, key=lambda i: order[i.severity])]

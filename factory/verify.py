@@ -1,8 +1,8 @@
-"""Ask Claude whether an image fits the scene before it goes into the video."""
+"""Ask Claude (or Gemini with ai_backend "gemini") whether an image fits the scene before it goes
+into the video."""
 import base64
 import json
 import io
-import os
 import subprocess
 
 from PIL import Image
@@ -65,14 +65,22 @@ def _load():
         return {}
 
 
+STYLE_NOTE = """
+この動画は 3D アニメ風の画風で、毎場面に同じマスコットキャラクター（小さなドラゴン）が登場します。
+実写でないこと・キャラクターが写っていることは問題にしません。描かれている物や状況がナレーションと合っているかで判定してください。"""
+
+
 def check(path, narration, want, topic=""):
     """Return (ok, reason). Without an API key every image passes. Verdicts are cached per
     (image bytes, narration, topic) so re-renders do not pay for the same check twice."""
-    if not os.environ.get("ANTHROPIC_API_KEY") or not narration:
+    if not llm.available() or not narration:
         return True, ""
     import hashlib
     from pathlib import Path
-    key = hashlib.sha1(Path(path).read_bytes() + f"|{narration}|{want}|{topic}|{PROMPT}".encode()).hexdigest()
+    # the backend is part of the key only for Gemini, so the Claude verdicts already cached stay valid
+    from . import style
+    tag = ("|gemini" if llm.backend() == "gemini" else "") + ("|3d" if style.is_3d() else "")
+    key = hashlib.sha1(Path(path).read_bytes() + f"|{narration}|{want}|{topic}|{PROMPT}{tag}".encode()).hexdigest()
     cache = _load()
     if key in cache:
         return tuple(cache[key])
@@ -84,12 +92,19 @@ def check(path, narration, want, topic=""):
 
 
 def _check(path, narration, want, topic):
+    from . import style
+    text = PROMPT.format(narration=narration, want=want, topic=topic or "（不明）") + (STYLE_NOTE if style.is_3d() else "")
+    if llm.backend() == "gemini":
+        from . import gemini
+        v = gemini.ask_json([{"inline_data": {"mime_type": "image/jpeg", "data": _thumb(path)}}, {"text": text}],
+                            Verdict, task="verify")
+        return v.ok, v.reason
     import anthropic
     res = anthropic.Anthropic().messages.parse(
         model=llm.model("verify"), max_tokens=2000, output_format=Verdict, output_config={"effort": "low"},
         messages=[{"role": "user", "content": [
             {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _thumb(path)}},
-            {"type": "text", "text": PROMPT.format(narration=narration, want=want, topic=topic or "（不明）")}]}])
+            {"type": "text", "text": text}]}])
     llm.record("verify", res)
     v = res.parsed_output
     if v is None:
