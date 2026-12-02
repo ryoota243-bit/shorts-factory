@@ -2,8 +2,8 @@
   "topic": "ヒマワリが太陽を追わない理由",
   "category": "科学",
   "writer": "gemini+claude",
-  "title": "ヒマワリの[意外な真実]",
-  "youtube_title": "咲いたヒマワリは太陽を追わない？知られざる花の秘密 #雑学 #shorts",
+  "title": "咲いたヒマワリは[ずっと東向き]",
+  "youtube_title": "咲いたヒマワリは太陽を追わない？ずっと東を向く理由 #雑学 #shorts",
   "description": "ヒマワリは太陽を追って回ると思っていませんか？実は太陽を追うのは若い時期だけ。咲いたヒマワリが東を向き続ける科学的な理由を解説！\n#ヒマワリ #植物 #科学 #雑学 #豆知識",
   "tags": [
     "ヒマワリ",
@@ -136,7 +136,7 @@
     "https://doi.org/10.1126/science.aaf9793",
     "https://doi.org/10.1111/nph.17627"
   ],
-  "thumb_text": "咲いたヒマワリは[追わない]！？",
+  "thumb_text": "咲いたヒマワリは[太陽を追わない]！？",
   "thumb_prompt": "Eye-level shot of a blooming sunflower, golden morning rim light, dramatic lighting, high contrast, vivid yellow petals, professional photography",
   "format": "myth",
   "gen_cost": {
