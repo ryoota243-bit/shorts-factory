@@ -168,8 +168,15 @@ def write_script(prompt, format_prompt, schema_cls):
     return ask_json([{"text": format_prompt.format(draft=draft)}], schema_cls, task="convert")
 
 
-def generate_image(prompt, aspect="9:16"):
-    body = {"contents": [{"parts": [{"text": prompt}]}],
+def generate_image(prompt, aspect="9:16", refs=()):
+    """refs: reference image paths (e.g. the mascot) shown to the model before the prompt."""
+    parts = []
+    for r in refs:
+        r = str(r)
+        mime = "image/png" if r.lower().endswith(".png") else "image/jpeg"
+        with open(r, "rb") as f:
+            parts.append({"inline_data": {"mime_type": mime, "data": base64.b64encode(f.read()).decode()}})
+    body = {"contents": [{"parts": parts + [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect}}}
     res = _generate(pick("image"), body, timeout=180, task="image")
     for p in res["candidates"][0]["content"]["parts"]:

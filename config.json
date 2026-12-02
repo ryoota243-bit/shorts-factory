@@ -56,6 +56,11 @@
     "hold": 0.5,
     "min_duration": 1.0
   },
+  "visual_style": {
+    "mode": "standard",
+    "character": "a small, chubby, mint-green baby dragon mascot with big round sparkly eyes, tiny soft wings, a short round tail and a yellow explorer scarf",
+    "character_ref": "assets/characters/mascot_3d.png"
+  },
   "script_writer": "gemini+claude",
   "ai_backend": "claude",
   "gemini": {

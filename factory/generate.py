@@ -364,8 +364,10 @@ def generate(history, outro, seed=None, recent_categories=(), writer="claude", c
     if trend:
         category = "時事"
         print("[generate] trend mode")
+    from . import style
     prompt = RESEARCH_PROMPT.format(theme_line=theme_line(category, history, topic, trend and not topic),
                                     format_name=FORMATS[fmt][0], format_guide=FORMATS[fmt][1])
+    prompt += style.script_guide()  # 3D-animation look: AI scenes with the mascot (empty otherwise)
     notes = None
     if llm.backend() == "gemini":  # Gemini-only setup: no Claude call at all
         if writer == "claude":

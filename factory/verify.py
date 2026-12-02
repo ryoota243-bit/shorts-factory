@@ -65,6 +65,11 @@ def _load():
         return {}
 
 
+STYLE_NOTE = """
+この動画は 3D アニメ風の画風で、毎場面に同じマスコットキャラクター（小さなドラゴン）が登場します。
+実写でないこと・キャラクターが写っていることは問題にしません。描かれている物や状況がナレーションと合っているかで判定してください。"""
+
+
 def check(path, narration, want, topic=""):
     """Return (ok, reason). Without an API key every image passes. Verdicts are cached per
     (image bytes, narration, topic) so re-renders do not pay for the same check twice."""
@@ -73,7 +78,8 @@ def check(path, narration, want, topic=""):
     import hashlib
     from pathlib import Path
     # the backend is part of the key only for Gemini, so the Claude verdicts already cached stay valid
-    tag = "|gemini" if llm.backend() == "gemini" else ""
+    from . import style
+    tag = ("|gemini" if llm.backend() == "gemini" else "") + ("|3d" if style.is_3d() else "")
     key = hashlib.sha1(Path(path).read_bytes() + f"|{narration}|{want}|{topic}|{PROMPT}{tag}".encode()).hexdigest()
     cache = _load()
     if key in cache:
@@ -86,7 +92,8 @@ def check(path, narration, want, topic=""):
 
 
 def _check(path, narration, want, topic):
-    text = PROMPT.format(narration=narration, want=want, topic=topic or "（不明）")
+    from . import style
+    text = PROMPT.format(narration=narration, want=want, topic=topic or "（不明）") + (STYLE_NOTE if style.is_3d() else "")
     if llm.backend() == "gemini":
         from . import gemini
         v = gemini.ask_json([{"inline_data": {"mime_type": "image/jpeg", "data": _thumb(path)}}, {"text": text}],

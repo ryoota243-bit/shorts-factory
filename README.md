@@ -41,6 +41,25 @@ Claude の費用をかけたくないときは、校閲・読み間違いチェ�
 - 無料枠は回数制限が厳しいので、Google AI Pro などに付いている毎月の Google Cloud クレジットを有効にして、有料枠の API キーにしておくのがおすすめです。
 - Releases のノートには「Gemini 校閲メモ」と表示されます。費用は Google AI Studio の使用状況で確認してください。
 
+## 3D アニメ風の映像にする
+
+写真の代わりに、すべての場面を Gemini が描く「3D アニメ風」の画像にできます。毎回同じオリジナルのマスコット
+（小さなドラゴン）が登場して、ナレーションの内容を演じます。画像はゆっくりズーム・移動して動きを付けます。
+標準（写真中心）の作り方はそのまま残っています。
+
+| 切り替え方 | 範囲 |
+|---|---|
+| Actions → `daily-shorts` → `Run workflow` の「映像スタイル」で `3d_anime` を選ぶ | その回だけ |
+| Settings → Secrets and variables → Actions → **Variables** に `VISUAL_STYLE` = `3d_anime` を追加 | 毎朝の自動実行も含めてずっと |
+| `config.json` の `visual_style.mode` を `3d_anime` に変更 | ずっと（`standard` に戻せば元どおり） |
+
+- 必要なキーは `GEMINI_API_KEY` です（AI 画像を作るため）。
+- 最初の回にマスコットの見本画像を作り、`assets/characters/mascot_3d.png` として保存します（自動でリポジトリに保存）。
+  以降はこの画像を毎回 Gemini に見せるので、同じキャラクターが出ます。
+- キャラクターを変えたいときは、`config.json` の `visual_style.character`（英語の説明）を書き換えて
+  `mascot_3d.png` を消すか、好きな画像で `mascot_3d.png` を置き換えてください。
+- AI 画像の枚数が増えるので（1本あたり場面数＋サムネイル分）、標準より Gemini の利用料が増えます。
+
 ## 初期設定：APIキー（Settings → Secrets and variables → Actions → New repository secret）
 
 | Secret 名 | 用途 | 取得先 | 必須 |

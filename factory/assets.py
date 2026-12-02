@@ -71,13 +71,18 @@ def _ai(v, cfg, cache, avoid=""):
         return None
     if avoid:
         prompt += f". Important: {avoid}"
-    path = Path(cache) / ("ai_" + hashlib.sha1(prompt.encode()).hexdigest()[:16] + ".png")
+    from . import style
+    refs, tag = (), ""
+    if style.is_3d(cfg):  # 3D-animation look with the same mascot in every scene
+        prompt, ref, tag = style.scene_prompt(prompt, cfg)
+        refs = (ref,) if ref else ()
+    path = Path(cache) / ("ai_" + hashlib.sha1((tag + prompt).encode()).hexdigest()[:16] + ".png")
     if not path.exists():
         from . import gemini
         full = (prompt + ". Vertical 9:16 composition. No text, letters, logos, emblems, patches, flags-as-logos"
                 " or watermarks in the image."
                 " Do not depict the face of any real, identifiable person.")
-        path.write_bytes(gemini.generate_image(full))
+        path.write_bytes(gemini.generate_image(full, refs=refs))
     return {"kind": "image", "path": path, "credit": "AI生成画像 (Gemini)"}
 
 
@@ -102,11 +107,13 @@ def resolve(v, cfg, cache, root, narration="", topic=""):
 
     Every stock/AI candidate is checked by Claude against the narration; a mismatch moves on
     to the next candidate, and a rejected AI image is regenerated once with the reason."""
+    from . import style
     from .verify import check
     if v.get("type") not in ("photo", "video", "ai"):
         return None
-    want_video = v["type"] == "video" or cfg["assets"].get("prefer_video", False)
-    order = v.get("sources") or (["local", "ai", "pexels", "pixabay"] if v["type"] == "ai"
+    three_d = style.is_3d(cfg)  # 3D-animation look: AI images first, stock photos only as a fallback
+    want_video = v["type"] == "video" or (cfg["assets"].get("prefer_video", False) and not three_d)
+    order = v.get("sources") or (["local", "ai", "pexels", "pixabay"] if v["type"] == "ai" or three_d
                                  else cfg["assets"]["order"])
     want = v.get("ai_prompt") or v.get("query") or ""
     for src in order:
