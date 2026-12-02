@@ -1,7 +1,7 @@
 """Catch TTS misreadings before rendering.
 
 1. Ask VOICEVOX how it will read each line (AudioQuery "kana").
-2. Claude compares text vs. reading and lists misread words.
+2. Claude (or Gemini with ai_backend "gemini") compares text vs. reading and lists misread words.
 3. Context-free fixes (朝→アサ) go into the VOICEVOX user dictionary and are saved to
    dictionary.json for every future video; context-dependent ones (一日→ついたち) are
    replaced with hiragana in that line only.
@@ -120,20 +120,25 @@ def load_dictionary():
 
 
 def _review(pairs, hints=None):
-    import anthropic
-    client = anthropic.Anthropic()
     listing = "\n".join(f"{i + 1}. 文: {t}\n   読み: {k}" for i, (t, k) in enumerate(pairs))
     hint_text = ""
     if hints:
         hint_text = ("\n台本作者が想定している読み（参考。エンジンの読みが既にこれと同じなら直さない）:\n" +
                      "\n".join(f"- {w}: {r}" for w, r in hints.items()) + "\n")
-    res = client.messages.parse(
-        model=llm.model("reading"), max_tokens=8000, output_format=Review, output_config={"effort": "medium"},
-        messages=[{"role": "user", "content": PROMPT.format(pairs=listing, hints=hint_text)}])
-    llm.record("reading", res)
-    if res.stop_reason == "refusal" or res.parsed_output is None:
-        return []
-    return [f for f in res.parsed_output.fixes
+    prompt = PROMPT.format(pairs=listing, hints=hint_text)
+    if llm.backend() == "gemini":
+        from . import gemini
+        fixes = gemini.ask_json([{"text": prompt}], Review, task="reading").fixes
+    else:
+        import anthropic
+        res = anthropic.Anthropic().messages.parse(
+            model=llm.model("reading"), max_tokens=8000, output_format=Review, output_config={"effort": "medium"},
+            messages=[{"role": "user", "content": prompt}])
+        llm.record("reading", res)
+        if res.stop_reason == "refusal" or res.parsed_output is None:
+            return []
+        fixes = res.parsed_output.fixes
+    return [f for f in fixes
             if f.surface and KATAKANA.match(f.reading) and 0 <= f.accent_type <= len(f.reading)]
 
 
@@ -156,7 +161,7 @@ def prepare(lines, cfg, hints=None):
             except Exception as e:
                 print(f"  [reading] could not load {surface}: {e}")
 
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    if not llm.available():
         return {}
     lines = list(dict.fromkeys(l for l in lines if l.strip()))
     out = {l: l for l in lines}

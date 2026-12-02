@@ -1,10 +1,13 @@
-"""Claude fact-checks a script written by another model (plan C: Gemini writes, Claude checks)."""
+"""Fact-check a script written by Gemini.
+
+ai_backend "claude" (default, plan C): Gemini writes, Claude checks with web search.
+ai_backend "gemini": a separate Gemini call (the "pro" check model) checks with Google Search.
+"""
 import json
 import re
 
-import anthropic
-
-from .generate import research, to_script
+from . import llm
+from .generate import FORMAT_PROMPT, Script, research, to_script
 
 CHECK_PROMPT = """あなたは日本語の雑学ショート動画の校閲担当です。別のAIが書いた次の台本（JSON）の事実関係を、
 web検索で信頼できる情報源（公的機関・大学・百科事典・専門メディア・企業の公式情報）にあたって確認してください。
@@ -78,14 +81,25 @@ trend_keyword がある回（時事ネタ連動）は、次も確認する:
 {script}"""
 
 
+def _notes(report):
+    report = report.split("\n# 検索で参照したページ")[0]  # Gemini appends the grounding pages
+    m = re.search(r"##\s*校閲メモ\s*\n(.*)", report, re.S)
+    if not m:
+        return []
+    return [l.strip(" -・*\t") for l in m.group(1).splitlines() if l.strip(" -・*\t")]
+
+
 def check(script_model):
     """Return (fixed Script, list of review notes)."""
-    client = anthropic.Anthropic()
     payload = json.dumps(script_model.model_dump(), ensure_ascii=False, indent=1)
-    report = research(client, CHECK_PROMPT.format(script=payload), max_uses=10, task="factcheck")
-    notes = []
-    m = re.search(r"##\s*校閲メモ\s*\n(.*)", report, re.S)
-    if m:
-        notes = [l.strip(" -・*\t") for l in m.group(1).splitlines() if l.strip(" -・*\t")]
-    fixed = to_script(client, report)
-    return fixed, notes
+    prompt = CHECK_PROMPT.format(script=payload)
+    if llm.backend() == "gemini":
+        from . import gemini
+        report = gemini.research(prompt.replace("web検索", "Google 検索"), model=gemini.check_model(),
+                                 task="factcheck")
+        fixed = gemini.ask_json([{"text": FORMAT_PROMPT.format(draft=report)}], Script, task="convert")
+        return fixed, _notes(report)
+    import anthropic
+    client = anthropic.Anthropic()
+    report = research(client, prompt, max_uses=10, task="factcheck")
+    return to_script(client, report), _notes(report)

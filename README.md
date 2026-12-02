@@ -16,21 +16,39 @@
 
 - **今すぐ作る**：Actions → `daily-shorts` → `Run workflow`（本数も指定できます）
 - **台本AIの比較**：`Run workflow` で「比較モード」にチェックすると、同じお題を Claude と Gemini の両方で台本化して2本ずつ作ります
-- **台本AIの切り替え**：`config.json` の `script_writer` を `gemini+claude`（標準：Gemini が執筆→Claude が校閲）/ `claude` / `gemini` に
+- **台本AIの切り替え**：`config.json` の `script_writer` を `gemini+claude`（標準：Gemini が執筆→Claude が校閲）/ `claude` / `gemini` に（Claude を使わない構成は下の「Gemini だけで動かす」）
 - **自動チェック**：毎回、Claude が完成動画のコマと台本を見て問題点を洗い出し、Releases のノートに載せます
 - **サムネイル**：毎回 `〜.thumb.png`（AI画像＋キャッチコピー）を Releases に置きます。動画の最初の0.5秒も同じ画面なので、アプリの「カバー」で選べます
 - **読み間違い対策**：VOICEVOX の実際の読みを Claude が確認し、誤読は `dictionary.json`（辞書）に登録します。手で追記もできます
 - **自分で書いた台本を優先する**：`scripts/queue/` に JSON を置くと、次の回で使われます
 - **使い終わった台本**：`scripts/archive/` に、作成済みテーマは `history.json` に残ります
 
+## Gemini だけで動かす（Claude を使わない構成）
+
+標準の構成（Gemini が執筆→Claude が校閲・チェック）はそのまま残っています。
+Claude の費用をかけたくないときは、校閲・読み間違いチェック・画像チェック・完成動画の自動チェックも Gemini に任せる構成に切り替えられます。
+この構成で必要なキーは `GEMINI_API_KEY` だけです（`ANTHROPIC_API_KEY` は不要）。
+
+| 切り替え方 | 範囲 |
+|---|---|
+| Actions → `daily-shorts` → `Run workflow` の「使う AI」で `gemini` を選ぶ | その回だけ |
+| Settings → Secrets and variables → Actions → **Variables** に `AI_BACKEND` = `gemini` を追加 | 毎朝の自動実行も含めてずっと |
+| `config.json` の `ai_backend` を `gemini` に変更 | ずっと（`claude` に戻せば元どおり） |
+| 手元で `python daily.py --backend gemini` | その回だけ |
+
+- 校閲には一番新しい Gemini の **Pro** モデルを使います（`config.json` の `gemini.check_model` で変更可）。Pro が使えない・回数制限に達したときは Flash で校閲します。
+- 比較モードは Claude が必要なので、Gemini だけの構成では無視されます。
+- 無料枠は回数制限が厳しいので、Google AI Pro などに付いている毎月の Google Cloud クレジットを有効にして、有料枠の API キーにしておくのがおすすめです。
+- Releases のノートには「Gemini 校閲メモ」と表示されます。費用は Google AI Studio の使用状況で確認してください。
+
 ## 初期設定：APIキー（Settings → Secrets and variables → Actions → New repository secret）
 
 | Secret 名 | 用途 | 取得先 | 必須 |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | 台本の自動作成 | https://console.anthropic.com/ （支払い方法の登録が必要） | ✅ |
+| `ANTHROPIC_API_KEY` | 台本の校閲・各種チェック（Claude） | https://console.anthropic.com/ （支払い方法の登録が必要） | 標準構成で必須（Gemini だけの構成では不要） |
 | `PEXELS_API_KEY` | 写真・動画素材（無料） | https://www.pexels.com/api/ | 推奨 |
 | `PIXABAY_API_KEY` | 写真・動画素材（無料） | https://pixabay.com/api/docs/ （ログイン後に表示） | 推奨 |
-| `GEMINI_API_KEY` | AI 画像生成・Gemini 台本 | https://aistudio.google.com/apikey | 推奨 |
+| `GEMINI_API_KEY` | AI 画像生成・Gemini 台本（Gemini だけの構成では全部） | https://aistudio.google.com/apikey | 推奨（Gemini だけの構成では必須） |
 | `GOOGLE_TTS_API_KEY` | Google の声を使う場合のみ | Google Cloud コンソール | 任意 |
 
 キーが無い機能は自動で飛ばします（例：素材のキーが無ければ図解で代用）。

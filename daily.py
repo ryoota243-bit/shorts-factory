@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""毎日の自動生成: scripts/queue の台本を優先し、なければ Claude で新しい台本を作って動画化する。
+"""毎日の自動生成: scripts/queue の台本を優先し、なければ AI で新しい台本を作って動画化する。
 
   python daily.py              # config.json の daily.count 本
   python daily.py --count 3
+  python daily.py --backend gemini   # Claude を使わず Gemini だけで作る（config.json の ai_backend より優先）
 """
 import argparse
 import datetime as dt
@@ -11,7 +12,7 @@ import os
 import shutil
 from pathlib import Path
 
-from factory import gemini
+from factory import gemini, llm
 from factory.render import render
 
 ROOT = Path(__file__).resolve().parent
@@ -22,7 +23,9 @@ def main():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=cfg.get("daily", {}).get("count", 1))
-    ap.add_argument("--writer", choices=["claude", "gemini", "gemini+claude"], default=cfg.get("script_writer", "claude"))
+    ap.add_argument("--backend", choices=["claude", "gemini"],
+                    help="校閲・読み確認・自動チェックに使う AI（省略時は config.json の ai_backend）")
+    ap.add_argument("--writer", choices=["claude", "gemini", "gemini+claude", "gemini+gemini"], default=cfg.get("script_writer", "claude"))
     ap.add_argument("--compare", action="store_true",
                     help="同じお題を Claude と Gemini の両方で台本化して2本ずつ作る")
     ap.add_argument("--rerender", nargs="*", default=[],
@@ -35,7 +38,13 @@ def main():
     ap.add_argument("--upload-only", nargs="*", default=[],
                     help="output/ にある完成済みの動画（例: 2026-11-24_08_gemini）をアップロードだけする")
     a = ap.parse_args()
+    if a.backend:
+        os.environ["AI_BACKEND"] = a.backend
     gemini.configure(cfg)
+    print(f"[daily] AI backend: {llm.backend()}")
+    if a.compare and llm.backend() == "gemini":
+        print("[daily] compare mode needs Claude; ignored with the Gemini backend")
+        a.compare = False
 
     hist_path = ROOT / "history.json"
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
@@ -201,15 +210,19 @@ def notes_for(names, out, cfg):
                   "**概要欄**", "```", m["description"], "```", "**タグ**: " + ", ".join(m["tags"]), ""]
         if m.get("cost"):
             c = m["cost"]
-            lines += [f"Claude API の費用（推定）: 約{c['jpy']}円（$" + f"{c['usd']:.3f}）　" +
-                      " / ".join(f"{k} ${v:.3f}" for k, v in sorted(c["by_task"].items(), key=lambda x: -x[1])), ""]
+            if llm.backend() == "gemini" and not c["usd"]:
+                lines += ["API の費用: Gemini のみ（無料枠・プランのクレジット内。実際の使用量は Google AI Studio で確認）", ""]
+            else:
+                lines += [f"Claude API の費用（推定）: 約{c['jpy']}円（$" + f"{c['usd']:.3f}）　" +
+                          " / ".join(f"{k} ${v:.3f}" for k, v in sorted(c["by_task"].items(), key=lambda x: -x[1])), ""]
         sp = ROOT / "scripts/archive" / f"{n}.json"
         if sp.exists():
             sj = json.loads(sp.read_text(encoding="utf-8"))
             if sj.get("trend_keyword"):
                 lines += [f"**時事ネタ連動**: 「{sj['trend_keyword']}」（{sj.get('trend_note', '')}）", ""]
         if m.get("factcheck"):
-            lines += ["**Claude 校閲メモ**", ""] + [f"- {x}" for x in m["factcheck"]] + [""]
+            who = "Gemini" if "gemini+gemini" in (m.get("writer") or "") else "Claude"
+            lines += [f"**{who} 校閲メモ**", ""] + [f"- {x}" for x in m["factcheck"]] + [""]
         if m.get("qa"):
             lines += ["**自動チェックで見つかった問題**", ""]
             lines += [f"- [{q['severity']}] シーン{q['scene']}: {q['issue']}" for q in m["qa"]] + [""]

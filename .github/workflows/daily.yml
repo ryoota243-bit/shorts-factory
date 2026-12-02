@@ -33,6 +33,11 @@ on:
         description: "比較モード（同じお題を Claude と Gemini の両方で台本化）"
         type: boolean
         default: false
+      backend:
+        description: "使う AI（空欄=config.json の ai_backend / claude=Claude で校閲・チェック / gemini=Gemini だけ）"
+        type: choice
+        options: ["", "claude", "gemini"]
+        default: ""
 
 permissions:
   contents: write
@@ -102,6 +107,8 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          # Settings → Variables の AI_BACKEND（gemini にすると毎朝の自動実行も Gemini だけで動く）
+          AI_BACKEND: ${{ github.event.inputs.backend || vars.AI_BACKEND }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             args="--scheduled"   # daily: config daily.count videos (trend-linked + regular)

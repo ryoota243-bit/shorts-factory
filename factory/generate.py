@@ -363,12 +363,17 @@ def generate(history, outro, seed=None, recent_categories=(), writer="claude", c
     prompt = RESEARCH_PROMPT.format(theme_line=theme_line(category, history, topic, trend and not topic),
                                     format_name=FORMATS[fmt][0], format_guide=FORMATS[fmt][1])
     notes = None
-    if writer in ("gemini", "gemini+claude"):
+    if llm.backend() == "gemini":  # Gemini-only setup: no Claude call at all
+        if writer == "claude":
+            writer = "gemini"
+        elif writer == "gemini+claude":
+            writer = "gemini+gemini"
+    if writer in ("gemini", "gemini+claude", "gemini+gemini"):
         from . import gemini
         s = gemini.write_script(prompt, FORMAT_PROMPT, Script)
-        if writer == "gemini+claude":
+        if writer != "gemini":
             from .factcheck import check
-            print("[generate] Claude fact-check...")
+            print(f"[generate] {'Gemini' if llm.backend() == 'gemini' else 'Claude'} fact-check...")
             s, notes = check(s)
             for n in notes:
                 print(f"  [factcheck] {n}")
