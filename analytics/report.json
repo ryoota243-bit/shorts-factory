@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T22:06",
+  "generated": "2026-12-03T22:01",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -23,10 +23,10 @@
       "category": "人体",
       "format": "standard",
       "writer": "claude",
-      "views": 0,
-      "averageViewPercentage": 0,
-      "averageViewDuration": 0,
-      "likes": 0,
+      "views": 1002,
+      "averageViewPercentage": 44.9,
+      "averageViewDuration": 17,
+      "likes": 5,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -53,8 +53,8 @@
       "category": "日本の文化",
       "format": "standard",
       "writer": "claude",
-      "views": 891,
-      "averageViewPercentage": 59.3,
+      "views": 900,
+      "averageViewPercentage": 60.0,
       "averageViewDuration": 26,
       "likes": 3,
       "comments": 0,
@@ -68,8 +68,8 @@
       "category": "身近なモノ",
       "format": "standard",
       "writer": "claude",
-      "views": 1203,
-      "averageViewPercentage": 48.1,
+      "views": 1204,
+      "averageViewPercentage": 48,
       "averageViewDuration": 19,
       "likes": 5,
       "comments": 0,
@@ -83,8 +83,8 @@
       "category": "歴史",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1204,
-      "averageViewPercentage": 58.5,
+      "views": 1203,
+      "averageViewPercentage": 58.4,
       "averageViewDuration": 23,
       "likes": 2,
       "comments": 0,
@@ -98,7 +98,7 @@
       "category": "人体",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 769,
+      "views": 771,
       "averageViewPercentage": 100.7,
       "averageViewDuration": 39,
       "likes": 2,
@@ -113,8 +113,8 @@
       "category": "昆虫",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1223,
-      "averageViewPercentage": 90.7,
+      "views": 1225,
+      "averageViewPercentage": 90.5,
       "averageViewDuration": 31,
       "likes": 2,
       "comments": 0,
@@ -128,9 +128,9 @@
       "category": "歴史",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 1281,
-      "averageViewPercentage": 52.9,
-      "averageViewDuration": 17,
+      "views": 1285,
+      "averageViewPercentage": 53.2,
+      "averageViewDuration": 18,
       "likes": 5,
       "comments": 0,
       "shares": 0,
@@ -143,7 +143,7 @@
       "category": "宇宙",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1209,
+      "views": 1210,
       "averageViewPercentage": 110.7,
       "averageViewDuration": 39,
       "likes": 4,
@@ -173,13 +173,13 @@
       "category": "スポーツ",
       "format": "quiz",
       "writer": "gemini+claude",
-      "views": null,
-      "averageViewPercentage": null,
-      "averageViewDuration": null,
-      "likes": null,
-      "comments": null,
-      "shares": null,
-      "subscribersGained": null
+      "views": 2,
+      "averageViewPercentage": 112.4,
+      "averageViewDuration": 41,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
     },
     {
       "name": "2026-11-30_01",
@@ -233,13 +233,13 @@
       "category": "食べ物",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": null,
-      "averageViewPercentage": null,
-      "averageViewDuration": null,
-      "likes": null,
-      "comments": null,
-      "shares": null,
-      "subscribersGained": null
+      "views": 6,
+      "averageViewPercentage": 49.1,
+      "averageViewDuration": 17,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
     },
     {
       "name": "2026-12-02_02",
@@ -247,6 +247,36 @@
       "topic": "カイロの正しい使い方",
       "category": "時事",
       "format": "myth",
+      "writer": "gemini+claude",
+      "views": 1,
+      "averageViewPercentage": 93.7,
+      "averageViewDuration": 33,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
+    },
+    {
+      "name": "2026-12-02_03",
+      "video_id": "3pzJjC7HCAw",
+      "topic": "電子レンジの加熱の仕組み",
+      "category": "身近なモノ",
+      "format": "myth",
+      "writer": "gemini+claude",
+      "views": 1,
+      "averageViewPercentage": 91.7,
+      "averageViewDuration": 35,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
+    },
+    {
+      "name": "2026-12-03_01",
+      "video_id": "hV-ciha2-78",
+      "topic": "みかんの房の数",
+      "category": "時事",
+      "format": "quiz",
       "writer": "gemini+claude",
       "views": null,
       "averageViewPercentage": null,
@@ -257,11 +287,11 @@
       "subscribersGained": null
     },
     {
-      "name": "2026-12-02_03",
-      "video_id": "3pzJjC7HCAw",
-      "topic": "電子レンジの加熱の仕組み",
-      "category": "身近なモノ",
-      "format": "myth",
+      "name": "2026-12-03_02",
+      "video_id": "TlrqbcjPtAI",
+      "topic": "ネーザルサイクル",
+      "category": "人体",
+      "format": "standard",
       "writer": "gemini+claude",
       "views": null,
       "averageViewPercentage": null,
@@ -293,8 +323,8 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1245,
-      "averageViewPercentage": 73.9,
+      "views": 1246,
+      "averageViewPercentage": 73.8,
       "averageViewDuration": 30,
       "likes": 8,
       "comments": 0,
@@ -319,67 +349,67 @@
   ],
   "by_format": {
     "standard": {
-      "videos": 6,
-      "views": 6499,
-      "avg_views": 1083.2,
-      "avg_view_percentage": 78.0
+      "videos": 7,
+      "views": 7515,
+      "avg_views": 1073.6,
+      "avg_view_percentage": 73.3
     },
     "myth": {
       "videos": 1,
-      "views": 1281,
-      "avg_views": 1281.0,
-      "avg_view_percentage": 52.9
+      "views": 1285,
+      "avg_views": 1285.0,
+      "avg_view_percentage": 53.2
     },
     "手動投稿": {
       "videos": 3,
-      "views": 3725,
-      "avg_views": 1241.7,
-      "avg_view_percentage": 77.7
+      "views": 3726,
+      "avg_views": 1242.0,
+      "avg_view_percentage": 77.6
     }
   },
   "by_category": {
+    "人体": {
+      "videos": 2,
+      "views": 1773,
+      "avg_views": 886.5,
+      "avg_view_percentage": 72.8
+    },
     "日本の文化": {
       "videos": 1,
-      "views": 891,
-      "avg_views": 891.0,
-      "avg_view_percentage": 59.3
+      "views": 900,
+      "avg_views": 900.0,
+      "avg_view_percentage": 60.0
     },
     "身近なモノ": {
       "videos": 1,
-      "views": 1203,
-      "avg_views": 1203.0,
-      "avg_view_percentage": 48.1
+      "views": 1204,
+      "avg_views": 1204.0,
+      "avg_view_percentage": 48.0
     },
     "歴史": {
       "videos": 2,
-      "views": 2485,
-      "avg_views": 1242.5,
-      "avg_view_percentage": 55.7
-    },
-    "人体": {
-      "videos": 1,
-      "views": 769,
-      "avg_views": 769.0,
-      "avg_view_percentage": 100.7
+      "views": 2488,
+      "avg_views": 1244.0,
+      "avg_view_percentage": 55.8
     },
     "昆虫": {
       "videos": 1,
-      "views": 1223,
-      "avg_views": 1223.0,
-      "avg_view_percentage": 90.7
+      "views": 1225,
+      "avg_views": 1225.0,
+      "avg_view_percentage": 90.5
     },
     "宇宙": {
       "videos": 1,
-      "views": 1209,
-      "avg_views": 1209.0,
+      "views": 1210,
+      "avg_views": 1210.0,
       "avg_view_percentage": 110.7
     },
     "-": {
       "videos": 3,
-      "views": 3725,
-      "avg_views": 1241.7,
-      "avg_view_percentage": 77.7
+      "views": 3726,
+      "avg_views": 1242.0,
+      "avg_view_percentage": 77.6
     }
   },
-  "measured": 10
+  "measured": 11
 }

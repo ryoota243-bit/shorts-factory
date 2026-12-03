@@ -1,0 +1,173 @@
+{
+  "topic": "ダイヤモンドが金槌で割れる科学的理由",
+  "category": "科学",
+  "writer": "gemini+claude",
+  "title": "[ダイヤ]は金槌で叩くと割れる",
+  "youtube_title": "ダイヤモンドはなぜ金槌で割れる？世界一硬い宝石の弱点「へき開」 #雑学 #shorts",
+  "description": "世界一硬い鉱物ダイヤモンドが、金槌で割れることがあるのはなぜ？「硬さ」と「割れにくさ（靭性）」の違いと、へき開という弱点を解説します！\n\n#雑学 #科学 #ダイヤモンド #豆知識 #shorts",
+  "tags": [
+    "ダイヤモンド",
+    "モース硬度",
+    "靭性",
+    "へき開",
+    "宝石",
+    "科学",
+    "鉱物",
+    "ルビー",
+    "雑学",
+    "豆知識"
+  ],
+  "theme": {
+    "bg": [
+      "#0b1626",
+      "#162740"
+    ],
+    "accent": "#00d2ff"
+  },
+  "mood": "science",
+  "pronunciations": {
+    "靭性": "じんせい",
+    "へき開": "へきかい",
+    "金槌": "かなづち"
+  },
+  "scenes": [
+    {
+      "narration": "世界一硬い鉱物ですが、実は[衝撃]には意外と弱いんです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Cinematic close-up of a metal hammer striking a sparkling brilliant cut diamond on a dark stone table, dramatic lighting, photorealistic, 8k, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🔨",
+          "text": "衝撃に弱いダイヤ"
+        }
+      }
+    },
+    {
+      "narration": "硬さとは傷のつきにくさのこと。[割れにくさ]を表す靭性とは別物です。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "💎",
+        "text": "硬さ ≠ 割れにくさ"
+      }
+    },
+    {
+      "narration": "割れにくさの評価では、硬さで劣る[ルビー]のほうが上なんです。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "ダイヤの靭性",
+            "value": "中程度",
+            "color": "#00d2ff",
+            "note": "モース硬度10",
+            "emoji": "💎"
+          },
+          {
+            "label": "ルビーの靭性",
+            "value": "優秀",
+            "color": "#ff5252",
+            "note": "モース硬度9",
+            "emoji": "🔴"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "原子の結びつきが弱く割れやすい[へき開]面が、4方向もあります。",
+      "visual": {
+        "type": "number",
+        "value": 4,
+        "unit": "方向",
+        "label": "割れやすい面（へき開）"
+      }
+    },
+    {
+      "narration": "職人はこの性質を利用し、溝に刃を当てて叩いて原石を[割って]きました。",
+      "visual": {
+        "type": "photo",
+        "query": "jeweler workbench tools",
+        "ai_prompt": "Macro close-up photo of a jewelry craftsman using precision metal tools on a rough gemstone on a wooden workbench, warm workshop lighting, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "⚒️",
+          "text": "へき開を使った分割"
+        }
+      }
+    },
+    {
+      "narration": "世界一硬いダイヤも、叩く衝撃には[意外]と弱いんです。",
+      "visual": {
+        "type": "text",
+        "text": "傷には最強、衝撃は弱点",
+        "emoji": "🔨"
+      }
+    },
+    {
+      "narration": "知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "知ってた？コメントで教えて！",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://www.gia.edu/gia-news-research/how-protect-diamond-chipping",
+    "https://4cs.gia.edu/en-us/blog/diamonds-vs-rubies/",
+    "https://www.gia.edu/ruby-care-cleaning",
+    "https://www.mot.be/resource/Tool/diamond-cleaver?lang=en",
+    "https://www.gia.edu/cullinan-diamond-reading-list"
+  ],
+  "thumb_text": "[ダイヤ]は金槌で叩くと割れる！？",
+  "thumb_prompt": "Dramatic close-up of a heavy steel hammer about to strike a brilliant cut diamond resting on an anvil, dramatic split lighting, high contrast, macro photography style, no text",
+  "format": "standard",
+  "gen_cost": {
+    "usd": 0.4949,
+    "jpy": 77,
+    "by_task": {
+      "factcheck": 0.4949
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 3623,
+        "out": 5931,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 10150,
+        "out": 3948,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 32459,
+        "out": 12091,
+        "searches": 10
+      }
+    }
+  },
+  "factcheck": [
+    "シーン1：「めちゃくちゃ弱い」を「意外と弱い」に変更（GIAの評価は割れにくさ「中程度」）",
+    "シーン2：比べられない数字（「最高10」と「約7.5」）を並べた compare をやめ、illustration で「硬さ≠割れにくさ」を説明する形に変更",
+    "シーン3：裏付けのない靭性「7.5」と「水晶と同レベル」を削除し、GIAの評価でダイヤ（中程度）vs ルビー（優秀）を比べる compare（vs）に変更",
+    "シーン4：「結合が弱い」を、GIAの説明どおり「原子の結びつきが弱い面が4方向」に変更し、number の場面に変更",
+    "シーン5：「ノミと金槌」「昔の」を、「溝に刃を当てて叩いて」に変更。画面の文字と写真の検索語も一般的な内容に変更",
+    "シーン6：「簡単に割れる」という言い過ぎをやめ、冒頭の事実を言い直す締めに変更",
+    "youtube_title：曖昧な「意外な弱点」を「へき開」に変更。description は「割れることがある」に変更",
+    "tags：「実験」を「ルビー」に差し替え",
+    "sources：確認に使ったGIA・MOTのページに更新（裏付けを取れなかった2件は外した）"
+  ]
+}

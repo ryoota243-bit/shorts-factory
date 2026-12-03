@@ -1,0 +1,197 @@
+{
+  "topic": "トナカイの角の秘密",
+  "category": "時事",
+  "writer": "gemini+claude",
+  "title": "冬に角が残るのは[メス]",
+  "youtube_title": "トナカイの角 冬に残るのはメス？オスが角を落とす時期と理由 #雑学 #shorts",
+  "description": "サンタのソリを引くトナカイ、立派な角があるからオスだと思っていませんか？大人のオスは冬の初めまでに角を落とし、メスは春の出産ごろまで角を残します。クリスマスに角があるトナカイの多くがメスと言われる理由を解説します！\n#雑学 #shorts #トナカイ #クリスマス #動物",
+  "tags": [
+    "トナカイ",
+    "サンタクロース",
+    "クリスマス",
+    "動物雑学",
+    "シカ",
+    "豆知識",
+    "生物",
+    "雑学",
+    "冬の雑学"
+  ],
+  "theme": {
+    "bg": [
+      "#0f172a",
+      "#1e293b"
+    ],
+    "accent": "#f59e0b"
+  },
+  "mood": "nature",
+  "pronunciations": {
+    "繁殖期": "はんしょくき"
+  },
+  "scenes": [
+    {
+      "narration": "冬に角があるのは主に[メス]。立派な角でもオスとは限りません。",
+      "visual": {
+        "type": "photo",
+        "query": "reindeer snowy forest",
+        "ai_prompt": "A majestic reindeer with large antlers standing in a snowy arctic forest, realistic photograph, cinematic lighting, eye-level shot, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🦌",
+          "text": "立派な角のトナカイ"
+        }
+      }
+    },
+    {
+      "narration": "シカの仲間で、メスにもふつう角が生えるのは[トナカイだけ]です。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "ほかのシカ",
+            "value": "オスだけ",
+            "color": "#64748b",
+            "note": "例: ニホンジカ",
+            "emoji": "🦌"
+          },
+          {
+            "label": "トナカイ",
+            "value": "オスもメスも",
+            "color": "#f43f5e",
+            "note": "シカ科でただ1種",
+            "emoji": "🦌"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "大人のオスは秋の繁殖期が終わると、[冬の初め]までに角を落とします。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Two male reindeers locking antlers in a fight during autumn tundra, dramatic nature photography, realistic and detailed, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "💥",
+          "text": "秋の繁殖期"
+        }
+      }
+    },
+    {
+      "narration": "メスの角は[春の出産ごろ]まで残り、雪掘りやエサ争いに役立ちます。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "🌸",
+            "text": "春の出産ごろまで残る"
+          },
+          {
+            "emoji": "❄️",
+            "text": "雪を掘る助けになる"
+          },
+          {
+            "emoji": "🍽️",
+            "text": "エサ争いに役立つ"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "ただし[若いオス]は、冬の終わりごろまで角が残ることがあります。",
+      "visual": {
+        "type": "photo",
+        "query": "young reindeer winter snow",
+        "ai_prompt": "A young reindeer with small antlers standing in deep snow in winter, realistic wildlife photograph, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "❄️",
+          "text": "若いオスは例外"
+        }
+      }
+    },
+    {
+      "narration": "12月の角持ちは多くがメス。サンタのトナカイも[メス]かもしれません。",
+      "visual": {
+        "type": "text",
+        "text": "ソリを引くのはメス？",
+        "emoji": "🛷"
+      }
+    },
+    {
+      "narration": "この事実知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "この事実知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "この事実知ってた？コメントで教えて！",
+  "trend_keyword": "トナカイ",
+  "trend_note": "12月に入り街中でクリスマス装飾やトナカイのイルミネーションが増え、検索関心が高まっている。",
+  "sources": [
+    "https://www.tokyo-zoo.net/encyclopedia/species_detail?species_code=62",
+    "https://www.tokyo-zoo.net/topic/topics_detail?kind=news&inst=tama&link_num=9219",
+    "https://www.my.metro.tokyo.lg.jp/w/000-20241227-92238782",
+    "https://crd.ndl.go.jp/reference/detail?page=ref_view&id=1000290917",
+    "https://digioka.libnet.pref.okayama.jp/detail-jp/id/ref/M2024090909051243625",
+    "https://www.adfg.alaska.gov/index.cfm?adfg=caribou.main",
+    "https://www.adfg.alaska.gov/static/home/library/pdfs/wildlife/research_pdfs/caribou_alaska.pdf",
+    "https://www.snopes.com/fact-check/reindeer-games/",
+    "https://president.jp/articles/-/26614?page=3"
+  ],
+  "thumb_text": "サンタのトナカイは[メス]かも！？",
+  "thumb_prompt": "Close-up cinematic shot of a majestic reindeer with large beautiful antlers in a snowy blizzard, golden rim lighting, highly detailed wildlife photography, no text",
+  "format": "myth",
+  "gen_cost": {
+    "usd": 0.5462,
+    "jpy": 85,
+    "by_task": {
+      "factcheck": 0.5462
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 4023,
+        "out": 5268,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 11213,
+        "out": 4732,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 38637,
+        "out": 14105,
+        "searches": 8
+      }
+    }
+  },
+  "factcheck": [
+    "S1：「実は全員メス」→「冬に角があるのは主にメス」。若いオスなどの例外があるためです。冒頭は12文字で事実を言い切る形にしました。",
+    "S2：「唯一」はそのままで、「メスにもふつう角が生える」に弱めました。",
+    "S2：compare の「誤解：オス／冬は角がない」は事実なので誤解になっておらず、「ほかのシカ vs トナカイ」の対比に変えました（relation は not_equal から vs へ）。",
+    "S3：「角を使い果たし」は出典にない理由づけなので、「繁殖期が終わると、冬の初めまでに落とす」に直しました。",
+    "S4：「お腹の子を守るため」は因果の誇張なので、「雪掘りやエサ争いに役立つ」と「春の出産ごろまで残る」に直しました。list の中身もナレーションに合わせています。",
+    "S4：35文字を超えていたので短くしました。",
+    "S5：根拠のない「クリスマスに角があるのはメスだけ」をやめ、「若いオスは冬の終わりごろまで角が残ることがある」という新しい事実に変えました。同じ主張が3回くり返されるのもこれで避けています。",
+    "S5：ai_prompt の「頭で雪を掘るメス」を、どんな角持ちにも当てはまる若いトナカイの情景に変えました。",
+    "S6：「街のトナカイはみんなお母さん」は誤り（妊娠していないメスや若いオスも角を持つ）で、飾りを実物のように言い切ってもいたため、冒頭を言い直す締めにしました。thumb_text へつながるループにもなっています。",
+    "S6：画面の文字「冬の主役はメス」を「ソリを引くのはメス？」に、emoji を 🛷 に変えました。",
+    "title：「冬[メスだけ]」→「冬に角が残るのは[メス]」。",
+    "youtube_title：「メスだけ」「意外な真実」をやめ、「トナカイの角／オスが角を落とす時期と理由」を入れました。",
+    "description：「生物学的には全員メス」を消し、角が落ちる時期の説明に変えました。",
+    "thumb_text：「メス！？」→「メスかも！？」。言い過ぎを抑え、最後のシーンとのループも合わせました。",
+    "sources：中身を確認できなかった3件を外し、東京ズーネット、国会図書館の該当事例、ADF&G などの確認済みURLにしました。",
+    "ナレーション合計は185文字で、150〜220文字の範囲に収まっています。"
+  ]
+}

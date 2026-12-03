@@ -34,5 +34,9 @@
   "通気孔": {
     "reading": "ツウキコウ",
     "accent_type": 3
+  },
+  "靭性": {
+    "reading": "ジンセイ",
+    "accent_type": 0
   }
 }
