@@ -23,12 +23,20 @@
     "reading": "アイエスオーイチイチゴーヨンゼロ",
     "accent_type": 15
   },
+  "エサ場": {
+    "reading": "エサバ",
+    "accent_type": 0
+  },
   "舌": {
     "reading": "シタ",
     "accent_type": 2
   },
   "花托": {
     "reading": "カタク",
+    "accent_type": 0
+  },
+  "角持ち": {
+    "reading": "ツノモチ",
     "accent_type": 0
   },
   "通気孔": {
