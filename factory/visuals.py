@@ -426,7 +426,7 @@ class TextLayer(Layer):
         self.txt = fit_text(spec.get("text", ""), spec.get("size", 120), 960, 420, min_size=64,
                             hi=self.accent, stroke=10, shadow=True)
         self.emo = emoji(spec["emoji"], spec.get("emoji_size", 300)) if spec.get("emoji") else None
-        self.sub = (rich_text(spec["sub"], 56, 900, fill=(255, 255, 255), hi=self.accent, stroke=6)
+        self.sub = (rich_text(spec["sub"], 66, 960, fill=(255, 255, 255), hi=self.accent, stroke=6)
                     if spec.get("sub") else None)
 
     def frame(self, t, dur):
@@ -593,9 +593,9 @@ class CompareLayer(Layer):
                 d.ellipse((CW / 2 - 75, 135, CW / 2 + 75, 285), fill=col)
             put(card, fit_text(it.get("value", ""), 120, 410, 190, fill=readable_on_white(col)), 300, 190)
             if it.get("note"):
-                note = fit_text(it["note"], 56, 410, 135, min_size=46, fill=(70, 70, 70), weight="Bold")
+                note = fit_text(it["note"], 54, 420, 150, min_size=46, fill=(70, 70, 70), weight="Bold", spacing=1.0)
                 if note.height >= 46 * 0.9:   # still readable on a phone; otherwise leave it out
-                    put(card, note, 495, 135)
+                    put(card, note, 484, 150)
                 else:
                     print(f"  [visuals] compare note too long, omitted: {it['note']}")
             self.cols.append(card)
