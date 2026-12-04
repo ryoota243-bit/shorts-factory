@@ -1,0 +1,188 @@
+{
+  "topic": "お肉の赤い汁の正体",
+  "category": "食べ物",
+  "writer": "gemini+claude",
+  "title": "お肉の赤い汁は[血]じゃない",
+  "youtube_title": "お肉の赤い汁は血じゃない？正体は水分とミオグロビン #雑学 #shorts",
+  "description": "お肉のパックの底にたまる赤い汁を「血」だと思っていませんか？実は血は食肉処理の段階でほとんど抜かれています。赤い液体の正体を解説します！\n#雑学 #shorts #料理 #肉",
+  "tags": [
+    "お肉",
+    "ステーキ",
+    "ミオグロビン",
+    "ドリップ",
+    "誤解",
+    "牛肉",
+    "料理雑学",
+    "食の科学",
+    "雑学",
+    "豆知識"
+  ],
+  "theme": {
+    "bg": [
+      "#2B0C0C",
+      "#140505"
+    ],
+    "accent": "#FF4D4D"
+  },
+  "mood": "food",
+  "pronunciations": {
+    "放血": "ほうけつ",
+    "肉汁": "にくじゅう"
+  },
+  "scenes": [
+    {
+      "narration": "実は色の付いた水。パックの底にたまる、あの赤い液体のことです。",
+      "visual": {
+        "type": "photo",
+        "query": "raw beef tray close up",
+        "ai_prompt": "Close-up of raw beef pieces on a plain black tray with a small pool of red meat juice at the bottom, no labels, no text, realistic food photography",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🥩",
+          "text": "パックの赤い液体"
+        }
+      }
+    },
+    {
+      "narration": "赤いので[血の残り]と思われがちですが、それは誤解です。",
+      "visual": {
+        "type": "compare",
+        "relation": "not_equal",
+        "items": [
+          {
+            "label": "誤解",
+            "value": "残った血液",
+            "color": "#FF4444",
+            "note": "血が滴っている？",
+            "emoji": "🩸"
+          },
+          {
+            "label": "真実",
+            "value": "筋肉の水分",
+            "color": "#4488FF",
+            "note": "色はミオグロビン",
+            "emoji": "🥩"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "牛や豚は食肉処理の段階で[放血]され、血はほとんど抜かれます。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "🐄",
+        "text": "と畜時に放血済み"
+      }
+    },
+    {
+      "narration": "牛や豚の筋肉は、およそ[75%]が水分でできています。",
+      "visual": {
+        "type": "number",
+        "value": 75,
+        "unit": "%",
+        "label": "筋肉に含まれる水分の目安"
+      }
+    },
+    {
+      "narration": "赤い汁は、水分と一緒に[ミオグロビン]が出たもの。鉄を含む赤い色素です。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "💧",
+            "text": "肉の水分"
+          },
+          {
+            "emoji": "🔴",
+            "text": "ミオグロビン(鉄を含む)"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "ステーキの赤い肉汁もほぼ同じ。お肉の赤い汁は[血]じゃないんです。",
+      "visual": {
+        "type": "photo",
+        "query": "sliced grilled steak",
+        "ai_prompt": "A freshly sliced juicy medium-rare steak on a wooden cutting board with reddish juices on the board, warm lighting, high-end food photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🥩",
+          "text": "焼いたステーキ"
+        }
+      }
+    },
+    {
+      "narration": "今まで血だと思ってた？",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "今まで血だと思ってた？",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "今まで血だと思ってた？",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://meatscience.org/TheMeatWeEat/topics/fresh-meat/article/2016/04/14/what-is-the-liquid-in-my-meat-package",
+    "https://meatscience.org/TheMeatWeEat/topics/meat-labels/article/2015/12/14/water-in-meat-and-poultry",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/color-meat-and-poultry",
+    "http://www.shokunikukaken.jp/topics/438/",
+    "https://www.pref.toyama.jp/documents/6753/a.pdf"
+  ],
+  "thumb_text": "お肉の赤い汁は、[血]じゃない！？",
+  "thumb_prompt": "Extreme close-up shot of raw beef steak on a white surface with a vivid red pool of liquid juice beside it, dramatic studio lighting, macro food photography",
+  "format": "myth",
+  "gen_cost": {
+    "usd": 0.5798,
+    "jpy": 90,
+    "by_task": {
+      "factcheck": 0.5798
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 3485,
+        "out": 4447,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 10505,
+        "out": 4696,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 38387,
+        "out": 14334,
+        "searches": 10
+      }
+    }
+  },
+  "factcheck": [
+    "S6の「だからレアでも安心」を削除。安全かどうかは細菌で決まり、汁の色とは関係がないうえ、出典にもない。",
+    "S6を、ステーキから出る汁もパックの汁と似ているというAMSAの説明に置き換え、冒頭の事実を言い直す締めにした。",
+    "S1：冒頭のタイトルの読み上げとほぼ同じ文だったので、「実は色の付いた水。」で始まる文にした。",
+    "S1のquery・ai_promptを、ラベルや外国の文字が写らない一般的な写真に変えた。",
+    "S2：「真実」側のnoteを、同じことの言い直し（「血液ではない」）から「色はミオグロビン」に変えた。",
+    "S3：「加工される段階」を「食肉処理の段階で放血」に直した。FSISによるとわずかに残るので「ほとんど抜かれる」のままにした。",
+    "S3の絵文字を🥩から🐄に変え、🥩が続かないようにした。",
+    "数字のシーン：ナレーションを75%の話だけにした。",
+    "数字のシーン：部位で差があるため、「およそ75%」「筋肉に含まれる水分の目安」として幅を残した。",
+    "鉄を含む色素の説明はリストのシーンに移し、リストの項目をナレーションと合わせた。",
+    "「鉄分を含むため赤い」を、食肉科学技術研究所の説明に合わせて「鉄を含む赤い色素」とした。",
+    "S6の画面の文字「レアステーキ」を「焼いたステーキ」に変えた。",
+    "読み仮名を整理した（「鉄分」を削除し、「肉汁」を追加）。",
+    "youtube_titleのあいまいな「真相」を「正体は水分とミオグロビン」に変えた。",
+    "説明文の「血液は残っていません」を「ほとんど抜かれています」に直した。",
+    "sources：無関係だった農林水産省のページ（卵の血の相談）と、内容を確かめられなかった食肉科学技術研究所のページを差し替えた。",
+    "sources：AMSAの2ページ、FSIS（新しいURL）、食肉科学技術研究所、富山県の資料にした。"
+  ]
+}

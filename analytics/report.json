@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T22:01",
+  "generated": "2026-12-04T21:00",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -23,7 +23,7 @@
       "category": "人体",
       "format": "standard",
       "writer": "claude",
-      "views": 1002,
+      "views": 1008,
       "averageViewPercentage": 44.9,
       "averageViewDuration": 17,
       "likes": 5,
@@ -113,7 +113,7 @@
       "category": "昆虫",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1225,
+      "views": 1227,
       "averageViewPercentage": 90.5,
       "averageViewDuration": 31,
       "likes": 2,
@@ -128,8 +128,8 @@
       "category": "歴史",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 1285,
-      "averageViewPercentage": 53.2,
+      "views": 1288,
+      "averageViewPercentage": 53.1,
       "averageViewDuration": 18,
       "likes": 5,
       "comments": 0,
@@ -143,9 +143,9 @@
       "category": "宇宙",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 1210,
-      "averageViewPercentage": 110.7,
-      "averageViewDuration": 39,
+      "views": 1219,
+      "averageViewPercentage": 122.3,
+      "averageViewDuration": 44,
       "likes": 4,
       "comments": 0,
       "shares": 0,
@@ -218,13 +218,13 @@
       "category": "科学",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": null,
-      "averageViewPercentage": null,
-      "averageViewDuration": null,
-      "likes": null,
-      "comments": null,
-      "shares": null,
-      "subscribersGained": null
+      "views": 2,
+      "averageViewPercentage": 19.9,
+      "averageViewDuration": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "subscribersGained": 0
     },
     {
       "name": "2026-12-01_01",
@@ -233,13 +233,13 @@
       "category": "食べ物",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 6,
-      "averageViewPercentage": 49.1,
-      "averageViewDuration": 17,
-      "likes": 0,
+      "views": 710,
+      "averageViewPercentage": 55.5,
+      "averageViewDuration": 19,
+      "likes": 3,
       "comments": 0,
       "shares": 0,
-      "subscribersGained": 0
+      "subscribersGained": 1
     },
     {
       "name": "2026-12-02_02",
@@ -248,9 +248,9 @@
       "category": "時事",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 1,
-      "averageViewPercentage": 93.7,
-      "averageViewDuration": 33,
+      "views": 9,
+      "averageViewPercentage": 63.9,
+      "averageViewDuration": 22,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -263,10 +263,10 @@
       "category": "身近なモノ",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 1,
-      "averageViewPercentage": 91.7,
-      "averageViewDuration": 35,
-      "likes": 0,
+      "views": 453,
+      "averageViewPercentage": 48.2,
+      "averageViewDuration": 18,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -302,6 +302,36 @@
       "subscribersGained": null
     },
     {
+      "name": "2026-12-04_01",
+      "video_id": "7bo8BrEPnw8",
+      "topic": "トナカイの角の秘密",
+      "category": "時事",
+      "format": "myth",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
+      "name": "2026-12-04_02",
+      "video_id": "QjOCAhHGcP0",
+      "topic": "ダイヤモンドが金槌で割れる科学的理由",
+      "category": "科学",
+      "format": "standard",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
       "name": "",
       "video_id": "SICoGggGPqw",
       "topic": "フランスが最も長く国境を接する国はブラジル？",
@@ -323,8 +353,8 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1246,
-      "averageViewPercentage": 73.8,
+      "views": 1247,
+      "averageViewPercentage": 73.6,
       "averageViewDuration": 30,
       "likes": 8,
       "comments": 0,
@@ -349,29 +379,29 @@
   ],
   "by_format": {
     "standard": {
-      "videos": 7,
-      "views": 7515,
-      "avg_views": 1073.6,
-      "avg_view_percentage": 73.3
+      "videos": 8,
+      "views": 8242,
+      "avg_views": 1030.2,
+      "avg_view_percentage": 72.5
     },
     "myth": {
-      "videos": 1,
-      "views": 1285,
-      "avg_views": 1285.0,
-      "avg_view_percentage": 53.2
+      "videos": 2,
+      "views": 1741,
+      "avg_views": 870.5,
+      "avg_view_percentage": 50.7
     },
     "手動投稿": {
       "videos": 3,
-      "views": 3726,
-      "avg_views": 1242.0,
+      "views": 3727,
+      "avg_views": 1242.3,
       "avg_view_percentage": 77.6
     }
   },
   "by_category": {
     "人体": {
       "videos": 2,
-      "views": 1773,
-      "avg_views": 886.5,
+      "views": 1779,
+      "avg_views": 889.5,
       "avg_view_percentage": 72.8
     },
     "日本の文化": {
@@ -381,35 +411,41 @@
       "avg_view_percentage": 60.0
     },
     "身近なモノ": {
-      "videos": 1,
-      "views": 1204,
-      "avg_views": 1204.0,
-      "avg_view_percentage": 48.0
+      "videos": 2,
+      "views": 1657,
+      "avg_views": 828.5,
+      "avg_view_percentage": 48.1
     },
     "歴史": {
       "videos": 2,
-      "views": 2488,
-      "avg_views": 1244.0,
+      "views": 2491,
+      "avg_views": 1245.5,
       "avg_view_percentage": 55.8
     },
     "昆虫": {
       "videos": 1,
-      "views": 1225,
-      "avg_views": 1225.0,
+      "views": 1227,
+      "avg_views": 1227.0,
       "avg_view_percentage": 90.5
     },
     "宇宙": {
       "videos": 1,
-      "views": 1210,
-      "avg_views": 1210.0,
-      "avg_view_percentage": 110.7
+      "views": 1219,
+      "avg_views": 1219.0,
+      "avg_view_percentage": 122.3
+    },
+    "食べ物": {
+      "videos": 1,
+      "views": 710,
+      "avg_views": 710.0,
+      "avg_view_percentage": 55.5
     },
     "-": {
       "videos": 3,
-      "views": 3726,
-      "avg_views": 1242.0,
+      "views": 3727,
+      "avg_views": 1242.3,
       "avg_view_percentage": 77.6
     }
   },
-  "measured": 11
+  "measured": 13
 }
