@@ -26,7 +26,7 @@
   "pronunciations": {},
   "scenes": [
     {
-      "narration": "スピード用の氷より[1〜3℃高め]。競技ごとに温度を変えているのです。",
+      "narration": "スピード用の氷より[数℃高め]。競技ごとに温度を変えているのです。",
       "visual": {
         "type": "photo",
         "query": "ice rink surface",
