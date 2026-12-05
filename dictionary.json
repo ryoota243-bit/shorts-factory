@@ -1,7 +1,23 @@
 {
+  "0℃": {
+    "reading": "レイド",
+    "accent_type": 1
+  },
+  "1m": {
+    "reading": "イチメートル",
+    "accent_type": 3
+  },
+  "1〜3℃": {
+    "reading": "イチカラサンド",
+    "accent_type": 1
+  },
   "200g": {
     "reading": "ニヒャクグラム",
     "accent_type": 5
+  },
+  "3〜4℃": {
+    "reading": "サンカラヨンド",
+    "accent_type": 1
   },
   "50g": {
     "reading": "ゴジュウグラム",
@@ -10,6 +26,10 @@
   "529g": {
     "reading": "ゴヒャクニジュウキュウグラム",
     "accent_type": 9
+  },
+  "5〜7℃": {
+    "reading": "ゴカラナナド",
+    "accent_type": 1
   },
   "6g": {
     "reading": "ロクグラム",

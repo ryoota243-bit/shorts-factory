@@ -1,0 +1,179 @@
+{
+  "topic": "フィギュアスケートの氷の温度",
+  "category": "時事",
+  "writer": "gemini+claude",
+  "title": "フィギュアの氷は[わざと温かめ]",
+  "youtube_title": "フィギュアスケートの氷はなぜ温かめ？スピード用との温度差 #雑学 #shorts",
+  "description": "フィギュアスケートのリンクの氷は、スピードスケートより1〜3℃ほど高い温度に保たれています。その理由とは？ #雑学 #フィギュアスケート #スケート #科学 #shorts",
+  "tags": [
+    "フィギュアスケート",
+    "スケートリンク",
+    "氷",
+    "スピードスケート",
+    "冬スポーツ",
+    "雑学",
+    "豆知識",
+    "科学"
+  ],
+  "theme": {
+    "bg": [
+      "#0B1B3D",
+      "#162A45"
+    ],
+    "accent": "#00E5FF"
+  },
+  "mood": "science",
+  "pronunciations": {},
+  "scenes": [
+    {
+      "narration": "スピード用の氷より[1〜3℃高め]。競技ごとに温度を変えているのです。",
+      "visual": {
+        "type": "photo",
+        "query": "ice rink surface",
+        "ai_prompt": "Close-up of a pristine indoor ice skating rink surface with overhead arena lighting reflecting on the glossy ice, no people, no text, photorealistic, cinematic.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "⛸️",
+          "text": "氷の温度"
+        }
+      }
+    },
+    {
+      "narration": "スピード用はマイナス5〜7℃、フィギュア用は[マイナス3〜4℃]ほどです。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "スピード",
+            "value": "-5〜-7℃",
+            "color": "#00E5FF",
+            "note": "硬め",
+            "emoji": "⚡"
+          },
+          {
+            "label": "フィギュア",
+            "value": "-3〜-4℃",
+            "color": "#FF9E80",
+            "note": "軟らかめ",
+            "emoji": "⛸️"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "0℃近くの氷は、たった[1℃の差]でも硬さがかなり変わります。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Macro close-up of a metal figure skate blade resting on clear smooth ice, light ice shavings, dramatic side lighting, highly detailed, realistic, no text.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🧊",
+          "text": "0℃付近は硬さが敏感"
+        }
+      }
+    },
+    {
+      "narration": "軟らかめの氷はエッジが効きやすく、[ジャンプの着氷]もしやすいのです。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "⛸️",
+            "text": "エッジが効きやすい"
+          },
+          {
+            "emoji": "🦶",
+            "text": "着氷のクッションに"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "逆にスピード用は、摩擦を減らして速く滑るため[硬めの氷]にします。",
+      "visual": {
+        "type": "photo",
+        "query": "empty indoor ice rink",
+        "ai_prompt": "Wide shot of an empty indoor speed skating oval with hard glossy ice and sharp reflections, no people, no flags, no text, dynamic sports photography.",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "⚡",
+          "text": "スピード重視"
+        }
+      }
+    },
+    {
+      "narration": "華麗な技を支えるため、フィギュアの氷は[あえて温かめ]に作られるのです。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "⛸️",
+        "text": "技のための温度"
+      }
+    },
+    {
+      "narration": "氷の温度差、知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "氷の温度差、知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "氷の温度差、知ってた？コメントで教えて！",
+  "trend_keyword": "フィギュアスケート",
+  "trend_note": "例年12月ごろにGPファイナルが開催され、フィギュアスケートへの関心が高まる時期",
+  "sources": [
+    "https://www2.lowtem.hokudai.ac.jp/pdf/22oriori50.pdf",
+    "https://www.nagoyatv.com/supoken_old/hikaru/kenkyu/070519/",
+    "https://www.olympics.com/en/news/the-art-of-ice-how-an-ice-technician-manages-the-cold-stuff",
+    "https://www.mhi-mth.co.jp/business/exposition/20090402/"
+  ],
+  "thumb_text": "フィギュアの氷は[わざと温かめ]！？",
+  "thumb_prompt": "Macro cinematic photo of a sharp figure skate blade on pristine ice, delicate ice shavings, glowing indoor arena lighting, high contrast, ultra-realistic, no text.",
+  "format": "standard",
+  "gen_cost": {
+    "usd": 0.5657,
+    "jpy": 88,
+    "by_task": {
+      "factcheck": 0.5657
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 4316,
+        "out": 4821,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 9473,
+        "out": 4749,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 39307,
+        "out": 14027,
+        "searches": 8
+      }
+    }
+  },
+  "factcheck": [
+    "1シーン目：「約3℃」を、北大の出典どおり「1〜3℃高め」にしました。出だしもサムネイルの読み上げと重ならない言い方に変えました。",
+    "2シーン目：温度を「-5〜-7℃」と「-3〜-4℃」の幅にしました。note の「硬く滑る」は「硬め」に直しました（冷やしすぎると滑りにくいという出典の説明と食い違うため）。",
+    "3シーン目：「刃が深く食い込む」という言い過ぎを削りました。代わりに「0℃付近では1℃の差でも硬さがかなり変わる」という出典の事実にしました。",
+    "4シーン目：「柔らかいと強く踏み切れる」は逆なので削除しました（硬い氷のほうが踏み切りやすい）。理由は「エッジが効きやすい」「着氷しやすい」に置き換えました。出典にない「横滑りしない」も削除しました。",
+    "5シーン目：「硬く冷やす」は「硬めの氷にする」にしました（冷やしすぎは逆効果という出典の記述に合わせるため）。写真は国旗が写りにくい、人のいないリンクにしました。",
+    "6シーン目：5シーン目と同じ photo が続いていたので illustration に変えました。ナレーションは34文字に短くしました。",
+    "タイトル・サムネイル・締めの言葉：氷点下なので「温かい」を「温かめ」にしました。youtube_title と description の数字は「1〜3℃」にそろえました。",
+    "3シーン目の絵文字：中身が氷の硬さの話になったので 🧊 にしました。4シーン目の着氷の項目には 🦶 を使いました。",
+    "sources：確認できなかった URL を、確認に使った北大・名古屋テレビ・五輪公式・三菱重工のページに差し替えました。",
+    "trend_note：「12月上旬」を「例年12月ごろ」とぼかしました。"
+  ]
+}

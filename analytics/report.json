@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T21:00",
+  "generated": "2026-12-05T20:57",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -173,9 +173,9 @@
       "category": "スポーツ",
       "format": "quiz",
       "writer": "gemini+claude",
-      "views": 2,
-      "averageViewPercentage": 112.4,
-      "averageViewDuration": 41,
+      "views": 47,
+      "averageViewPercentage": 49.8,
+      "averageViewDuration": 18,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -218,9 +218,9 @@
       "category": "科学",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 2,
-      "averageViewPercentage": 19.9,
-      "averageViewDuration": 6,
+      "views": 124,
+      "averageViewPercentage": 72.8,
+      "averageViewDuration": 25,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -233,8 +233,8 @@
       "category": "食べ物",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 710,
-      "averageViewPercentage": 55.5,
+      "views": 722,
+      "averageViewPercentage": 55.4,
       "averageViewDuration": 19,
       "likes": 3,
       "comments": 0,
@@ -248,9 +248,9 @@
       "category": "時事",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 9,
-      "averageViewPercentage": 63.9,
-      "averageViewDuration": 22,
+      "views": 153,
+      "averageViewPercentage": 53.0,
+      "averageViewDuration": 19,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -263,9 +263,9 @@
       "category": "身近なモノ",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 453,
-      "averageViewPercentage": 48.2,
-      "averageViewDuration": 18,
+      "views": 491,
+      "averageViewPercentage": 48.7,
+      "averageViewDuration": 19,
       "likes": 2,
       "comments": 0,
       "shares": 0,
@@ -332,6 +332,36 @@
       "subscribersGained": null
     },
     {
+      "name": "2026-12-05_01",
+      "video_id": "fbcTVoVUnGE",
+      "topic": "サンタの赤い服の起源",
+      "category": "時事",
+      "format": "myth",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
+      "name": "2026-12-05_02",
+      "video_id": "xV58pUtn9K0",
+      "topic": "お肉の赤い汁の正体",
+      "category": "食べ物",
+      "format": "myth",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
       "name": "",
       "video_id": "SICoGggGPqw",
       "topic": "フランスが最も長く国境を接する国はブラジル？",
@@ -341,7 +371,7 @@
       "views": 1326,
       "averageViewPercentage": 61.8,
       "averageViewDuration": 22,
-      "likes": 8,
+      "likes": 7,
       "comments": 0,
       "shares": 1,
       "subscribersGained": 1
@@ -380,15 +410,15 @@
   "by_format": {
     "standard": {
       "videos": 8,
-      "views": 8242,
-      "avg_views": 1030.2,
+      "views": 8254,
+      "avg_views": 1031.8,
       "avg_view_percentage": 72.5
     },
     "myth": {
-      "videos": 2,
-      "views": 1741,
-      "avg_views": 870.5,
-      "avg_view_percentage": 50.7
+      "videos": 4,
+      "views": 2056,
+      "avg_views": 514.0,
+      "avg_view_percentage": 56.9
     },
     "手動投稿": {
       "videos": 3,
@@ -412,9 +442,9 @@
     },
     "身近なモノ": {
       "videos": 2,
-      "views": 1657,
-      "avg_views": 828.5,
-      "avg_view_percentage": 48.1
+      "views": 1695,
+      "avg_views": 847.5,
+      "avg_view_percentage": 48.4
     },
     "歴史": {
       "videos": 2,
@@ -434,11 +464,23 @@
       "avg_views": 1219.0,
       "avg_view_percentage": 122.3
     },
+    "科学": {
+      "videos": 1,
+      "views": 124,
+      "avg_views": 124.0,
+      "avg_view_percentage": 72.8
+    },
     "食べ物": {
       "videos": 1,
-      "views": 710,
-      "avg_views": 710.0,
-      "avg_view_percentage": 55.5
+      "views": 722,
+      "avg_views": 722.0,
+      "avg_view_percentage": 55.4
+    },
+    "時事": {
+      "videos": 1,
+      "views": 153,
+      "avg_views": 153.0,
+      "avg_view_percentage": 53.0
     },
     "-": {
       "videos": 3,
@@ -447,5 +489,5 @@
       "avg_view_percentage": 77.6
     }
   },
-  "measured": 13
+  "measured": 15
 }

@@ -1,0 +1,186 @@
+{
+  "topic": "竹の成長速度",
+  "category": "植物",
+  "writer": "gemini+claude",
+  "title": "竹が[1日121cm]伸びた仕組み",
+  "youtube_title": "竹の成長速度は1日121cmの記録も！節ごとに伸びる仕組み #雑学 #shorts",
+  "description": "竹はギネス世界記録で「最も成長の速い植物」とされています。マダケでは1日（24時間）に121cm伸びた記録も。木のように見える竹が、なぜこんなに速く伸びるのか？その仕組みを解説します！\n#雑学 #shorts #植物 #科学",
+  "tags": [
+    "竹",
+    "タケノコ",
+    "植物",
+    "成長速度",
+    "雑学",
+    "豆知識",
+    "ギネス世界記録",
+    "自然の科学",
+    "生物",
+    "shorts"
+  ],
+  "theme": {
+    "bg": [
+      "#0c1e13",
+      "#183824"
+    ],
+    "accent": "#48e06a"
+  },
+  "mood": "nature",
+  "pronunciations": {},
+  "scenes": [
+    {
+      "narration": "実はギネス記録にもなった、[世界最速]で成長する植物です。",
+      "visual": {
+        "type": "photo",
+        "query": "bamboo forest sunlight",
+        "ai_prompt": "A lush green bamboo forest shot from a low angle looking straight up towards the sky, sunlight streaming through towering straight bamboo stalks, realistic photography, vertical framing, high resolution, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🎋",
+          "text": "ギネス認定の成長速度"
+        }
+      }
+    },
+    {
+      "narration": "普通の木は、先端の[1か所だけ]で細胞が分裂して伸びます。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "普通の木",
+            "value": "先端1か所",
+            "color": "#9ca3af",
+            "note": "先端だけ分裂",
+            "emoji": "🌲"
+          },
+          {
+            "label": "竹",
+            "value": "全部の節",
+            "color": "#48e06a",
+            "note": "節ごとに分裂",
+            "emoji": "🎋"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "一方の竹は、約60個ともいわれる節の[すべて]に成長点があります。",
+      "visual": {
+        "type": "number",
+        "value": 60,
+        "unit": "個",
+        "label": "竹の節の数(目安)"
+      }
+    },
+    {
+      "narration": "アコーディオンのように、[節と節の間]が一気に広がって伸びるのです。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "🪗",
+        "text": "詰まった節が引き伸ばされる"
+      }
+    },
+    {
+      "narration": "しかも[イネ科]の植物で、2〜3か月で伸びきり、年輪もなく太りません。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "🌾",
+            "text": "イネと同じイネ科"
+          },
+          {
+            "emoji": "⏱️",
+            "text": "2〜3か月で伸びきる"
+          },
+          {
+            "emoji": "🔍",
+            "text": "年輪がなく太らない"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "その結果、マダケでは[1日に121cm]も伸びた記録があるのです。",
+      "visual": {
+        "type": "photo",
+        "query": "bamboo shoots forest",
+        "ai_prompt": "Fresh young bamboo shoot emerging from rich dark forest soil in a misty bamboo grove, close-up shot, dramatic soft lighting, photorealistic, vertical framing, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🌱",
+          "text": "マダケ 121cm/日"
+        }
+      }
+    },
+    {
+      "narration": "竹がイネ科って知ってた？",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "竹がイネ科って知ってた？",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "竹がイネ科って知ってた？",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://www.guinnessworldrecords.com/world-records/fastest-growing-plant",
+    "https://www.rinya.maff.go.jp/j/tokuyou/take/seisitu.html",
+    "https://www.maff.go.jp/j/pr/aff/1301/spe1_02.html",
+    "https://www.maff.go.jp/j/pr/aff/2103/spe1_01.html",
+    "https://weathernews.jp/news/202604/280131/",
+    "https://www.takano-bamboo.jp/blog/grove/2831/"
+  ],
+  "thumb_text": "竹は[1日で1m以上]伸びることも！？",
+  "thumb_prompt": "A towering bamboo stalk viewed from an extreme low angle looking up, vibrant emerald green, bright natural light breaking through the top, dramatic contrast, photorealistic, sharp focus, vertical framing, no text",
+  "format": "standard",
+  "gen_cost": {
+    "usd": 0.4689,
+    "jpy": 73,
+    "by_task": {
+      "factcheck": 0.4689
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 4150,
+        "out": 5715,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 10922,
+        "out": 4783,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 35163,
+        "out": 12020,
+        "searches": 6
+      }
+    }
+  },
+  "factcheck": [
+    "title・thumb_text・description・youtube_title の「1日1m」が毎日の伸び方に読めるため、林野庁の記録「マダケ1日121cm」と、その記録に基づく「1m以上伸びることも」に直した",
+    "ギネスの「最大91cm」は台本に出さず、伸びる量の数字を121cmの1つにそろえた",
+    "youtube_title の前半を「竹の成長速度」にし、あいまいな「秘密」で終わる形をやめた",
+    "シーン1の画面文字を、ナレーションと重ならない「ギネス認定の成長速度」に変えた",
+    "シーン2の比較の注記を、出典どおりの「先端だけ分裂／節ごとに分裂」に直した。value の単位（場所）をそろえた",
+    "シーン3の「約60か所」は出典が民間情報中心で幅（50〜60）もあるため、「約60個ともいわれる」とぼかした。単位を「個」、ラベルを「竹の節の数(目安)」にした",
+    "シーン4の画面文字がナレーションの丸写しだったので、別の言い方に変えた。ナレーションは出典どおり「節と節の間が広がる」とした",
+    "シーン5の「イネ科の草」は専門家が「木でも草でもない」としているため、「イネ科の植物」に直した",
+    "シーン5のリストの「中は空洞」はナレーションにないため、「年輪がなく太らない」に差し替え、ナレーションにも入れた",
+    "シーン6は「節が一斉に伸びる」の3回目のくり返しだったので、新しい事実「マダケ1日121cmの記録」に差し替え、タイトルにループさせた",
+    "絵文字 🎍（門松）は竹の子とずれるので 🌱 に、リストの 🎋 は 🔍 に変えた",
+    "comment_prompt は「竹が草」が言い切りになるため、「竹がイネ科って知ってた？」に直した",
+    "sources の農水省URLの誤り（spe01_01）を直し、確認に使った林野庁・農水省・近畿大学の教授の解説記事・竹の専門業者のページを足した"
+  ]
+}
