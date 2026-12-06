@@ -1,0 +1,178 @@
+{
+  "topic": "お酒のちゃんぽん",
+  "category": "時事",
+  "writer": "gemini+claude",
+  "title": "忘年会の[ちゃんぽん飲み]のウソ",
+  "youtube_title": "忘年会のちゃんぽん飲みで悪酔いは本当？ビールとワインの順番を変えた実験の結果 #雑学 #shorts",
+  "description": "忘年会で色々なお酒を混ぜて飲むと悪酔いするって本当？ドイツと英国の大学が90人で行った実験では、ビールとワインの飲む順番を変えても二日酔いの重さに差は出ませんでした。ちゃんぽんで悪酔いしやすいと言われる理由も解説します！ #忘年会 #お酒 #雑学 #豆知識 #shorts",
+  "tags": [
+    "忘年会",
+    "お酒",
+    "ちゃんぽん",
+    "二日酔い",
+    "悪酔い",
+    "アルコール",
+    "科学",
+    "雑学",
+    "豆知識"
+  ],
+  "theme": {
+    "bg": [
+      "#1c1624",
+      "#0d0a14"
+    ],
+    "accent": "#ff9f43"
+  },
+  "mood": "science",
+  "pronunciations": {
+    "二日酔い": "ふつかよい",
+    "口当たり": "くちあたり",
+    "英国": "えいこく"
+  },
+  "scenes": [
+    {
+      "narration": "飲む順番を変えても、二日酔いの重さに[差は出ません]でした。",
+      "visual": {
+        "type": "photo",
+        "query": "beer glass and wine glass on wooden table",
+        "ai_prompt": "A glass of lager beer and a glass of white wine side by side on a wooden table, shallow depth of field, warm indoor lighting, no bottles, no labels, no text, no people",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🍺",
+          "text": "ビール先？ワイン先？"
+        }
+      }
+    },
+    {
+      "narration": "ドイツと英国の大学が、[90人]でビールとワインの順番を入れ替えて試しました。",
+      "visual": {
+        "type": "number",
+        "value": 90,
+        "unit": "人",
+        "label": "実験の参加者"
+      }
+    },
+    {
+      "narration": "年齢や体重より、[酔った実感]や吐いたかどうかが二日酔いと関係しました。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "年齢・体重",
+            "value": "予測できず",
+            "color": "#3498db",
+            "note": "血液検査も同様",
+            "emoji": "⚖️"
+          },
+          {
+            "label": "酔った実感・嘔吐",
+            "value": "強く関係",
+            "color": "#e74c3c",
+            "note": "最も強い予測因子",
+            "emoji": "🤢"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "ちゃんぽんだと口当たりが新鮮で、量を見失い[飲み過ぎ]やすいとされます。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "🍹",
+            "text": "口当たりが新鮮"
+          },
+          {
+            "emoji": "🤔",
+            "text": "飲んだ量を見失う"
+          },
+          {
+            "emoji": "📈",
+            "text": "つい飲み過ぎ"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "忘年会の悪酔いも、混ぜたせいではなく[飲みすぎ]が原因なんです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "A close-up of a glass of refreshing water next to an empty drinking glass on a wooden table, cozy restaurant bokeh background, cinematic lighting, no labels, no text, no people",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🍻",
+          "text": "飲みすぎ注意"
+        }
+      }
+    },
+    {
+      "narration": "忘年会は何を飲む？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "忘年会は何を飲む？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "忘年会は何を飲む？コメントで教えて！",
+  "trend_keyword": "忘年会",
+  "trend_note": "12月に入り、年末の忘年会シーズンが本格化して飲酒や二日酔いに関する関心が高まっていること。",
+  "sources": [
+    "https://www.sciencedaily.com/releases/2019/02/190208094319.htm",
+    "https://www.semanticscholar.org/paper/Grape-or-grain-but-never-the-twain-A-randomized-of-K%C3%B6chling-Geis/b3fc1ef3c377c04a00f54b8d69ae29b45fea38c7",
+    "https://www.smithsonianmag.com/smart-news/whether-you-drink-beer-wine-or-vice-versa-youll-probably-still-get-hangover-180971482/",
+    "https://faq.kirin.co.jp/faq_detail.html?id=50041",
+    "https://otonanswer.jp/post/91076/"
+  ],
+  "thumb_text": "[ちゃんぽん]の悪酔い、混ぜたせいじゃない！？",
+  "thumb_prompt": "A high-contrast dramatic photograph of various alcoholic drinks, beer mug, wine glass, and whiskey glass on a table, no bottles, no labels, cinematic lighting, no text, no human face",
+  "format": "myth",
+  "gen_cost": {
+    "usd": 0.5997,
+    "jpy": 93,
+    "by_task": {
+      "factcheck": 0.5997
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 4024,
+        "out": 4632,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 11001,
+        "out": 5027,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 40908,
+        "out": 16474,
+        "searches": 8
+      }
+    }
+  },
+  "factcheck": [
+    "S1：「科学的根拠はありません」と言い切っていたのを、確認できた実験結果「飲む順番を変えても二日酔いの重さに差は出なかった」に変更。",
+    "S2：出典のない「胃の中で混ざって毒になる」という噂の否定を削除し、実験の規模（ドイツと英国の大学・90人）を紹介するnumberシーンに変更。",
+    "S3：「純アルコール量だけ」は言い過ぎのため削除。誰にでも当てはまる「適正量」ではない「適正20g」の図と、ナレーションが20gの話でない点も解消した。代わりに「年齢・体重・血液検査では予測できず、酔った実感や嘔吐が強く関係」という新しい事実の対比図に変更（relationはvs）。",
+    "S4：キリン公式FAQに合わせて「口当たりの新鮮さ・量を見失う・飲み過ぎ」とし、「とされます」に弱めた。一覧の「度数がバラバラ」は出典にないため差し替え、文頭の「〜からです」も単独で意味が通る文にした。",
+    "S1・S2・S5で「混ぜても無関係」を3回くり返していたのを解消した。",
+    "thumb_text：「悪酔いしない！？」という誤解を招く言い方を「ちゃんぽんの悪酔い、混ぜたせいじゃない！？」に変更。",
+    "youtube_title：「科学が明かす意外な真相」というあいまいな語を、「順番を変えた実験の結果」という具体的な言葉に変更。",
+    "description：「医学的な事実」を「90人の実験結果」に置き換えた。",
+    "写真・AI画像：「bar」の検索語や瓶のラベルから外国語の文字が写り込まないよう、グラスだけの情景にして「no labels」を追加。",
+    "pronunciations：使わなくなった語を外し、新しく出てくる語（二日酔い・口当たり・英国）に入れ替え。",
+    "sources：各社のトップページから、実際に確認に使った研究報道・論文ページ・キリンFAQ・医師の解説記事に変更。"
+  ]
+}

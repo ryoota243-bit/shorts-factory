@@ -1,0 +1,182 @@
+{
+  "topic": "宇宙の匂い",
+  "category": "宇宙",
+  "writer": "gemini+claude",
+  "title": "宇宙は[ステーキの匂い]がする？",
+  "youtube_title": "宇宙の匂いはステーキ？船外活動後に宇宙飛行士が嗅ぐ匂いと有力説 #雑学 #shorts",
+  "description": "宇宙空間はどんな匂いがするのか知っていますか？船外活動から戻った宇宙飛行士たちが語る「宇宙の匂い」と、その正体についての有力な説を解説します！\n#雑学 #宇宙 #NASA #shorts",
+  "tags": [
+    "宇宙",
+    "NASA",
+    "宇宙飛行士",
+    "宇宙ステーション",
+    "雑学",
+    "豆知識",
+    "科学",
+    "匂い",
+    "ステーキ"
+  ],
+  "theme": {
+    "bg": [
+      "#0b0d1b",
+      "#1b1534"
+    ],
+    "accent": "#ff9f43"
+  },
+  "mood": "water_space",
+  "pronunciations": {
+    "NASA": "なさ"
+  },
+  "scenes": [
+    {
+      "narration": "[焦げた肉と金属]の匂い。船外活動を終えた飛行士たちの証言です。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Cinematic documentary-style close-up photo of an astronaut inside a generic spacecraft airlock taking off a plain white spacesuit helmet, relieved expression, realistic reflections on the visor, no flags, no logos, no text, high detail",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🧑‍🚀",
+          "text": "宇宙飛行士の証言"
+        }
+      }
+    },
+    {
+      "narration": "宇宙は真空のため、直接嗅ぐと[命の危険]があります。",
+      "visual": {
+        "type": "text",
+        "text": "ヘルメットは外せない",
+        "emoji": "⚠️"
+      }
+    },
+    {
+      "narration": "匂うのは、船外から戻り[エアロックに空気]を入れた時です。",
+      "visual": {
+        "type": "compare",
+        "relation": "arrow",
+        "items": [
+          {
+            "label": "船外活動中",
+            "value": "嗅げない",
+            "color": "#636e72",
+            "note": "真空で呼吸不可"
+          },
+          {
+            "label": "エアロック内",
+            "value": "焦げた匂い",
+            "color": "#ff7675",
+            "note": "空気を戻すと"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "有力な説の一つは、宇宙服に付いた酸素原子からできる[オゾン]です。",
+      "visual": {
+        "type": "illustration",
+        "emoji": "⚛️",
+        "text": "O+O2→O3(オゾン)"
+      }
+    },
+    {
+      "narration": "[死にゆく星]が出す炭化水素の匂い、という説もあります。",
+      "visual": {
+        "type": "photo",
+        "query": "planetary nebula",
+        "ai_prompt": "Deep space planetary nebula glowing with colorful gas and dust clouds around a dying star, realistic astrophotography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "✨",
+          "text": "多環芳香族炭化水素"
+        }
+      }
+    },
+    {
+      "narration": "NASAの訓練で使われた話は誤りですが、再現した[香水]は実在します。",
+      "visual": {
+        "type": "text",
+        "text": "宇宙の匂いの香水",
+        "emoji": "👃"
+      }
+    },
+    {
+      "narration": "飛行士が語る宇宙の匂いは、[焼けたステーキ]のような匂いなのです。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Stunning ultra-realistic photograph of planet Earth viewed from low Earth orbit with stars in deep space, majestic atmospheric glow, cinematic lighting, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🌍",
+          "text": "船外活動後の匂い"
+        }
+      }
+    },
+    {
+      "narration": "宇宙の匂い、嗅いでみたい？",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "宇宙の匂い、嗅いでみたい？",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "宇宙の匂い、嗅いでみたい？",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://www.skyatnightmagazine.com/space-science/what-space-smells-like-by-tim-peake",
+    "https://www.space.com/what-does-space-smell-like",
+    "https://www.science.org.au/curious/space-time/smells-space",
+    "https://www.popsci.com/science/article/2011-01/fyi-what-does-space-smell/",
+    "https://www.collectspace.com/news/news-071520a-eau-de-space-smell-moon.html",
+    "https://www.cnn.com/2020/06/28/us/eau-de-space-fragrance-scn-trnd/index.html"
+  ],
+  "thumb_text": "宇宙は、[ステーキの匂い]！？",
+  "thumb_prompt": "A mouth-watering seared steak floating in deep dark space against glowing cosmic nebula and stars, cinematic lighting, ultra-detailed macro photography, no text",
+  "format": "standard",
+  "gen_cost": {
+    "usd": 0.5197,
+    "jpy": 81,
+    "by_task": {
+      "factcheck": 0.5197
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 3579,
+        "out": 5734,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 11014,
+        "out": 4992,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 33553,
+        "out": 14477,
+        "searches": 5
+      }
+    }
+  },
+  "factcheck": [
+    "シーン1：「口を揃えて」は言い過ぎ（表現は人によって違う）なので削除。冒頭を「焦げた肉と金属の匂い」と言い切る形にし、タイトルの単なる繰り返しを避けた。",
+    "シーン2：画面の文字がナレーションの丸写しだったので「ヘルメットは外せない」に変更。",
+    "シーン3：匂うタイミングを「エアロックに空気を入れた時」と正確にした。compareは「嗅げない/焦げた匂い」で表現をそろえた。",
+    "シーン4：出典にない「星の粒子の化学反応」を、出典にある「宇宙服に付いた酸素原子からオゾンができる」説に置き換えた。映像も図解に変更。",
+    "シーン5：「肉を焼いた煙と全く同じ成分」は根拠がないので削除。出典にある「死にゆく星が出す炭化水素」説として、説であることが分かる言い方にし、星雲の写真をここに移した。",
+    "シーン6：「NASAが訓練用に香水を作った」は誤り（訓練には使われていない）なので、香水は一般向けに実在する、という事実に修正。ナレーションに出てこない項目を並べたlistはやめ、👃の文字画面に変更。",
+    "シーン7：「本当に焼けたステーキの匂い」という断定を、飛行士の表現として言い直した。画面の文字も丸写しにならないよう変更。",
+    "title・youtube_title・description：断定と「口を揃えて」をやめ、「宇宙の匂い」を前の方に置き、「有力説」を入れた。",
+    "AI画像の指定に「国旗・ロゴ・文字なし」を追加（シーン1・5・7）。",
+    "sources：確認できたもの（Sky at Night、Space.com、オーストラリア科学アカデミー、Popular Science 2011年、collectSPACE、CNN）に差し替え。"
+  ]
+}

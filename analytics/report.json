@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T20:57",
+  "generated": "2026-12-06T20:58",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -23,7 +23,7 @@
       "category": "人体",
       "format": "standard",
       "writer": "claude",
-      "views": 1008,
+      "views": 1006,
       "averageViewPercentage": 44.9,
       "averageViewDuration": 17,
       "likes": 5,
@@ -173,10 +173,10 @@
       "category": "スポーツ",
       "format": "quiz",
       "writer": "gemini+claude",
-      "views": 47,
-      "averageViewPercentage": 49.8,
-      "averageViewDuration": 18,
-      "likes": 0,
+      "views": 1321,
+      "averageViewPercentage": 63.5,
+      "averageViewDuration": 23,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "subscribersGained": 0
@@ -218,9 +218,9 @@
       "category": "科学",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 124,
-      "averageViewPercentage": 72.8,
-      "averageViewDuration": 25,
+      "views": 186,
+      "averageViewPercentage": 64.0,
+      "averageViewDuration": 22,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -233,8 +233,8 @@
       "category": "食べ物",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 722,
-      "averageViewPercentage": 55.4,
+      "views": 723,
+      "averageViewPercentage": 55.2,
       "averageViewDuration": 19,
       "likes": 3,
       "comments": 0,
@@ -248,9 +248,9 @@
       "category": "時事",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 153,
-      "averageViewPercentage": 53.0,
-      "averageViewDuration": 19,
+      "views": 241,
+      "averageViewPercentage": 147.4,
+      "averageViewDuration": 53,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -263,9 +263,9 @@
       "category": "身近なモノ",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 491,
-      "averageViewPercentage": 48.7,
-      "averageViewDuration": 19,
+      "views": 536,
+      "averageViewPercentage": 47.3,
+      "averageViewDuration": 18,
       "likes": 2,
       "comments": 0,
       "shares": 0,
@@ -362,6 +362,36 @@
       "subscribersGained": null
     },
     {
+      "name": "2026-12-06_01",
+      "video_id": "JAqSoRhT9FU",
+      "topic": "フィギュアスケートの氷の温度",
+      "category": "時事",
+      "format": "standard",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
+      "name": "2026-12-06_02",
+      "video_id": "Eh-4PoC3IuU",
+      "topic": "竹の成長速度",
+      "category": "植物",
+      "format": "standard",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
       "name": "",
       "video_id": "SICoGggGPqw",
       "topic": "フランスが最も長く国境を接する国はブラジル？",
@@ -410,15 +440,21 @@
   "by_format": {
     "standard": {
       "videos": 8,
-      "views": 8254,
-      "avg_views": 1031.8,
+      "views": 8253,
+      "avg_views": 1031.6,
       "avg_view_percentage": 72.5
     },
     "myth": {
       "videos": 4,
-      "views": 2056,
-      "avg_views": 514.0,
-      "avg_view_percentage": 56.9
+      "views": 2251,
+      "avg_views": 562.8,
+      "avg_view_percentage": 78.0
+    },
+    "quiz": {
+      "videos": 1,
+      "views": 1321,
+      "avg_views": 1321.0,
+      "avg_view_percentage": 63.5
     },
     "手動投稿": {
       "videos": 3,
@@ -430,8 +466,8 @@
   "by_category": {
     "人体": {
       "videos": 2,
-      "views": 1779,
-      "avg_views": 889.5,
+      "views": 1777,
+      "avg_views": 888.5,
       "avg_view_percentage": 72.8
     },
     "日本の文化": {
@@ -442,9 +478,9 @@
     },
     "身近なモノ": {
       "videos": 2,
-      "views": 1695,
-      "avg_views": 847.5,
-      "avg_view_percentage": 48.4
+      "views": 1740,
+      "avg_views": 870.0,
+      "avg_view_percentage": 47.6
     },
     "歴史": {
       "videos": 2,
@@ -464,23 +500,29 @@
       "avg_views": 1219.0,
       "avg_view_percentage": 122.3
     },
+    "スポーツ": {
+      "videos": 1,
+      "views": 1321,
+      "avg_views": 1321.0,
+      "avg_view_percentage": 63.5
+    },
     "科学": {
       "videos": 1,
-      "views": 124,
-      "avg_views": 124.0,
-      "avg_view_percentage": 72.8
+      "views": 186,
+      "avg_views": 186.0,
+      "avg_view_percentage": 64.0
     },
     "食べ物": {
       "videos": 1,
-      "views": 722,
-      "avg_views": 722.0,
-      "avg_view_percentage": 55.4
+      "views": 723,
+      "avg_views": 723.0,
+      "avg_view_percentage": 55.2
     },
     "時事": {
       "videos": 1,
-      "views": 153,
-      "avg_views": 153.0,
-      "avg_view_percentage": 53.0
+      "views": 241,
+      "avg_views": 241.0,
+      "avg_view_percentage": 147.4
     },
     "-": {
       "videos": 3,
@@ -489,5 +531,5 @@
       "avg_view_percentage": 77.6
     }
   },
-  "measured": 15
+  "measured": 16
 }
