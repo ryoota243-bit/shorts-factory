@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T20:58",
+  "generated": "2026-12-07T21:08",
   "videos": [
     {
       "name": "2026-11-24_08",
@@ -173,11 +173,11 @@
       "category": "スポーツ",
       "format": "quiz",
       "writer": "gemini+claude",
-      "views": 1321,
-      "averageViewPercentage": 63.5,
+      "views": 1415,
+      "averageViewPercentage": 63.8,
       "averageViewDuration": 23,
       "likes": 2,
-      "comments": 0,
+      "comments": 1,
       "shares": 0,
       "subscribersGained": 0
     },
@@ -218,9 +218,9 @@
       "category": "科学",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 186,
-      "averageViewPercentage": 64.0,
-      "averageViewDuration": 22,
+      "views": 291,
+      "averageViewPercentage": 58.2,
+      "averageViewDuration": 20,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -233,8 +233,8 @@
       "category": "食べ物",
       "format": "standard",
       "writer": "gemini+claude",
-      "views": 723,
-      "averageViewPercentage": 55.2,
+      "views": 724,
+      "averageViewPercentage": 55.3,
       "averageViewDuration": 19,
       "likes": 3,
       "comments": 0,
@@ -263,8 +263,8 @@
       "category": "身近なモノ",
       "format": "myth",
       "writer": "gemini+claude",
-      "views": 536,
-      "averageViewPercentage": 47.3,
+      "views": 537,
+      "averageViewPercentage": 47.1,
       "averageViewDuration": 18,
       "likes": 2,
       "comments": 0,
@@ -392,6 +392,36 @@
       "subscribersGained": null
     },
     {
+      "name": "2026-12-07_01",
+      "video_id": "jfjnV3C6DP4",
+      "topic": "お酒のちゃんぽん",
+      "category": "時事",
+      "format": "myth",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
+      "name": "2026-12-07_02",
+      "video_id": "zxXgD961KTk",
+      "topic": "宇宙の匂い",
+      "category": "宇宙",
+      "format": "standard",
+      "writer": "gemini+claude",
+      "views": null,
+      "averageViewPercentage": null,
+      "averageViewDuration": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "subscribersGained": null
+    },
+    {
       "name": "",
       "video_id": "SICoGggGPqw",
       "topic": "フランスが最も長く国境を接する国はブラジル？",
@@ -428,7 +458,7 @@
       "category": "",
       "format": "手動投稿",
       "writer": "",
-      "views": 1154,
+      "views": 1155,
       "averageViewPercentage": 97.3,
       "averageViewDuration": 47,
       "likes": 7,
@@ -440,26 +470,26 @@
   "by_format": {
     "standard": {
       "videos": 8,
-      "views": 8253,
-      "avg_views": 1031.6,
+      "views": 8254,
+      "avg_views": 1031.8,
       "avg_view_percentage": 72.5
     },
     "myth": {
       "videos": 4,
-      "views": 2251,
-      "avg_views": 562.8,
-      "avg_view_percentage": 78.0
+      "views": 2357,
+      "avg_views": 589.2,
+      "avg_view_percentage": 76.5
     },
     "quiz": {
       "videos": 1,
-      "views": 1321,
-      "avg_views": 1321.0,
-      "avg_view_percentage": 63.5
+      "views": 1415,
+      "avg_views": 1415.0,
+      "avg_view_percentage": 63.8
     },
     "手動投稿": {
       "videos": 3,
-      "views": 3727,
-      "avg_views": 1242.3,
+      "views": 3728,
+      "avg_views": 1242.7,
       "avg_view_percentage": 77.6
     }
   },
@@ -478,9 +508,9 @@
     },
     "身近なモノ": {
       "videos": 2,
-      "views": 1740,
-      "avg_views": 870.0,
-      "avg_view_percentage": 47.6
+      "views": 1741,
+      "avg_views": 870.5,
+      "avg_view_percentage": 47.5
     },
     "歴史": {
       "videos": 2,
@@ -502,21 +532,21 @@
     },
     "スポーツ": {
       "videos": 1,
-      "views": 1321,
-      "avg_views": 1321.0,
-      "avg_view_percentage": 63.5
+      "views": 1415,
+      "avg_views": 1415.0,
+      "avg_view_percentage": 63.8
     },
     "科学": {
       "videos": 1,
-      "views": 186,
-      "avg_views": 186.0,
-      "avg_view_percentage": 64.0
+      "views": 291,
+      "avg_views": 291.0,
+      "avg_view_percentage": 58.2
     },
     "食べ物": {
       "videos": 1,
-      "views": 723,
-      "avg_views": 723.0,
-      "avg_view_percentage": 55.2
+      "views": 724,
+      "avg_views": 724.0,
+      "avg_view_percentage": 55.3
     },
     "時事": {
       "videos": 1,
@@ -526,8 +556,8 @@
     },
     "-": {
       "videos": 3,
-      "views": 3727,
-      "avg_views": 1242.3,
+      "views": 3728,
+      "avg_views": 1242.7,
       "avg_view_percentage": 77.6
     }
   },

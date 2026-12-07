@@ -1,0 +1,186 @@
+{
+  "topic": "モミの木の実が丸ごと落ちない理由",
+  "category": "時事",
+  "writer": "gemini+claude",
+  "title": "[モミの木の実]が丸ごと落ちない理由",
+  "youtube_title": "クリスマスツリーのモミの木、松ぼっくりが丸ごと落ちない理由 #雑学 #shorts",
+  "description": "クリスマスツリーとしておなじみの「モミの木」。実はその松ぼっくり（球果）は、ふつう丸ごとの形では地面に落ちてきません。木の上で起きる意外な仕組みとは？\n\n#クリスマスツリー #雑学 #モミの木 #豆知識 #自然",
+  "tags": [
+    "クリスマスツリー",
+    "モミの木",
+    "松ぼっくり",
+    "植物",
+    "クリスマス",
+    "自然の不思議",
+    "雑学",
+    "豆知識"
+  ],
+  "theme": {
+    "bg": [
+      "#0B1D13",
+      "#183324"
+    ],
+    "accent": "#4EBA6F"
+  },
+  "mood": "nature",
+  "pronunciations": {
+    "松ぼっくり": "まつぼっくり"
+  },
+  "scenes": [
+    {
+      "narration": "地面を探しても、[実の形]のままではまず見つかりません。",
+      "visual": {
+        "type": "photo",
+        "query": "fir tree winter forest",
+        "ai_prompt": "A tall fir tree standing in a winter forest with sunlight through the branches, realistic nature photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🌲",
+          "text": "冬のモミの木"
+        }
+      }
+    },
+    {
+      "narration": "ツリーでおなじみのモミは、長さ[10センチ前後]の実をつけます。",
+      "visual": {
+        "type": "number",
+        "value": 10,
+        "unit": "cm前後",
+        "label": "モミの実の長さ"
+      }
+    },
+    {
+      "narration": "普通の松ぼっくりと違い、モミの実は枝の上に[上向き]に立ちます。",
+      "visual": {
+        "type": "compare",
+        "relation": "vs",
+        "items": [
+          {
+            "label": "普通の松",
+            "value": "下向き",
+            "color": "#4A90E2",
+            "note": "丸ごと落下",
+            "emoji": "🌲"
+          },
+          {
+            "label": "モミの木",
+            "value": "上向き",
+            "color": "#E67E22",
+            "note": "枝の上に直立",
+            "emoji": "🎄"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "熟すと木の上でウロコが[バラバラ]に外れ、羽のついたタネも散らばります。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "🌲",
+            "text": "熟すと木の上で分解"
+          },
+          {
+            "emoji": "🍂",
+            "text": "ウロコがバラバラに外れる"
+          },
+          {
+            "emoji": "💨",
+            "text": "羽つきのタネが散らばる"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "そのため木の上には、[芯]だけが針のように突き出して残ります。",
+      "visual": {
+        "type": "photo",
+        "query": "fir cone spike branch",
+        "ai_prompt": "Close-up of the bare upright central spike left from a disintegrated fir cone on a fir branch, natural winter light, botanical photo, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🪵",
+          "text": "枝に残った実の芯"
+        }
+      }
+    },
+    {
+      "narration": "だからモミの実は、ふつう[丸ごと]の形では地面に落ちてこないのです。",
+      "visual": {
+        "type": "text",
+        "text": "落ちるのはウロコだけ",
+        "emoji": "🎄"
+      }
+    },
+    {
+      "narration": "モミの芯、見たことある？",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "モミの芯、見たことある？",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "モミの芯、見たことある？",
+  "trend_keyword": "クリスマスツリー",
+  "trend_note": "12月7日は、1886年に横浜の明治屋がツリーを飾ったとされる「クリスマスツリーの日」",
+  "sources": [
+    "https://www.ffpri.go.jp/tmk/midokoro/tanhou/11november/mmomibokkuri.html",
+    "https://www.forest-akita.jp/data/2017-jumoku/149-momi/momi.html",
+    "https://www.chiba-muse.or.jp/natural/special/yama/news/2023/20230729abies.htm",
+    "https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%9F%E5%B1%9E",
+    "https://research.fs.usda.gov/silvics/subalpine-fir",
+    "https://oisca.org/kaiganrin/blog/2014/11/28/"
+  ],
+  "thumb_text": "[モミの松ぼっくり]は丸ごと落ちない！？",
+  "thumb_prompt": "Close-up of upright fir cones standing on a snowy fir branch in a winter forest, photorealistic, cinematic lighting, no text",
+  "format": "standard",
+  "gen_cost": {
+    "usd": 0.4158,
+    "jpy": 64,
+    "by_task": {
+      "factcheck": 0.4158
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 3782,
+        "out": 4537,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 11078,
+        "out": 4903,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 27335,
+        "out": 11564,
+        "searches": 6
+      }
+    }
+  },
+  "factcheck": [
+    "シーン1・6、説明欄、タイトルの「絶対」を「まず」「ふつう」に弱めた（リスが実を切り落とすことがあるため）",
+    "サムネとタイトルの「落ちない」を「丸ごと落ちない」に直した（ウロコは落ちてくるため）",
+    "シーン2の「10センチ以上」を「10センチ前後」にした（出典によって6〜15cmと幅がある）",
+    "シーン2の数字の単位を「cm以上」から「cm前後」にし、見出しを「モミの実の長さ」にした",
+    "シーン4のナレーションに羽つきのタネの話を足し、リスト3項目をナレーションの内容に合わせた",
+    "シーン4の絵文字 💥（爆発）を 🌲 🍂 💨 に変えた",
+    "シーン5を「地面には破片だけ」から「芯が針のように残る」に変え、同じ主張の3回くり返しをなくした",
+    "シーン5の画像指定を、松の実（pine cone）からモミの実の芯（fir cone spike）に直した",
+    "シーン6を文字の場面にし、写真やAI画像が2シーン続かないようにした（文字は「落ちるのはウロコだけ」）",
+    "thumb_prompt の「giant（巨大な）」をやめた",
+    "comment_prompt に何を聞いているかを入れた（「モミの芯、見たことある？」）",
+    "trend_note を「日本で初めて店頭に」から「飾ったとされる」に弱めた（当時の記録が残っていないため）",
+    "出典URLを正しいページに直し、確認に使ったページを足した"
+  ]
+}

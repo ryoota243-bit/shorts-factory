@@ -1,0 +1,187 @@
+{
+  "topic": "ノルウェーと北朝鮮の国境",
+  "category": "地理・世界の国",
+  "writer": "gemini+claude",
+  "title": "ノルウェーと北朝鮮は[隣の隣]",
+  "youtube_title": "ノルウェーと北朝鮮、間にある国はたった1つ！ #雑学 #shorts",
+  "description": "ヨーロッパのノルウェーと東アジアの北朝鮮。実はどちらもロシアと国境を接していて、間にある国はロシア1国だけ。国境の長さとロシアの大きさを紹介します。\n#地理 #世界地図 #雑学 #豆知識 #shorts",
+  "tags": [
+    "ノルウェー",
+    "北朝鮮",
+    "ロシア",
+    "国境",
+    "地理",
+    "世界地図",
+    "雑学",
+    "豆知識",
+    "ヨーロッパ",
+    "東アジア"
+  ],
+  "theme": {
+    "bg": [
+      "#111827",
+      "#1e293b"
+    ],
+    "accent": "#38bdf8"
+  },
+  "mood": "fun",
+  "pronunciations": {
+    "ノルウェー": "のるうぇー",
+    "北朝鮮": "きたちょうせん"
+  },
+  "scenes": [
+    {
+      "narration": "共通のお隣さんがいる2国。それぞれ北欧と東アジアの国です。",
+      "visual": {
+        "type": "photo",
+        "query": "norway fjord landscape",
+        "ai_prompt": "Majestic snowy fjord in Norway with calm deep blue waters and towering rocky mountains under an arctic sky, cinematic photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🗺️",
+          "text": "共通のお隣さん？"
+        }
+      }
+    },
+    {
+      "narration": "ノルウェーと北朝鮮は、どちらも[ロシア]と国境を接しています。",
+      "visual": {
+        "type": "compare",
+        "relation": "none",
+        "items": [
+          {
+            "label": "北欧",
+            "value": "ノルウェー",
+            "color": "#38bdf8",
+            "note": "隣国にロシア",
+            "emoji": "🏔️"
+          },
+          {
+            "label": "東アジア",
+            "value": "北朝鮮",
+            "color": "#f87171",
+            "note": "隣国にロシア",
+            "emoji": "🌏"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "ノルウェー北部には、ロシアとの約[196km]の陸の国境があります。",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "emoji": "❄️",
+            "text": "ノルウェー北部"
+          },
+          {
+            "emoji": "🇷🇺",
+            "text": "ロシアと陸続き"
+          },
+          {
+            "emoji": "📍",
+            "text": "国境は約196km"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "一方、ロシアと北朝鮮の陸の国境は、わずか約[17km]です。",
+      "visual": {
+        "type": "number",
+        "value": 17,
+        "unit": "km",
+        "label": "ロシアと北朝鮮の陸の国境"
+      }
+    },
+    {
+      "narration": "ロシアは西の端から東の端まで、約[9000km]も続く大国です。",
+      "visual": {
+        "type": "ai",
+        "query": "",
+        "ai_prompt": "Vast endless snowy taiga forest stretching to the far horizon under a pale winter sky, aerial view, cinematic photography, no text",
+        "fallback": {
+          "type": "illustration",
+          "emoji": "🌲",
+          "text": "面積は世界最大"
+        }
+      }
+    },
+    {
+      "narration": "地図では遠い2国も、ロシアを挟めば[隣の隣]なんです。",
+      "visual": {
+        "type": "text",
+        "text": "ノルウェー→ロシア→北朝鮮",
+        "emoji": "📍"
+      }
+    },
+    {
+      "narration": "知ってた？コメントで教えて！",
+      "visual": {
+        "type": "text",
+        "emoji": "💬",
+        "text": "知ってた？コメントで教えて！",
+        "size": 96,
+        "sub": "▶ フォローで毎日雑学"
+      },
+      "hold": 0.5,
+      "min_duration": 1.0,
+      "no_subtitle": true
+    }
+  ],
+  "comment_prompt": "知ってた？コメントで教えて！",
+  "trend_keyword": "",
+  "trend_note": "",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Norway%E2%80%93Russia_border",
+    "https://en.wikipedia.org/wiki/North_Korea%E2%80%93Russia_border",
+    "https://www.researchgate.net/publication/311545265_The_Russian_-_North_Korean_Borderland_A_Narrow_Border_of_Boundless_Ambition",
+    "https://en.wikipedia.org/wiki/Geography_of_Russia"
+  ],
+  "thumb_text": "ノルウェーと北朝鮮は[隣の隣]！？",
+  "thumb_prompt": "A striking high-contrast split composition showing a snow-covered Arctic tundra on one side and a misty green river valley with low hills on the other, divided by a glowing boundary line, photorealistic, dramatic lighting, no text, no flags, no signs",
+  "format": "standard",
+  "gen_cost": {
+    "usd": 0.3857,
+    "jpy": 60,
+    "by_task": {
+      "factcheck": 0.3857
+    },
+    "tokens": {
+      "write": {
+        "model": "gemini-3.8-flash",
+        "in": 4079,
+        "out": 5699,
+        "searches": 0
+      },
+      "convert": {
+        "model": "gemini-3.8-flash",
+        "in": 9837,
+        "out": 6306,
+        "searches": 0
+      },
+      "factcheck": {
+        "model": "claude-opus-5-5",
+        "in": 24025,
+        "out": 11409,
+        "searches": 5
+      }
+    }
+  },
+  "factcheck": [
+    "シーン4の「ロシアの東端」は誤りなので削除。北朝鮮との国境はロシア極東の南側で、ロシアの東の端ではない",
+    "シーン4は、ロシアの公式な定義（陸の国境17km・海の国境22.1km）に合わせて「陸の国境は約17km」にした",
+    "シーン5の「東西1万キロ」は、Wikipedia「Geography of Russia」の「約9000km」に直した（出典によって9000〜11000kmと幅がある）",
+    "シーン5の「〜からこその現象」という因果の言い方をやめ、ロシアが大きいという事実だけにした",
+    "シーン5の ai_prompt を、ユーラシアの衛星画像から一般的なタイガの景色に変え、画面の文字を「面積は世界最大」にした",
+    "シーン3の list にあった「約196km」がナレーションに無かったので、ナレーションに足した（出典では195.7km）",
+    "シーン1の「真逆の場所」は言い過ぎなので外し、冒頭を「共通のお隣さんがいる2国」にした（タイトルのくり返しを避けた）",
+    "「ロシア1国だけ」が3シーンでくり返されないよう、シーン2は「どちらもロシアと接する」に変えた",
+    "シーン2の emoji を🤝から🧭に、note を同じ「間にロシア1国」から「隣国にロシア」に変えた",
+    "シーン6の画面の文字がナレーションとほぼ同じだったので、「ノルウェー→ロシア→北朝鮮」にした",
+    "thumb_prompt の「East Asian coastal scene」を、外国の文字が写りにくい一般的な川の谷の景色に変えた",
+    "youtube_title と description の曖昧な言葉（「意外な距離」「国境の真実」）を、中身が分かる言い方に直した",
+    "sources を、確認に使った Wikipedia と ResearchGate のURLに替えた"
+  ]
+}
