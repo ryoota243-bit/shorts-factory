@@ -191,7 +191,7 @@ async function place() {
 }
 
 const btn = /** @type {HTMLButtonElement} */ (document.getElementById("go"));
-log("待機中（v1.0.1）");
+log("待機中（v1.0.2）");
 
 btn.addEventListener("click", async () => {
   btn.disabled = true;
