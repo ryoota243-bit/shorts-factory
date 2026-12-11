@@ -11,10 +11,28 @@ const logEl = /** @type {HTMLElement} */ (document.getElementById("log"));
 
 /** @param {string} msg @param {string} [cls] */
 function log(msg, cls) {
-  const line = document.createElement("div");
-  if (cls) line.className = cls;
-  line.textContent = msg;
-  logEl.appendChild(line);
+  const mark = cls === "err" ? "✖ " : cls === "ok" ? "✔ " : "・";
+  logEl.textContent = (logEl.textContent ? logEl.textContent + "\n" : "") + mark + msg;
+}
+
+/**
+ * Wait for a step, and say which step it was if it never finishes.
+ * @template T
+ * @param {string} name
+ * @param {Promise<T> | T} p
+ * @returns {Promise<T>}
+ */
+async function step(name, p, ms = 20000) {
+  /** @type {any} */
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`「${name}」が ${ms / 1000} 秒たっても終わりません`)), ms);
+  });
+  try {
+    return /** @type {T} */ (await Promise.race([p, late]));
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /** @param {string} p */
@@ -65,25 +83,32 @@ function run(project, actions, undo) {
 
 async function place() {
   logEl.textContent = "";
+  log("フォルダを選んでください…");
   const folder = await fs.getFolder();
-  if (!folder) return;
+  if (!folder) {
+    log("フォルダが選ばれませんでした。", "err");
+    return;
+  }
+  log(`選んだフォルダ: ${folder.nativePath}`);
 
   // 1. what to place
   /** @type {any} */
   let data;
   try {
-    const entry = /** @type {any} */ (await folder.getEntry("premiere_items.json"));
-    data = JSON.parse(await entry.read());
+    const entry = /** @type {any} */ (await step("premiere_items.json を探す", folder.getEntry("premiere_items.json")));
+    data = JSON.parse(await step("premiere_items.json を読む", entry.read()));
   } catch (e) {
-    log("このフォルダに premiere_items.json がありません。zip を展開したフォルダを選んでください。", "err");
+    log(`premiere_items.json を読めません（${e && /** @type {any} */ (e).message || e}）。zip を展開したフォルダを選んでください。`, "err");
     return;
   }
+  log(`図解 ${data.items.length} 個の情報を読みました`);
   const sep = folder.nativePath.includes("\\") ? "\\" : "/";
   /** @type {string[]} */
   const paths = [];
   for (const it of data.items) {
     try {
-      await folder.getEntry(it.file);
+      const sub = await step("graphics フォルダを探す", folder.getEntry("graphics"));
+      await step(`${it.file} を探す`, /** @type {any} */ (sub).getEntry(it.file.split("/").pop()));
     } catch (e) {
       log(`見つかりません: ${it.file}`, "err");
       return;
@@ -92,8 +117,9 @@ async function place() {
   }
 
   // 2. where
-  const project = await ppro.Project.getActiveProject();
-  const seq = project && (await project.getActiveSequence());
+  log("Premiere のプロジェクトを確認中…");
+  const project = await step("開いているプロジェクトを取得", ppro.Project.getActiveProject());
+  const seq = project && (await step("開いているシーケンスを取得", project.getActiveSequence()));
   if (!project || !seq) {
     log("シーケンスを開いてから押してください。", "err");
     return;
@@ -103,11 +129,13 @@ async function place() {
   const spans = data.items.map((/** @type {any} */ it) => ({
     start: offset + BigInt(it.start_ticks), end: offset + BigInt(it.end_ticks),
   }));
-  const track = await freeVideoTrack(seq, spans);
+  log("空いているトラックを探しています…");
+  const track = await step("空いているトラックを探す", freeVideoTrack(seq, spans));
   log(`シーケンス「${seq.name}」の V${track.index + 1} に置きます${track.isNew ? "（新しいトラック）" : ""}`);
 
   // 3. import into a new bin
-  const root = await project.getRootItem();
+  log("図解を読み込んでいます…");
+  const root = await step("プロジェクトの一番上のフォルダを取得", project.getRootItem());
   const binName = `図解 ${data.name}`.slice(0, 60);
   const before = new Set((await root.getItems()).map((i) => i.name));
   if (!run(project, [root.createBinAction(binName, true)], "図解用のビンを作成")) {
@@ -119,11 +147,11 @@ async function place() {
     log("作ったビンが見つかりません。", "err");
     return;
   }
-  if (!(await project.importFiles(paths, true, bin, false))) {
+  if (!(await step("図解ファイルを読み込む", project.importFiles(paths, true, bin, false), 120000))) {
     log("図解ファイルを読み込めませんでした。", "err");
     return;
   }
-  const imported = await ppro.FolderItem.cast(bin).getItems();
+  const imported = await step("読み込んだ図解を確認", ppro.FolderItem.cast(bin).getItems());
   /** @type {Map<string, ProjectItem>} */
   const byPath = new Map();
   for (const item of imported) {
@@ -133,6 +161,7 @@ async function place() {
   }
 
   // 4. place them (one undo step)
+  log("タイムラインに置いています…");
   const editor = ppro.SequenceEditor.getEditor(seq);
   const markers = /** @type {HTMLInputElement} */ (document.getElementById("markers")).checked
     ? await ppro.Markers.getMarkers(seq) : null;
@@ -162,6 +191,8 @@ async function place() {
 }
 
 const btn = /** @type {HTMLButtonElement} */ (document.getElementById("go"));
+log("待機中（v1.0.1）");
+
 btn.addEventListener("click", async () => {
   btn.disabled = true;
   try {
