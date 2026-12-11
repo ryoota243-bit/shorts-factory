@@ -23,6 +23,43 @@
 - **自分で書いた台本を優先する**：`scripts/queue/` に JSON を置くと、次の回で使われます
 - **使い終わった台本**：`scripts/archive/` に、作成済みテーマは `history.json` に残ります
 
+## カット済み動画に図解を入れる（Premiere Pro 用）
+
+自分でカットした動画に、話の内容に合わせた図解だけを重ねます。カット・声・BGM・字幕には手を付けません。
+図解のデザインは毎日のショートと同じです。
+
+1. **文字起こし**：`python transcribe.py 動画.mp4 transcript.json`（`pip install faster-whisper` が必要）
+2. **図解の位置を決める**：文字起こしをもとに `placements.json` を作る（Claude に「この文字起こしで図解の位置を決めて」と頼めます）
+3. **作る**：`python overlay.py 動画.mp4 placements.json -o 出力フォルダ`
+4. **Premiere で開く**：元の動画を出力フォルダに入れ、「ファイル → 読み込み」で `timeline.xml` を開く
+   （V1 = 元の動画、V2 = 図解、図解の頭にマーカー。オフラインになったら「メディアをリンク」）
+
+出力：`graphics/*.mov`（背景が透明な図解。QuickTime Animation）、`timeline.xml`、確認用の `preview.mp4`
+
+`placements.json` の書き方：
+
+```json
+{
+ "name": "シーケンス名",
+ "video_name": "元の動画のファイル名.mp4",
+ "theme": {"accent": "#ff9f43"},
+ "region": {"cy": 1250, "max_w": 920, "max_h": 620},
+ "items": [
+  {"start": 0.2, "end": 3.7, "say": "その時話している言葉（マーカーに入る）",
+   "visual": {"type": "compare", "relation": "vs", "delays": [0.0, 1.25],
+     "items": [{"label": "学校では", "emoji": "🏫", "value": "良い子", "color": "#2563eb"},
+               {"label": "家では", "emoji": "🏠", "value": "大荒れ", "color": "#dc2626"}]}}
+ ]
+}
+```
+
+- `type` は `text` / `number` / `compare` / `list` / `pie` / `quiz` / `illustration`（中身は台本の `visual` と同じ）
+- `delays`（compare・list）：各パーツが出る秒数（図解の頭から）。話すタイミングに合わせる。number は `delay`
+- `region.cy`：図解の中心の高さ（1920 の中で）。顔にかからない位置に。図解ごとに `region` を書けば個別に変えられる
+- `codec`：`animation`（標準）か `prores4444`
+- 1 つだけ直したら `--only 2` で、その図解だけ作り直せる
+- `--media-root C:/Users/…/出力フォルダ` を付けると、XML のファイルの場所を絶対パスで書きます（リンクし直しが不要になる）
+
 ## Gemini だけで動かす（Claude を使わない構成）
 
 標準の構成（Gemini が執筆→Claude が校閲・チェック）はそのまま残っています。
