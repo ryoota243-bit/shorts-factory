@@ -58,7 +58,9 @@
 - `title_vs`：冒頭タイトル用。クリーム色のカードに、手描き風の学校と家のイラストと丸文字で「A では○○ でも B では××」と質問を出します
   （`{"type": "title_vs", "delays": [0, 1.3], "question_at": 2.5, "left": {"label": "学校では", "word": "良い子"},
   "right": {"label": "家では", "word": "大荒れ"}, "connector": "でも", "question": "これって何でしょう？"}`。
-  カードは自前なので、その図解の `region` に `"panel_alpha": 0, "outline": null, "pad": 0` を指定）
+  左右は `face`（顔の絵文字）、`fx`（`sparkle` キラキラ / `sweat` 汗・小刻みに震える / `storm` 揺れ・稲妻）、`place`（`school` / `house`）を変えられ、
+  `"connector": "→"` で矢印、`"question": null` で質問なし）
+- `warm_list`：タイトルと同じカードの箇条書き。`title`（見出し）、`items`（`emoji`・`text`）、`delays`（各行が出る秒数）
 - `delays`（compare・list）：各パーツが出る秒数（図解の頭から）。話すタイミングに合わせる。number は `delay`
 - `region.cy`：図解の中心の高さ（1920 の中で）。顔にかからない位置に。図解ごとに `region` を書けば個別に変えられる
 - `codec`：`animation`（標準）か `prores4444`

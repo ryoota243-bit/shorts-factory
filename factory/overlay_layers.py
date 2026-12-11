@@ -197,104 +197,206 @@ def sparkle(size=46, color=(255, 214, 90)):
     return _done(im)
 
 
+def warm_card(cw, ch):
+    """Cream card with a soft shadow, peach border, stitched inner line and a few dots (40 px margin)."""
+    card = Image.new("RGBA", (cw + 80, ch + 80), (0, 0, 0, 0))
+    sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((40, 54, 40 + cw, 54 + ch), 64, fill=(60, 40, 20, 110))
+    card.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((40, 40, 40 + cw, 40 + ch), 64, fill=CREAM + (255,), outline=(246, 182, 160), width=10)
+    x0, y0, x1, y1 = 40 + 26, 40 + 26, 40 + cw - 26, 40 + ch - 26
+    for x in range(x0 + 40, x1 - 40, 34):   # stitched line, like a felt board
+        d.line([(x, y0), (x + 16, y0)], fill=(246, 205, 160), width=5)
+        d.line([(x, y1), (x + 16, y1)], fill=(246, 205, 160), width=5)
+    for y in range(y0 + 40, y1 - 40, 34):
+        d.line([(x0, y), (x0, y + 16)], fill=(246, 205, 160), width=5)
+        d.line([(x1, y), (x1, y + 16)], fill=(246, 205, 160), width=5)
+    for (x, y, r, c) in [(120, 120, 9, (255, 214, 90)), (cw - 40, 130, 7, (127, 179, 230)),
+                         (110, ch - 40, 7, (142, 209, 181)), (cw - 25, ch - 30, 9, (242, 139, 130))]:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=c)
+    return card
+
+
+def badge(text=None, size=150, color=(255, 201, 77)):
+    """Round connector badge: a word ('でも') or, for text '→', a drawn arrow."""
+    im = _canvas(size, size)
+    d = ImageDraw.Draw(im)
+    S = size * SS
+    d.ellipse((4 * SS, 4 * SS, S - 4 * SS, S - 4 * SS), fill=color, outline=(255, 255, 255), width=8 * SS)
+    if text in ("→", "arrow"):
+        u = S / 100
+        pts = [(24, 41), (54, 41), (54, 26), (80, 50), (54, 74), (54, 59), (24, 59)]
+        d.polygon([(x * u, y * u) for x, y in pts], fill=(255, 255, 255))
+        return _done(im)
+    im = _done(im)
+    t = rtext(text, int(size * 0.36), (255, 255, 255))
+    im.alpha_composite(t, ((size - t.width) // 2, (size - t.height) // 2))
+    return im
+
+
+def rich_rtext(text, size, fill=BROWN, hi=(234, 84, 85), max_w=None, weight="ExtraBold"):
+    """One line of rounded text; [marked] parts in the highlight colour. Shrinks to max_w."""
+    import re
+    while True:
+        segs = [(m, i % 2 == 1) for i, m in enumerate(re.split(r"\[|\]", text)) if m]
+        f = round_font(size, weight)
+        w = sum(f.getlength(t) for t, _ in segs)
+        if not max_w or w <= max_w or size <= 30:
+            break
+        size = int(size * max_w / w) - 1
+    asc, desc = f.getmetrics()
+    im = Image.new("RGBA", (int(w) + 8, asc + desc + 8), (0, 0, 0, 0))
+    d, x = ImageDraw.Draw(im), 4
+    for t, h in segs:
+        d.text((x, 4), t, font=f, fill=hi if h else fill)
+        x += f.getlength(t)
+    return ink(im, 8)
+
+
 class TitleVS(V.Layer):
-    """'<left label> <left word>  でも  <right label> <right word>' + a question, warm rounded style.
-    spec: left/right {label, word}, delays [left, right], question, question_at, connector."""
-    CW, CH = 1000, 770
+    """'<left label> <left word>  (でも / →)  <right label> <right word>' (+ a question), warm rounded style.
+    spec: left/right {label, word, face, fx}, delays [left, right], connector ('でも' or '→'),
+    question (null for none), question_at. fx: sparkle (calm, shining) / sweat (tense) / storm (shaking)."""
+    CW = 1000
 
     def __init__(self, spec, theme, seed=0):
         super().__init__(spec, theme, seed)
+        self.own_card = True
         L, R = spec["left"], spec["right"]
         self.d = spec.get("delays", [0.0, 1.25])
         self.q_at = spec.get("question_at", 2.5)
-        cw, ch = self.CW, self.CH
-        # card: cream, soft shadow, peach border, stitched inner line
-        card = Image.new("RGBA", (cw + 80, ch + 80), (0, 0, 0, 0))
-        sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
-        ImageDraw.Draw(sh).rounded_rectangle((40, 54, 40 + cw, 54 + ch), 64, fill=(60, 40, 20, 110))
-        card.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
-        d = ImageDraw.Draw(card)
-        d.rounded_rectangle((40, 40, 40 + cw, 40 + ch), 64, fill=CREAM + (255,), outline=(246, 182, 160), width=10)
-        x0, y0, x1, y1 = 40 + 26, 40 + 26, 40 + cw - 26, 40 + ch - 26
-        for x in range(x0 + 40, x1 - 40, 34):   # stitched line, like a felt board
-            d.line([(x, y0), (x + 16, y0)], fill=(246, 205, 160), width=5)
-            d.line([(x, y1), (x + 16, y1)], fill=(246, 205, 160), width=5)
-        for y in range(y0 + 40, y1 - 40, 34):
-            d.line([(x0, y), (x0, y + 16)], fill=(246, 205, 160), width=5)
-            d.line([(x1, y), (x1, y + 16)], fill=(246, 205, 160), width=5)
-        for (x, y, r, c) in [(120, 120, 9, (255, 214, 90)), (960, 130, 7, (127, 179, 230)),
-                             (110, 690, 7, (142, 209, 181)), (975, 700, 9, (242, 139, 130))]:
-            d.ellipse((x - r, y - r, x + r, y + r), fill=c)
-        self.card = card
-        self.top = V.CONTENT_CY - ch / 2
+        qtext = spec.get("question", "これって何でしょう？")
+        self.CH = 770 if qtext else 640
+        self.card = warm_card(self.CW, self.CH)
+        self.top = V.CONTENT_CY - self.CH / 2
         self.xl, self.xr = V.W / 2 - 245, V.W / 2 + 245
-        self.school, self.house = draw_school(), draw_house()
-        self.happy = V.emoji("😊", 92)
-        self.angry = V.emoji("😭", 92)
+        self.ill = [draw_school() if L.get("place", "school") == "school" else draw_house(),
+                    draw_house() if R.get("place", "house") == "house" else draw_school()]
+        self.face = [V.emoji(L.get("face", "😊"), 92), V.emoji(R.get("face", "😭"), 92)]
+        self.fx = [L.get("fx", "sparkle"), R.get("fx", "storm")]
         self.anger = V.emoji("💢", 70)
+        self.sweat = V.emoji("💦", 64)
         self.bolt = bolt()
         self.spark = sparkle()
-        blue, red = (62, 136, 214), (234, 84, 85)
+        cols = [V.hex2rgb(L.get("color", "#3e88d6")), V.hex2rgb(R.get("color", "#ea5455"))]
         self.lab = [rtext(L["label"], 58, BROWN), rtext(R["label"], 58, BROWN)]
-        self.word = [rtext(L["word"], 136, blue, stroke=12), rtext(R["word"], 136, red, stroke=12)]
+        self.word = [rtext(L["word"], 136, cols[0], stroke=12), rtext(R["word"], 136, cols[1], stroke=12)]
+        self.marked = L.get("marker", self.fx[0] == "sparkle")
         # yellow marker behind the good word, like a highlighter on a handout
         mk = Image.new("RGBA", (self.word[0].width + 20, 44), (0, 0, 0, 0))
         ImageDraw.Draw(mk).rounded_rectangle((0, 0, mk.width - 1, 43), 22, fill=(255, 226, 120, 230))
         self.marker = mk
         conn = spec.get("connector", "でも")
-        b = Image.new("RGBA", (150, 150), (0, 0, 0, 0))
-        ImageDraw.Draw(b).ellipse((4, 4, 146, 146), fill=(255, 201, 77), outline=(255, 255, 255), width=8)
-        t = rtext(conn, 54, (255, 255, 255), stroke=0)
-        b.alpha_composite(t, ((150 - t.width) // 2, (150 - t.height) // 2))
-        self.conn = b
-        q = rtext(spec.get("question", "これって何でしょう？"), 62, (255, 255, 255))
-        pill = V.rounded((q.width + 90, q.height + 46), (q.height + 46) // 2, (111, 191, 156, 255))
-        pill.alpha_composite(q, (45, 23))
-        self.qpill = pill
+        self.conn = badge(conn, color=(255, 170, 90) if conn in ("→", "arrow") else (255, 201, 77))
+        self.qpill = None
+        if qtext:
+            q = rtext(qtext, 62, (255, 255, 255))
+            self.qpill = V.rounded((q.width + 90, q.height + 46), (q.height + 46) // 2, (111, 191, 156, 255))
+            self.qpill.alpha_composite(q, (45, 23))
+
+    def _side(self, im, i, tl, t, ill_y, lab_y, word_y):
+        x, fx = (self.xl, self.xr)[i], self.fx[i]
+        shake = math.sin(tl * 38) * 7 * max(0.25, 1 - tl / 1.2) if fx == "storm" else 0
+        if fx == "sweat":   # small tense tremble
+            shake = math.sin(tl * 60) * 2.5
+        V.place(im, self.ill[i], x + shake, ill_y, max(0.01, V.ease_back(tl / 0.45)), rot=shake * 0.5)
+        fside = 1 if i == 0 else -1
+        V.place(im, self.face[i], x + 105 * fside, ill_y + 70, max(0.01, V.ease_back((tl - 0.15) / 0.4)))
+        if fx == "sparkle":
+            for j, (dx, dy) in enumerate([(-130, -80), (120, -110), (-120, 60)]):
+                tw = 0.6 + 0.4 * math.sin(t * 5 + j * 2)
+                V.place(im, self.spark, x + dx * fside, ill_y + dy,
+                        max(0.01, V.ease_back((tl - 0.3 - j * 0.1) / 0.4)) * tw)
+        elif fx == "storm":
+            pulse = 1 + 0.12 * math.sin(tl * 10)
+            V.place(im, self.anger, x + 100, ill_y - 95, max(0.01, V.ease_back((tl - 0.25) / 0.4)) * pulse)
+            fl = 1.0 if math.sin(tl * 14) > -0.3 else 0.35
+            V.place(im, self.bolt, x - 115, ill_y - 90, max(0.01, V.ease_back((tl - 0.3) / 0.4)), rot=-12, alpha=fl)
+        elif fx == "sweat":
+            for j, (dx, dy) in enumerate([(-125, -85), (118, -100)]):
+                drip = (tl * 0.9 + j * 0.5) % 1.0
+                V.place(im, self.sweat, x + dx, ill_y + dy + drip * 24, max(0.01, V.ease_back((tl - 0.3 - j * 0.15) / 0.4)),
+                        alpha=1 - 0.6 * drip)
+        V.place(im, self.lab[i], x, lab_y, 1.0, alpha=V.ease_out((tl - 0.1) / 0.3))
+        if i == 0 and self.marked:
+            pw = V.ease_out((tl - 0.45) / 0.35)
+            if pw > 0:
+                m = self.marker.crop((0, 0, max(1, int(self.marker.width * pw)), self.marker.height))
+                im.paste(m, (int(x - self.marker.width / 2), int(word_y + self.word[0].height / 2 - 34)), m)
+        wshake = math.sin(tl * 45) * 6 * max(0.3, 1 - tl / 1.0) if fx == "storm" else 0
+        V.place(im, self.word[i], x + wshake, word_y, max(0.01, 0.6 + 0.4 * V.ease_back((tl - 0.2) / 0.4)),
+                alpha=V.ease_out((tl - 0.2) / 0.25))
 
     def frame(self, t, dur):
         im = self.background(t, dur)
         V.paste_center(im, self.card, V.W / 2, V.CONTENT_CY)
         top = self.top
         ill_y, lab_y, word_y = top + 175, top + 357, top + 468
-        # left: school, calm and shining
-        tl = t - self.d[0]
-        k = V.ease_back(tl / 0.45)
-        V.place(im, self.school, self.xl, ill_y, max(0.01, k))
-        V.place(im, self.happy, self.xl + 105, ill_y + 70, max(0.01, V.ease_back((tl - 0.2) / 0.4)))
-        for i, (dx, dy) in enumerate([(-130, -80), (120, -110), (-120, 60)]):
-            tw = 0.6 + 0.4 * math.sin(t * 5 + i * 2)
-            V.place(im, self.spark, self.xl + dx, ill_y + dy, max(0.01, V.ease_back((tl - 0.3 - i * 0.1) / 0.4)) * tw)
-        V.place(im, self.lab[0], self.xl, lab_y, 1.0, alpha=V.ease_out((tl - 0.1) / 0.3))
-        pw = V.ease_out((tl - 0.45) / 0.35)
-        if pw > 0:
-            m = self.marker.crop((0, 0, max(1, int(self.marker.width * pw)), self.marker.height))
-            im.paste(m, (int(self.xl - self.marker.width / 2), int(word_y + self.word[0].height / 2 - 34)), m)
-        V.place(im, self.word[0], self.xl, word_y, max(0.01, 0.6 + 0.4 * V.ease_back((tl - 0.2) / 0.4)),
-                alpha=V.ease_out((tl - 0.2) / 0.25))
-        # connector
+        for i in (0, 1):
+            tl = t - self.d[i]
+            if tl > 0:
+                self._side(im, i, tl, t, ill_y, lab_y, word_y)
         V.place(im, self.conn, V.W / 2, ill_y + 40, max(0.01, V.ease_back((t - self.d[1] + 0.25) / 0.4)))
-        # right: house, shaking
-        tr = t - self.d[1]
-        if tr > 0:
-            shake = math.sin(tr * 38) * 7 * max(0.25, 1 - tr / 1.2)
-            V.place(im, self.house, self.xr + shake, ill_y, max(0.01, V.ease_back(tr / 0.45)), rot=shake * 0.5)
-            V.place(im, self.angry, self.xr - 100, ill_y + 72, max(0.01, V.ease_back((tr - 0.15) / 0.4)))
-            pulse = 1 + 0.12 * math.sin(tr * 10)
-            V.place(im, self.anger, self.xr + 100, ill_y - 95, max(0.01, V.ease_back((tr - 0.25) / 0.4)) * pulse)
-            fl = 1.0 if math.sin(tr * 14) > -0.3 else 0.35
-            V.place(im, self.bolt, self.xr - 115, ill_y - 90, max(0.01, V.ease_back((tr - 0.3) / 0.4)), rot=-12,
-                    alpha=fl)
-            V.place(im, self.lab[1], self.xr, lab_y, 1.0, alpha=V.ease_out((tr - 0.1) / 0.3))
-            wshake = math.sin(tr * 45) * 6 * max(0.3, 1 - tr / 1.0)
-            V.place(im, self.word[1], self.xr + wshake, word_y, max(0.01, 0.6 + 0.4 * V.ease_back((tr - 0.2) / 0.4)),
-                    alpha=V.ease_out((tr - 0.2) / 0.25))
-        # question
         tq = t - self.q_at
-        if tq > 0:
+        if self.qpill is not None and tq > 0:
             V.place(im, self.qpill, V.W / 2, top + self.CH - 100 + (1 - V.ease_out(tq / 0.35)) * 30,
                     max(0.01, 0.8 + 0.2 * V.ease_back(tq / 0.4)), alpha=V.ease_out(tq / 0.25))
         return im
 
 
-LAYERS = {"text": StackText, "number": StackNumber, "title_vs": TitleVS}
+class WarmList(V.Layer):
+    """Heading + pastel rows (emoji in a white circle, rounded text, [marked] words in coral), each row
+    appearing when it is spoken (spec['delays']). Same card as TitleVS; rows are evenly spaced."""
+    CW, ROW_W, ROW_H, GAP, PAD = 1000, 880, 136, 30, 64
+    FILLS = [((227, 241, 251), (150, 195, 230)), ((255, 241, 201), (240, 200, 110)), ((226, 245, 234), (140, 205, 170)),
+             ((253, 228, 228), (240, 160, 160)), ((238, 230, 250), (185, 165, 225))]
+
+    def __init__(self, spec, theme, seed=0):
+        super().__init__(spec, theme, seed)
+        self.own_card = True
+        items = spec["items"][:5]
+        self.delays = spec.get("delays") or [0.3 + i * 0.6 for i in range(len(items))]
+        self.head = None
+        if spec.get("title"):
+            h = rtext(spec["title"], 60, (255, 255, 255))
+            self.head = V.rounded((h.width + 90, h.height + 44), (h.height + 44) // 2, (246, 150, 120, 255))
+            self.head.alpha_composite(h, (45, 22))
+        self.rows = []
+        for j, it in enumerate(items):
+            fill, edge = self.FILLS[j % len(self.FILLS)]
+            row = _canvas(self.ROW_W, self.ROW_H)
+            ImageDraw.Draw(row).rounded_rectangle((0, 0, self.ROW_W * SS - 1, self.ROW_H * SS - 1), self.ROW_H * SS // 2,
+                                                  fill=fill, outline=edge, width=6 * SS)
+            ImageDraw.Draw(row).ellipse((18 * SS, 16 * SS, 122 * SS, 120 * SS), fill=(255, 255, 255), outline=edge,
+                                        width=5 * SS)
+            row = _done(row)
+            if it.get("emoji"):
+                e = ink(V.emoji(it["emoji"], 70))
+                row.alpha_composite(e, (70 - e.width // 2, self.ROW_H // 2 - e.height // 2))
+            txt = rich_rtext(it.get("text", ""), 60, max_w=self.ROW_W - 190)
+            row.alpha_composite(txt, (150, self.ROW_H // 2 - txt.height // 2))
+            self.rows.append(row)
+        head_h = self.head.height + self.GAP + 6 if self.head else 0
+        self.CH = self.PAD * 2 + head_h + len(self.rows) * self.ROW_H + (len(self.rows) - 1) * self.GAP
+        self.card = warm_card(self.CW, self.CH)
+        self.top = V.CONTENT_CY - self.CH / 2
+        self.head_y = self.top + self.PAD + (self.head.height / 2 if self.head else 0)
+        self.row0 = self.top + self.PAD + head_h + self.ROW_H / 2
+
+    def frame(self, t, dur):
+        im = self.background(t, dur)
+        V.paste_center(im, self.card, V.W / 2, V.CONTENT_CY)
+        if self.head is not None:
+            V.place(im, self.head, V.W / 2, self.head_y, max(0.01, V.ease_back(t / 0.4)))
+        for j, row in enumerate(self.rows):
+            p = (t - self.delays[j]) / 0.4
+            if p <= 0:
+                continue
+            k = 0.9 + 0.1 * V.ease_back(p)
+            V.place(im, row, V.W / 2 + (1 - V.ease_out(p)) * 120, self.row0 + j * (self.ROW_H + self.GAP), k,
+                    alpha=V.ease_out(p))
+        return im
+
+
+LAYERS = {"text": StackText, "number": StackNumber, "title_vs": TitleVS, "warm_list": WarmList}

@@ -121,6 +121,8 @@ def render_graphic(item, theme, region, fps, size, out_path, seed=0, codec="anim
     n = to_frame(item["end"], fps) - to_frame(item["start"], fps)
     dur = n / float(fps)
     layer = make_layer(item["visual"], theme, seed)
+    if getattr(layer, "own_card", False):  # the design draws its own card: no panel, no border
+        reg.update(pad=0, panel_alpha=0, outline=None)
 
     # where the drawing is: union of alpha over a few moments (parts arrive at different times)
     box = getattr(layer, "box", None)  # measured layouts know their own area
