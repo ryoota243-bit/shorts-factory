@@ -61,6 +61,9 @@
   左右は `face`（顔の絵文字）、`fx`（`sparkle` キラキラ / `sweat` 汗・小刻みに震える / `storm` 揺れ・稲妻）、`place`（`school` / `house`）を変えられ、
   `"connector": "→"` で矢印、`"question": null` で質問なし）
 - `warm_list`：タイトルと同じカードの箇条書き。`title`（見出し）、`items`（`emoji`・`text`）、`delays`（各行が出る秒数）
+- `warm_text`：タイトルと同じカードのテロップ。`emoji`（丸の中のイラスト）、`text`（改行可、`[ ]` は赤＋黄色マーカー）、`sub`（緑のボタン）。間隔はすべて同じ
+- `warm_number`：タイトルと同じカードの数字。`label`、`value`、`unit`、`delay`（数字が出る秒数。それまでは「？」）
+- `title_vs` に `"anim": "simple"` を付けると、揺れ・点滅なしの、ポンと出るだけの動きになります
 - `delays`（compare・list）：各パーツが出る秒数（図解の頭から）。話すタイミングに合わせる。number は `delay`
 - `region.cy`：図解の中心の高さ（1920 の中で）。顔にかからない位置に。図解ごとに `region` を書けば個別に変えられる
 - `codec`：`animation`（標準）か `prores4444`

@@ -235,7 +235,7 @@ def badge(text=None, size=150, color=(255, 201, 77)):
     return im
 
 
-def rich_rtext(text, size, fill=BROWN, hi=(234, 84, 85), max_w=None, weight="ExtraBold"):
+def rich_rtext(text, size, fill=BROWN, hi=(234, 84, 85), max_w=None, weight="ExtraBold", marker=False):
     """One line of rounded text; [marked] parts in the highlight colour. Shrinks to max_w."""
     import re
     while True:
@@ -248,6 +248,14 @@ def rich_rtext(text, size, fill=BROWN, hi=(234, 84, 85), max_w=None, weight="Ext
     asc, desc = f.getmetrics()
     im = Image.new("RGBA", (int(w) + 8, asc + desc + 8), (0, 0, 0, 0))
     d, x = ImageDraw.Draw(im), 4
+    if marker:   # yellow highlighter under the marked words, drawn first
+        for t, h in segs:
+            w_ = f.getlength(t)
+            if h:
+                d.rounded_rectangle((x - 6, 4 + asc * 0.62, x + w_ + 6, 4 + asc * 1.08), int(asc * 0.2),
+                                    fill=(255, 226, 120, 235))
+            x += w_
+        x = 4
     for t, h in segs:
         d.text((x, 4), t, font=f, fill=hi if h else fill)
         x += f.getlength(t)
@@ -275,6 +283,7 @@ class TitleVS(V.Layer):
                     draw_house() if R.get("place", "house") == "house" else draw_school()]
         self.face = [V.emoji(L.get("face", "😊"), 92), V.emoji(R.get("face", "😭"), 92)]
         self.fx = [L.get("fx", "sparkle"), R.get("fx", "storm")]
+        self.simple = spec.get("anim") == "simple"   # pop in once, then stay still
         self.anger = V.emoji("💢", 70)
         self.sweat = V.emoji("💦", 64)
         self.bolt = bolt()
@@ -300,22 +309,24 @@ class TitleVS(V.Layer):
         shake = math.sin(tl * 38) * 7 * max(0.25, 1 - tl / 1.2) if fx == "storm" else 0
         if fx == "sweat":   # small tense tremble
             shake = math.sin(tl * 60) * 2.5
+        if self.simple:
+            shake = 0
         V.place(im, self.ill[i], x + shake, ill_y, max(0.01, V.ease_back(tl / 0.45)), rot=shake * 0.5)
         fside = 1 if i == 0 else -1
         V.place(im, self.face[i], x + 105 * fside, ill_y + 70, max(0.01, V.ease_back((tl - 0.15) / 0.4)))
         if fx == "sparkle":
             for j, (dx, dy) in enumerate([(-130, -80), (120, -110), (-120, 60)]):
-                tw = 0.6 + 0.4 * math.sin(t * 5 + j * 2)
+                tw = 1.0 if self.simple else 0.6 + 0.4 * math.sin(t * 5 + j * 2)
                 V.place(im, self.spark, x + dx * fside, ill_y + dy,
                         max(0.01, V.ease_back((tl - 0.3 - j * 0.1) / 0.4)) * tw)
         elif fx == "storm":
-            pulse = 1 + 0.12 * math.sin(tl * 10)
+            pulse = 1.0 if self.simple else 1 + 0.12 * math.sin(tl * 10)
             V.place(im, self.anger, x + 100, ill_y - 95, max(0.01, V.ease_back((tl - 0.25) / 0.4)) * pulse)
-            fl = 1.0 if math.sin(tl * 14) > -0.3 else 0.35
+            fl = 1.0 if self.simple or math.sin(tl * 14) > -0.3 else 0.35
             V.place(im, self.bolt, x - 115, ill_y - 90, max(0.01, V.ease_back((tl - 0.3) / 0.4)), rot=-12, alpha=fl)
         elif fx == "sweat":
             for j, (dx, dy) in enumerate([(-125, -85), (118, -100)]):
-                drip = (tl * 0.9 + j * 0.5) % 1.0
+                drip = 0.0 if self.simple else (tl * 0.9 + j * 0.5) % 1.0
                 V.place(im, self.sweat, x + dx, ill_y + dy + drip * 24, max(0.01, V.ease_back((tl - 0.3 - j * 0.15) / 0.4)),
                         alpha=1 - 0.6 * drip)
         V.place(im, self.lab[i], x, lab_y, 1.0, alpha=V.ease_out((tl - 0.1) / 0.3))
@@ -324,7 +335,7 @@ class TitleVS(V.Layer):
             if pw > 0:
                 m = self.marker.crop((0, 0, max(1, int(self.marker.width * pw)), self.marker.height))
                 im.paste(m, (int(x - self.marker.width / 2), int(word_y + self.word[0].height / 2 - 34)), m)
-        wshake = math.sin(tl * 45) * 6 * max(0.3, 1 - tl / 1.0) if fx == "storm" else 0
+        wshake = math.sin(tl * 45) * 6 * max(0.3, 1 - tl / 1.0) if fx == "storm" and not self.simple else 0
         V.place(im, self.word[i], x + wshake, word_y, max(0.01, 0.6 + 0.4 * V.ease_back((tl - 0.2) / 0.4)),
                 alpha=V.ease_out((tl - 0.2) / 0.25))
 
@@ -399,4 +410,132 @@ class WarmList(V.Layer):
         return im
 
 
-LAYERS = {"text": StackText, "number": StackNumber, "title_vs": TitleVS, "warm_list": WarmList}
+CORAL, GREEN = (234, 84, 85), (111, 191, 156)
+
+
+def _lines(text, size, max_w, marker=True):
+    """Multi-line rounded text at one common size (shrunk so the widest line fits)."""
+    lines = [l for l in text.split("\n") if l.strip()]
+    f = round_font(size)
+    import re
+    widest = max(f.getlength(re.sub(r"[\[\]]", "", l)) for l in lines)
+    if widest > max_w:
+        size = int(size * max_w / widest)
+    imgs = [rich_rtext(l, size, marker=marker) for l in lines]
+    gap = int(size * 0.18)
+    w, h = max(i.width for i in imgs), sum(i.height for i in imgs) + gap * (len(imgs) - 1)
+    out, y = Image.new("RGBA", (w, h), (0, 0, 0, 0)), 0
+    for im in imgs:
+        out.alpha_composite(im, ((w - im.width) // 2, y))
+        y += im.height + gap
+    return out
+
+
+def _pill(text, size, color=GREEN):
+    t = rtext(text, size, (255, 255, 255))
+    p = V.rounded((t.width + 80, t.height + 40), (t.height + 40) // 2, color + (255,))
+    p.alpha_composite(t, (40, 20))
+    return p
+
+
+def _emoji_disc(e, size=130):
+    d = _canvas(size + 64, size + 64)
+    S = (size + 64) * SS
+    ImageDraw.Draw(d).ellipse((3 * SS, 3 * SS, S - 3 * SS, S - 3 * SS), fill=(255, 241, 201), outline=(246, 182, 160),
+                              width=6 * SS)
+    d = _done(d)
+    em = ink(V.emoji(e, size))
+    d.alpha_composite(em, ((d.width - em.width) // 2, (d.height - em.height) // 2))
+    return d
+
+
+class _WarmStack(V.Layer):
+    """Parts stacked with equal gaps on the cream card; card padding is the same on every side."""
+    PAD, GAP, MIN_W, MAX_W = 64, 40, 640, 1000
+
+    def _build(self, parts):
+        self.own_card = True
+        self.parts = parts
+        w = max(im.width for _, im in parts)
+        self.CW = int(min(self.MAX_W, max(self.MIN_W, w + 2 * self.PAD)))
+        self.CH = int(sum(im.height for _, im in parts) + self.GAP * (len(parts) - 1) + 2 * self.PAD)
+        self.card = warm_card(self.CW, self.CH)
+        self.ys, _ = _stack([im.height for _, im in parts], self.GAP)
+
+    def draw_card(self, im):
+        V.paste_center(im, self.card, V.W / 2, V.CONTENT_CY)
+
+
+class WarmText(_WarmStack):
+    """emoji (in a disc) / main text (rounded, [marked] in coral on a yellow marker) / sub (green pill)."""
+
+    def __init__(self, spec, theme, seed=0):
+        super().__init__(spec, theme, seed)
+        parts = []
+        if spec.get("emoji"):
+            parts.append(("emo", _emoji_disc(spec["emoji"], spec.get("emoji_size", 120))))
+        parts.append(("main", _lines(spec.get("text", ""), spec.get("size", 104), self.MAX_W - 2 * self.PAD - 40)))
+        if spec.get("sub"):
+            parts.append(("sub", _pill(spec["sub"], spec.get("sub_size", 50))))
+        self._build(parts)
+
+    def frame(self, t, dur):
+        im = self.background(t, dur)
+        self.draw_card(im)
+        for n, ((kind, part), y) in enumerate(zip(self.parts, self.ys)):
+            p = (t - 0.12 * n) / 0.4
+            if p > 0:
+                V.place(im, part, V.W / 2, y, 0.8 + 0.2 * V.ease_back(p), alpha=V.ease_out(p))
+        return im
+
+
+class WarmNumber(_WarmStack):
+    """label (peach pill) / big coral number that counts up when spoken (spec['delay']) + unit."""
+
+    def __init__(self, spec, theme, seed=0):
+        super().__init__(spec, theme, seed)
+        self.value, self.delay = spec["value"], spec.get("delay", 0.0)
+        self.unit = rtext(spec["unit"], 110, BROWN) if spec.get("unit") else None
+        self.cache = {}
+        final = self._num(self._fmt(self.value))
+        row_w = final.width + (self.unit.width + 16 if self.unit else 0)
+        row = Image.new("RGBA", (row_w, final.height), (0, 0, 0, 0))
+        self._build([("label", _pill(spec.get("label", ""), 52, (246, 150, 120))), ("num", row)])
+        self.row_w, self.num_h = row_w, final.height
+
+    def _fmt(self, v):
+        return f"{v:.0f}" if float(self.value).is_integer() else f"{v:.1f}"
+
+    def _num(self, s):
+        if s not in self.cache:
+            self.cache[s] = rtext(s, 250, CORAL, stroke=10)
+        return self.cache[s]
+
+    def frame(self, t, dur):
+        im = self.background(t, dur)
+        self.draw_card(im)
+        (_, label), (_, _) = self.parts
+        p = t / 0.4
+        V.place(im, label, V.W / 2, self.ys[0], 0.8 + 0.2 * V.ease_back(p), alpha=V.ease_out(p))
+        tn = t - self.delay
+        y = self.ys[1]
+        if tn < 0:
+            q = rtext("？", 250, CORAL, stroke=10)
+            V.place(im, q, V.W / 2, y, 0.8 + 0.2 * V.ease_back((t - 0.15) / 0.4), alpha=V.ease_out((t - 0.15) / 0.4))
+            return im
+        v = self.value
+        s = self._fmt(v * V.ease_out(tn / 0.8)) if isinstance(v, (int, float)) else str(v)
+        n = self._num(s)
+        left = V.W / 2 - self.row_w / 2
+        bottom = y + self.num_h / 2
+        im.paste(n, (int(left + (self._num(self._fmt(v)).width - n.width)), int(bottom - n.height)), n)
+        if self.unit is not None:
+            a = V.ease_out((tn - 0.6) / 0.3)
+            if a > 0:
+                V.paste_center(im, self.unit, left + self.row_w - self.unit.width / 2, bottom - self.unit.height / 2,
+                               alpha=a)
+        return im
+
+
+LAYERS = {"text": StackText, "number": StackNumber, "title_vs": TitleVS, "warm_list": WarmList,
+          "warm_text": WarmText, "warm_number": WarmNumber}
