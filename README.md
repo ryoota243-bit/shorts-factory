@@ -54,6 +54,11 @@
 ```
 
 - `type` は `text` / `number` / `compare` / `list` / `pie` / `quiz` / `illustration`（中身は台本の `visual` と同じ）
+- `text` と `number` は、イラスト・メインテロップ・サブテロップの間隔がすべて同じになるように並べます（`gap` で間隔を変更）
+- `title_vs`：冒頭タイトル用。クリーム色のカードに、手描き風の学校と家のイラストと丸文字で「A では○○ でも B では××」と質問を出します
+  （`{"type": "title_vs", "delays": [0, 1.3], "question_at": 2.5, "left": {"label": "学校では", "word": "良い子"},
+  "right": {"label": "家では", "word": "大荒れ"}, "connector": "でも", "question": "これって何でしょう？"}`。
+  カードは自前なので、その図解の `region` に `"panel_alpha": 0, "outline": null, "pad": 0` を指定）
 - `delays`（compare・list）：各パーツが出る秒数（図解の頭から）。話すタイミングに合わせる。number は `delay`
 - `region.cy`：図解の中心の高さ（1920 の中で）。顔にかからない位置に。図解ごとに `region` を書けば個別に変えられる
 - `codec`：`animation`（標準）か `prores4444`

@@ -17,9 +17,10 @@ from xml.sax.saxutils import escape
 import numpy as np
 from PIL import Image, ImageDraw
 
+from . import overlay_layers as OL
 from . import visuals as V
 
-DEFAULT_REGION = {"cy": 1260, "max_w": 900, "max_h": 640, "pad": 36,
+DEFAULT_REGION = {"cy": 1260, "max_w": 900, "max_h": 640, "pad": 44, "outline": "accent",
                   "panel": "#141826", "panel_alpha": 0.78, "radius": 44}
 FADE_OUT = 0.25  # seconds
 
@@ -89,7 +90,7 @@ def _timed(cls):
 
 
 def make_layer(visual, theme, seed):
-    cls = V.LAYERS[visual["type"]]
+    cls = OL.LAYERS.get(visual["type"]) or V.LAYERS[visual["type"]]
     layer = _timed(cls)(visual, theme, seed)
     if visual["type"] == "number":
         layer.delay = visual.get("delay", 0.0)
@@ -122,8 +123,8 @@ def render_graphic(item, theme, region, fps, size, out_path, seed=0, codec="anim
     layer = make_layer(item["visual"], theme, seed)
 
     # where the drawing is: union of alpha over a few moments (parts arrive at different times)
-    box = None
-    for t in np.linspace(0, dur, 8):
+    box = getattr(layer, "box", None)  # measured layouts know their own area
+    for t in ([] if box else np.linspace(0, dur, 8)):
         bb = Image.fromarray(rgba_frame(layer, t, dur)[..., 3]).point(lambda v: 255 if v > 8 else 0).getbbox()
         if bb:
             box = bb if box is None else (min(box[0], bb[0]), min(box[1], bb[1]), max(box[2], bb[2]), max(box[3], bb[3]))
@@ -138,8 +139,9 @@ def render_graphic(item, theme, region, fps, size, out_path, seed=0, codec="anim
     col = V.hex2rgb(reg["panel"])
     ImageDraw.Draw(panel).rounded_rectangle((0, 0, cw - 1, ch - 1), reg["radius"],
                                             fill=col + (int(255 * reg["panel_alpha"]),))
-    accent = V.hex2rgb(theme.get("accent", "#ffd600"))
-    ImageDraw.Draw(panel).rounded_rectangle((0, 0, cw - 1, ch - 1), reg["radius"], outline=accent + (255,), width=6)
+    if reg.get("outline"):
+        oc = V.hex2rgb(theme.get("accent", "#ffd600") if reg["outline"] == "accent" else reg["outline"])
+        ImageDraw.Draw(panel).rounded_rectangle((0, 0, cw - 1, ch - 1), reg["radius"], outline=oc + (255,), width=6)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{vw}x{vh}",
