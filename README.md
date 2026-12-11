@@ -36,6 +36,8 @@
 
 出力：`graphics/*.mov`（背景が透明な図解。QuickTime Animation）、`timeline.xml`、確認用の `preview.mp4`
 
+**自分のシーケンスに自動で置く**：Premiere Pro 用パネル `premiere_plugin/`（「図解を配置」）を入れると、開いているシーケンスの空きトラックに図解を自動で並べられます（出力の `premiere_items.json` を使用）。入れ方は `premiere_plugin/README.md`。
+
 `placements.json` の書き方：
 
 ```json

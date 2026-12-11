@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: sans-serif; font-size: 13px; color: #ddd; padding: 12px; margin: 0; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  p.help { color: #aaa; margin: 0 0 12px; line-height: 1.5; }
+  label { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+  button { width: 100%; padding: 8px; margin: 10px 0; font-size: 14px; }
+  #log { white-space: pre-wrap; background: #1e1e1e; border-radius: 4px; padding: 8px; min-height: 80px;
+         line-height: 1.5; font-size: 12px; }
+  .err { color: #ff8a80; }
+  .ok { color: #9be7a8; }
+</style>
+</head>
+<body>
+  <h1>図解を配置</h1>
+  <p class="help">図解を入れたいシーケンスを開いてから、ボタンを押して、展開した図解フォルダ（premiere_items.json がある所）を選んでください。</p>
+  <label><input type="checkbox" id="markers" checked> 図解の頭にマーカーを付ける</label>
+  <label><input type="checkbox" id="playhead"> 再生ヘッドの位置を動画の 0 秒として置く</label>
+  <button id="go">図解フォルダを選んで配置</button>
+  <div id="log"></div>
+  <script src="index.js"></script>
+</body>
+</html>

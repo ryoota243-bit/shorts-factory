@@ -241,6 +241,21 @@ def build_xml(name, video_rel, info, items, media_root=None):
             f"{markers}</sequence></xmeml>\n")
 
 
+TICKS_PER_SECOND = 254016000000  # Premiere Pro's time unit
+
+
+def write_premiere_items(out_dir, name, info, items):
+    """premiere_items.json: what the Premiere panel (premiere_plugin/) places, with exact times in ticks."""
+    fps = info["fps"]
+    tick = lambda f: str(f * TICKS_PER_SECOND * fps.denominator // fps.numerator)  # exact for 23.976/29.97/30/...
+    data = {"name": name, "fps": float(fps), "items": [
+        {"file": it["file"], "name": f"{i + 1:02d} {it['visual']['type']}", "say": it.get("say", ""),
+         "start_ticks": tick(it["frame_start"]), "end_ticks": tick(it["frame_end"]),
+         "start": it["frame_start"] / float(fps), "end": it["frame_end"] / float(fps)}
+        for i, it in enumerate(items)]}
+    (out_dir / "premiere_items.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 # ---------- preview ----------
 
 def preview(video, items, out_dir, out_path, height=1280):
@@ -287,6 +302,7 @@ def run(video, placements, out_dir, media_root=None, make_preview=True, only=Non
     (out_dir / "timeline.xml").write_text(build_xml(plan.get("name", video.stem), video_rel, info, items, media_root),
                                           encoding="utf-8")
     (out_dir / "placements.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_premiere_items(out_dir, plan.get("name", video.stem), info, items)
     if make_preview:
         preview(video, items, out_dir, out_dir / "preview.mp4")
     return info, items
